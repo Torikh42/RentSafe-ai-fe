@@ -105,6 +105,7 @@ export function PropertyFormFields({
         <button
           type="button"
           role="switch"
+          aria-label="Available for rent"
           aria-checked={formData.available}
           onClick={() =>
             setFormData({

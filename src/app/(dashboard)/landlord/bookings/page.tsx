@@ -24,6 +24,8 @@ export default function LandlordBookingsPage() {
   const [bookings, setBookings] = useState<Booking[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [actionError, setActionError] = useState<string | null>(null);
+  const [confirmRejectId, setConfirmRejectId] = useState<string | null>(null);
   const [processingId, setProcessingId] = useState<string | null>(null);
 
   const loadBookings = useCallback(async () => {
@@ -44,16 +46,18 @@ export default function LandlordBookingsPage() {
   }, [loadBookings]);
 
   const handleAction = async (id: string, action: 'accept' | 'reject') => {
-    if (action === 'reject' && !confirm('Reject this booking?')) return;
     try {
+      setActionError(null);
       setProcessingId(id);
       await (action === 'accept'
         ? api.bookings.accept(id)
         : api.bookings.reject(id));
+      setConfirmRejectId(null);
       await loadBookings();
     } catch (err) {
-      console.error(err);
-      alert(`Failed to ${action} booking`);
+      setActionError(
+        err instanceof Error ? err.message : `Failed to ${action} booking`
+      );
     } finally {
       setProcessingId(null);
     }
@@ -88,6 +92,15 @@ export default function LandlordBookingsPage() {
           Manage booking requests from potential tenants
         </p>
       </div>
+
+      {actionError && (
+        <div
+          role="alert"
+          className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+        >
+          {actionError}
+        </div>
+      )}
 
       {bookings.length === 0 ? (
         <div className="rounded-2xl border border-secondary-100 bg-white p-12 text-center shadow-sm">
@@ -183,13 +196,37 @@ export default function LandlordBookingsPage() {
                       )}{' '}
                       Accept
                     </button>
-                    <button
-                      onClick={() => handleAction(booking.id, 'reject')}
-                      disabled={processingId === booking.id}
-                      className="flex-1 inline-flex justify-center items-center gap-2 rounded-xl bg-white border border-red-200 px-4 py-2.5 text-sm font-semibold text-red-600 transition-all hover:bg-red-50 disabled:opacity-50"
-                    >
-                      <XCircle className="h-4 w-4" /> Reject
-                    </button>
+                    {confirmRejectId === booking.id ? (
+                      <div className="flex flex-col gap-2">
+                        <button
+                          type="button"
+                          onClick={() => handleAction(booking.id, 'reject')}
+                          disabled={processingId === booking.id}
+                          className="inline-flex justify-center items-center gap-2 rounded-xl bg-red-600 px-4 py-2 text-xs font-semibold text-white transition-all hover:bg-red-700 disabled:opacity-50"
+                        >
+                          {processingId === booking.id
+                            ? 'Rejecting...'
+                            : 'Confirm Reject'}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setConfirmRejectId(null)}
+                          disabled={processingId === booking.id}
+                          className="inline-flex justify-center items-center rounded-xl border border-secondary-200 bg-white px-4 py-2 text-xs font-semibold text-secondary-700 hover:bg-secondary-50"
+                        >
+                          Cancel
+                        </button>
+                      </div>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => setConfirmRejectId(booking.id)}
+                        disabled={processingId === booking.id}
+                        className="flex-1 inline-flex justify-center items-center gap-2 rounded-xl bg-white border border-red-200 px-4 py-2.5 text-sm font-semibold text-red-600 transition-all hover:bg-red-50 disabled:opacity-50"
+                      >
+                        <XCircle className="h-4 w-4" /> Reject
+                      </button>
+                    )}
                   </div>
                 )}
               </div>

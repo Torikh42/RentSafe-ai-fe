@@ -24,11 +24,7 @@ export function Navbar() {
   const firstName = session?.user?.name?.split(' ')[0] || 'Tenant';
   const userRole = (session?.user as { role?: string } | undefined)?.role;
 
-  const navLinks = [
-    { name: 'Properties', href: '/properties' },
-    { name: 'Safety', href: '/how-it-works' },
-    { name: 'AI Insure', href: '/ai-insure' },
-  ];
+  const navLinks = [{ name: 'Properties', href: '/properties' }];
 
   return (
     <>

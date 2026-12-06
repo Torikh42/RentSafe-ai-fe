@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { Plus } from 'lucide-react';
 import {
@@ -24,15 +24,22 @@ export default function LandlordPropertiesPage() {
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingProperty, setEditingProperty] = useState<Property | null>(null);
+  const [pendingDeleteId, setPendingDeleteId] = useState<string | null>(null);
+  const [actionError, setActionError] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [filterAvailable, setFilterAvailable] = useState<boolean | null>(null);
+
+  const handleOpenCreate = useCallback(() => {
+    setEditingProperty(null);
+    setIsModalOpen(true);
+  }, []);
 
   // Automatically open create modal if redirect query has ?add=true
   useEffect(() => {
     if (searchParams.get('add') === 'true') {
       handleOpenCreate();
     }
-  }, [searchParams]);
+  }, [searchParams, handleOpenCreate]);
 
   const allProperties = propertiesResponse?.data ?? [];
 
@@ -46,24 +53,32 @@ export default function LandlordPropertiesPage() {
     return matchSearch && matchFilter;
   });
 
-  const handleOpenCreate = () => {
-    setEditingProperty(null);
-    setIsModalOpen(true);
-  };
-
   const handleOpenEdit = (property: Property) => {
     setEditingProperty(property);
     setIsModalOpen(true);
   };
 
-  const handleDelete = async (id: string) => {
-    if (confirm('Are you sure you want to delete this property?')) {
-      await deleteMutation.mutateAsync(id);
+  const handleDelete = (id: string) => {
+    setActionError(null);
+    setPendingDeleteId(id);
+  };
+
+  const confirmDelete = async () => {
+    if (!pendingDeleteId) return;
+    try {
+      setActionError(null);
+      await deleteMutation.mutateAsync(pendingDeleteId);
+      setPendingDeleteId(null);
+    } catch (err) {
+      setActionError(
+        err instanceof Error ? err.message : 'Failed to delete property'
+      );
     }
   };
 
   const handleSubmit = async (data: CreatePropertyInput) => {
     try {
+      setActionError(null);
       if (editingProperty) {
         await updateMutation.mutateAsync({ id: editingProperty.id, data });
       } else {
@@ -71,7 +86,9 @@ export default function LandlordPropertiesPage() {
       }
       setIsModalOpen(false);
     } catch (error) {
-      console.error('Failed to save property:', error);
+      setActionError(
+        error instanceof Error ? error.message : 'Failed to save property'
+      );
     }
   };
 
@@ -99,6 +116,47 @@ export default function LandlordPropertiesPage() {
       </div>
 
       <div className="space-y-6">
+        {actionError && (
+          <div
+            role="alert"
+            className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+          >
+            {actionError}
+          </div>
+        )}
+
+        {pendingDeleteId && (
+          <div
+            role="alertdialog"
+            aria-label="Confirm property deletion"
+            className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3"
+          >
+            <p className="text-sm font-medium text-red-900">
+              Delete this property? This action cannot be undone.
+            </p>
+            <div className="flex items-center gap-2">
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => setPendingDeleteId(null)}
+                disabled={deleteMutation.isPending}
+              >
+                Cancel
+              </Button>
+              <Button
+                type="button"
+                size="sm"
+                onClick={confirmDelete}
+                disabled={deleteMutation.isPending}
+                className="bg-red-600 text-white hover:bg-red-700"
+              >
+                {deleteMutation.isPending ? 'Deleting...' : 'Confirm Delete'}
+              </Button>
+            </div>
+          </div>
+        )}
+
         <PropertiesFilter
           searchQuery={searchQuery}
           setSearchQuery={setSearchQuery}

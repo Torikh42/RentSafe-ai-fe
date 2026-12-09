@@ -1,3 +1,4 @@
+import { ApiError, ApiTransportError, parseApiErrorBody } from '@/lib/errors';
 import type { InspectionResponse } from '@/types/inspection';
 import type { Property } from '@/types/property';
 import type { PaymentWithEscrow } from '@/types/payment';
@@ -29,6 +30,14 @@ export const API_URL =
   process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, '') ||
   'http://localhost:8787';
 
+function combineRequestSignal(callerSignal?: AbortSignal | null): AbortSignal {
+  const timeoutSignal = AbortSignal.timeout(30_000);
+  if (callerSignal && typeof AbortSignal.any === 'function') {
+    return AbortSignal.any([callerSignal, timeoutSignal]);
+  }
+  return callerSignal ?? timeoutSignal;
+}
+
 export async function fetchApi<T>(
   endpoint: string,
   options: RequestInit = {}
@@ -43,21 +52,43 @@ export async function fetchApi<T>(
     headers.set('Content-Type', 'application/json');
   }
 
-  const response = await fetch(url, {
-    ...options,
-    headers,
-    credentials: 'include',
-  });
+  const signal = combineRequestSignal(options.signal);
+  let response: Response;
+  try {
+    response = await fetch(url, {
+      ...options,
+      headers,
+      signal,
+      credentials: 'include',
+    });
+  } catch (cause: unknown) {
+    if (
+      cause instanceof Error &&
+      (cause.name === 'AbortError' || cause.name === 'TimeoutError') &&
+      options.signal?.aborted
+    ) {
+      throw cause;
+    }
+    throw new ApiTransportError();
+  }
 
   if (!response.ok) {
-    let message = 'An error occurred';
+    let parsed = null;
     try {
-      const errorData = await response.json();
-      message = errorData.error || errorData.message || message;
+      const rawError: unknown = await response.json();
+      parsed = parseApiErrorBody(rawError);
     } catch {
-      // Ignored
+      // Non-JSON error body falls back to status text / generic message
     }
-    throw new Error(message);
+    const message = parsed?.error || parsed?.message || 'An error occurred';
+    const requestId =
+      response.headers.get('x-request-id') ?? parsed?.requestId ?? undefined;
+    throw new ApiError(message, {
+      status: response.status,
+      code: parsed?.code,
+      requestId,
+      body: parsed,
+    });
   }
 
   return response.json();

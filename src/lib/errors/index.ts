@@ -73,6 +73,20 @@ export class ApiError extends Error {
     this.body = options.body;
     Object.setPrototypeOf(this, new.target.prototype);
   }
+
+  static fromResponse(error: unknown, response?: Response): ApiError {
+    if (error instanceof ApiError) return error;
+    const parsed = parseApiErrorBody(error);
+    const message = parsed?.error || parsed?.message || 'An error occurred';
+    const requestId =
+      response?.headers.get('x-request-id') ?? parsed?.requestId ?? undefined;
+    return new ApiError(message, {
+      status: response?.status ?? 500,
+      code: parsed?.code,
+      requestId,
+      body: parsed,
+    });
+  }
 }
 
 export class ApiTransportError extends Error {

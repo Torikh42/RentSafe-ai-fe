@@ -149,6 +149,12 @@
           { "max": 200, "skipBlankLines": true, "skipComments": true }
         ]
       }
+    },
+    {
+      "files": ["scripts/**"],
+      "rules": {
+        "no-console": "off"
+      }
     }
   ],
   "settings": {
@@ -190,6 +196,7 @@
     ".next/**",
     "dist/**",
     "build/**",
-    "src/components/ui/**"
+    "src/components/ui/**",
+    "src/lib/api/**"
   ]
 }

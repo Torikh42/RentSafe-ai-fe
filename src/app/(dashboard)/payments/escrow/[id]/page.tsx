@@ -8,6 +8,7 @@ import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { EscrowStatusCard } from '@/components/features/escrows/EscrowStatusCard';
 import { EscrowTimeline } from '@/components/features/escrows/EscrowTimeline';
+import { EscrowSettlementPanel } from '@/components/features/escrows/EscrowSettlementPanel';
 import { EscrowDetail } from '@/types/escrow';
 
 const formatDate = (date: string) =>
@@ -95,6 +96,13 @@ export default function EscrowDetailPage() {
       </div>
 
       <EscrowStatusCard escrow={escrow} formatCurrency={formatCurrency} />
+
+      <EscrowSettlementPanel
+        escrow={escrow}
+        currentUserId={session?.user?.id ?? ''}
+        onUpdated={loadEscrow}
+        formatCurrency={formatCurrency}
+      />
 
       <div className="grid md:grid-cols-2 gap-6 mt-6">
         <EscrowTimeline escrow={escrow} formatDate={formatDate} />

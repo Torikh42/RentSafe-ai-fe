@@ -143,7 +143,9 @@ export default function ContractPage({ params }: ContractPageProps) {
   const statusLabels = {
     draft: 'Draft Digital',
     pending_signature: 'Menunggu Tanda Tangan',
+    pending_payment: 'Menunggu Pembayaran',
     active: 'Kontrak Aktif',
+    completed: 'Selesai',
     expired: 'Kedaluwarsa',
     terminated: 'Dihentikan',
   };

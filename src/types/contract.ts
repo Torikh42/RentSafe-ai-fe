@@ -1,7 +1,9 @@
 export type ContractStatus =
   | 'draft'
   | 'pending_signature'
+  | 'pending_payment'
   | 'active'
+  | 'completed'
   | 'expired'
   | 'terminated';
 

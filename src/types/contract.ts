@@ -26,6 +26,9 @@ export interface Contract {
   expiresAt?: string | null;
   createdAt: string;
   updatedAt: string;
+  property?: { id: string; name: string; address: string };
+  tenant?: { id: string; name: string; email: string };
+  landlord?: { id: string; name: string; email: string };
 }
 
 export interface ContractResponse {

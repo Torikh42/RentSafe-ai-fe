@@ -6,13 +6,16 @@ import {
   usePropertySearch,
 } from '@/hooks/use-property-discovery';
 import { Navbar } from '@/components/navbar';
-import type { PropertyListResponse } from '@/lib/api';
+import type {
+  ListPropertiesResponse,
+  SearchPropertiesResponse,
+} from '@/lib/api/types.gen';
 import { useDebounce } from '@/hooks/use-debounce';
 import { DiscoveryFilters } from './DiscoveryFilters';
 import { DiscoveryPropertyCard } from './DiscoveryPropertyCard';
 
 interface PropertyDiscoveryClientProps {
-  initialData: PropertyListResponse;
+  initialData: ListPropertiesResponse | SearchPropertiesResponse;
   initialSearch?: string;
   initialMinPrice?: number;
   initialMaxPrice?: number;

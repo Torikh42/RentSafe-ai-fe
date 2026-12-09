@@ -8,7 +8,7 @@ interface PropertyItem {
   name: string;
   address: string;
   price: number;
-  available: boolean;
+  available?: boolean;
 }
 
 interface DiscoveryPropertyCardProps {

@@ -1,9 +1,14 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Camera, Loader2 } from 'lucide-react';
-import { api } from '@/lib/api';
+import {
+  useAnalyzeInspection,
+  useCompareInspection,
+  usePropertyInspectionsQuery,
+} from '@/hooks/queries/use-inspections';
+import { getApiErrorMessage } from '@/lib/api-error';
 import type { InspectionResponse } from '@/types/inspection';
 import { UploadZone } from './components/UploadZone';
 import { InspectionContextSidebar } from './components/InspectionContextSidebar';
@@ -16,6 +21,11 @@ interface PropertyInspectionFormProps {
 export function PropertyInspectionForm({
   propertyId,
 }: PropertyInspectionFormProps) {
+  const { data: inspections = [], isLoading: checkingBaseline } =
+    usePropertyInspectionsQuery(propertyId);
+  const analyzeMutation = useAnalyzeInspection(propertyId);
+  const compareMutation = useCompareInspection(propertyId);
+
   const [files, setFiles] = useState<File[]>([]);
   const [type, setType] = useState<'pre' | 'post'>('pre');
   const [status, setStatus] = useState<
@@ -23,26 +33,10 @@ export function PropertyInspectionForm({
   >('idle');
   const [result, setResult] = useState<InspectionResponse | null>(null);
   const [error, setError] = useState<string>('');
-  const [hasBaseline, setHasBaseline] = useState<boolean>(false);
-  const [checkingBaseline, setCheckingBaseline] = useState<boolean>(true);
 
-  useEffect(() => {
-    async function checkBaseline() {
-      try {
-        const inspections = await api.inspections.getByProperty(propertyId);
-        const baselineExists = inspections.some(
-          (insp) => insp.type === 'pre' && insp.status === 'completed'
-        );
-        setHasBaseline(baselineExists);
-      } catch (err) {
-        console.error('Failed to check baseline:', err);
-      } finally {
-        setCheckingBaseline(false);
-      }
-    }
-
-    checkBaseline();
-  }, [propertyId]);
+  const hasBaseline = inspections.some(
+    (insp) => insp.type === 'pre' && insp.status === 'completed'
+  );
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const selectedFiles = e.target.files;
@@ -66,31 +60,26 @@ export function PropertyInspectionForm({
     setError('');
 
     try {
-      const formData = new FormData();
-      formData.append('propertyId', propertyId);
-      formData.append('type', type);
-      files.forEach((file) => formData.append('images', file));
-
-      const res = await api.inspections.analyze(formData);
+      const res = await analyzeMutation.mutateAsync({
+        propertyId,
+        type,
+        images: files,
+      });
 
       if (type === 'post') {
         try {
-          const comparisonRes = await api.inspections.compare(res.id);
-          setResult(comparisonRes);
-        } catch (compareErr) {
-          console.error('Comparison failed:', compareErr);
-          // Fallback to normal analysis if baseline not found
-          setResult(res);
+          const comparisonRes = await compareMutation.mutateAsync(res.id);
+          setResult(comparisonRes as unknown as InspectionResponse);
+        } catch {
+          setResult(res as unknown as InspectionResponse);
         }
       } else {
-        setResult(res);
+        setResult(res as unknown as InspectionResponse);
       }
 
       setStatus('success');
     } catch (err: unknown) {
-      setError(
-        err instanceof Error ? err.message : 'Failed to analyze inspection.'
-      );
+      setError(getApiErrorMessage(err) || 'Failed to analyze inspection.');
       setStatus('error');
     }
   };

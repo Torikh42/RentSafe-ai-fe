@@ -1,7 +1,7 @@
 'use client';
 
-import { useState, useEffect, useCallback } from 'react';
-import { api } from '@/lib/api';
+import { useMyPayments } from '@/hooks/queries/use-payments';
+import { getApiErrorMessage } from '@/lib/api-error';
 import { useSession } from '@/lib/auth-client';
 import {
   Loader2,
@@ -12,7 +12,6 @@ import {
   AlertCircle,
   Clock,
 } from 'lucide-react';
-import { PaymentWithEscrow } from '@/types/payment';
 import Link from 'next/link';
 
 const formatDate = (date: string) =>
@@ -34,30 +33,14 @@ const formatCurrency = (amount: number) => {
 
 export default function PaymentsPage() {
   const { data: session, isPending: sessionPending } = useSession();
-  const [payments, setPayments] = useState<PaymentWithEscrow[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const {
+    data: payments = [],
+    isLoading,
+    error,
+    refetch,
+  } = useMyPayments(Boolean(session));
 
-  const loadPayments = useCallback(async () => {
-    try {
-      setLoading(true);
-      setError(null);
-      const res = await api.payments.listMy();
-      setPayments(res); // The backend returns the array directly
-    } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : 'Failed to load payments');
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    if (session) {
-      loadPayments();
-    }
-  }, [session, loadPayments]);
-
-  if (sessionPending || loading) {
+  if (sessionPending || isLoading) {
     return (
       <div className="flex h-[50vh] items-center justify-center">
         <Loader2 className="h-8 w-8 animate-spin text-primary-500" />
@@ -68,9 +51,9 @@ export default function PaymentsPage() {
   if (error) {
     return (
       <div className="rounded-xl border border-red-200 bg-red-50 p-6 text-center text-red-600 max-w-3xl mx-auto mt-8">
-        <p className="font-semibold">{error}</p>
+        <p className="font-semibold">{getApiErrorMessage(error)}</p>
         <button
-          onClick={loadPayments}
+          onClick={() => void refetch()}
           className="mt-4 rounded-lg bg-red-100 px-4 py-2 text-sm font-medium hover:bg-red-200 transition-colors"
         >
           Try Again

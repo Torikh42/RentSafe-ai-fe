@@ -2,7 +2,8 @@
 
 import { useState } from 'react';
 import { ExternalLink, FileCheck2, Loader2, Upload } from 'lucide-react';
-import { api } from '@/lib/api';
+import { useDisputeActions } from '@/hooks/queries/use-disputes';
+import { getApiErrorMessage } from '@/lib/api-error';
 import { DisputeDetail } from '@/types/dispute';
 import { formatDateTime, resolvePartyLabel } from './dispute-helpers';
 
@@ -21,12 +22,13 @@ export function DisputeEvidencePanel({
   onUpdated,
   onError,
 }: DisputeEvidencePanelProps) {
+  const { uploadEvidence } = useDisputeActions(dispute.id);
   const [file, setFile] = useState<File | null>(null);
   const [evidenceType, setEvidenceType] = useState<'photo' | 'document'>(
     'photo'
   );
   const [description, setDescription] = useState('');
-  const [submitting, setSubmitting] = useState(false);
+  const submitting = uploadEvidence.isPending;
 
   const handleUpload = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -39,22 +41,17 @@ export function DisputeEvidencePanel({
       return;
     }
     try {
-      setSubmitting(true);
       onError(null);
-      const formData = new FormData();
-      formData.append('file', file);
-      formData.append('evidenceType', evidenceType);
-      if (description.trim()) {
-        formData.append('description', description.trim());
-      }
-      await api.disputes.uploadEvidence(dispute.id, formData);
+      await uploadEvidence.mutateAsync({
+        file,
+        evidenceType,
+        ...(description.trim() ? { description: description.trim() } : {}),
+      });
       setFile(null);
       setDescription('');
       await onUpdated();
     } catch (err: unknown) {
-      onError(err instanceof Error ? err.message : 'Failed to upload evidence');
-    } finally {
-      setSubmitting(false);
+      onError(getApiErrorMessage(err) || 'Failed to upload evidence');
     }
   };
 

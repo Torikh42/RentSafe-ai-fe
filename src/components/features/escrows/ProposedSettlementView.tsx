@@ -2,7 +2,8 @@
 
 import { useState } from 'react';
 import { CheckCircle2, Loader2, Scale } from 'lucide-react';
-import { api } from '@/lib/api';
+import { useAcceptSettlement } from '@/hooks/queries/use-payments';
+import { getApiErrorMessage } from '@/lib/api-error';
 import { EscrowDetail } from '@/types/escrow';
 
 interface ProposedSettlementViewProps {
@@ -26,22 +27,18 @@ export function ProposedSettlementView({
   onToggleDispute,
   onError,
 }: ProposedSettlementViewProps) {
+  const acceptSettlement = useAcceptSettlement(escrow.id);
   const [confirmAccept, setConfirmAccept] = useState(false);
-  const [submitting, setSubmitting] = useState(false);
+  const submitting = acceptSettlement.isPending;
 
   const handleAccept = async () => {
     try {
-      setSubmitting(true);
       onError(null);
-      await api.escrows.acceptSettlement(escrow.id);
+      await acceptSettlement.mutateAsync();
       setConfirmAccept(false);
       await onUpdated();
     } catch (err: unknown) {
-      onError(
-        err instanceof Error ? err.message : 'Failed to accept settlement'
-      );
-    } finally {
-      setSubmitting(false);
+      onError(getApiErrorMessage(err) || 'Failed to accept settlement');
     }
   };
 

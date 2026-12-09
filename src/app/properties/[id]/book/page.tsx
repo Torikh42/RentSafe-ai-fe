@@ -1,10 +1,11 @@
 'use client';
 
-import { use, useState, useEffect } from 'react';
+import { use, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { usePropertyDetail } from '@/hooks/use-property-discovery';
-import { api } from '@/lib/api';
+import { useCreateBooking } from '@/hooks/queries/use-bookings';
+import { getApiErrorMessage } from '@/lib/api-error';
 import { Navbar } from '@/components/navbar';
 import { Footer } from '@/components/footer';
 import { BookingDetailHero } from '@/components/properties/BookingDetailHero';
@@ -14,29 +15,30 @@ interface BookingPageProps {
   params: Promise<{ id: string }>;
 }
 
+function getDefaultBookingDates() {
+  const today = new Date();
+  const nextYear = new Date(today);
+  nextYear.setFullYear(today.getFullYear() + 1);
+  return {
+    start: today.toISOString().split('T')[0],
+    end: nextYear.toISOString().split('T')[0],
+  };
+}
+
 export default function BookingPage({ params }: BookingPageProps) {
   const { id } = use(params);
   const router = useRouter();
   const { data, isLoading, error } = usePropertyDetail(id);
   const property = data?.data;
+  const createBookingMutation = useCreateBooking();
 
-  // Initialize dates: start is today, end is 1 year from now
-  const [startDate, setStartDate] = useState('');
-  const [endDate, setEndDate] = useState('');
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [startDate, setStartDate] = useState(
+    () => getDefaultBookingDates().start
+  );
+  const [endDate, setEndDate] = useState(() => getDefaultBookingDates().end);
   const [errorMessage, setErrorMessage] = useState('');
   const [successMessage, setSuccessMessage] = useState('');
-
-  useEffect(() => {
-    const today = new Date();
-    const todayStr = today.toISOString().split('T')[0];
-    setStartDate(todayStr);
-
-    const nextYear = new Date();
-    nextYear.setFullYear(today.getFullYear() + 1);
-    const nextYearStr = nextYear.toISOString().split('T')[0];
-    setEndDate(nextYearStr);
-  }, []);
+  const isSubmitting = createBookingMutation.isPending;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -45,18 +47,14 @@ export default function BookingPage({ params }: BookingPageProps) {
       return;
     }
 
-    setIsSubmitting(true);
     setErrorMessage('');
     setSuccessMessage('');
 
     try {
-      const isoStartDate = new Date(startDate).toISOString();
-      const isoEndDate = new Date(endDate).toISOString();
-
-      await api.bookings.create({
+      await createBookingMutation.mutateAsync({
         propertyId: id,
-        startDate: isoStartDate,
-        endDate: isoEndDate,
+        startDate: new Date(startDate).toISOString(),
+        endDate: new Date(endDate).toISOString(),
       });
 
       setSuccessMessage('Permohonan sewa Anda berhasil dikirim!');
@@ -64,11 +62,9 @@ export default function BookingPage({ params }: BookingPageProps) {
         router.push('/dashboard');
       }, 2000);
     } catch (err: unknown) {
-      const msg =
-        err instanceof Error ? err.message : 'Gagal mengirim permohonan sewa';
-      setErrorMessage(msg);
-    } finally {
-      setIsSubmitting(false);
+      setErrorMessage(
+        getApiErrorMessage(err) || 'Gagal mengirim permohonan sewa'
+      );
     }
   };
 

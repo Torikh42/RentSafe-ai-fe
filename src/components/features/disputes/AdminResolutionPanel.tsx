@@ -2,7 +2,8 @@
 
 import { useState } from 'react';
 import { Loader2, ShieldAlert } from 'lucide-react';
-import { api } from '@/lib/api';
+import { useDisputeActions } from '@/hooks/queries/use-disputes';
+import { getApiErrorMessage } from '@/lib/api-error';
 import { DisputeDetail } from '@/types/dispute';
 import { formatCurrency } from './dispute-helpers';
 
@@ -17,11 +18,12 @@ export function AdminResolutionPanel({
   onUpdated,
   onError,
 }: AdminResolutionPanelProps) {
+  const { adminResolve } = useDisputeActions(dispute.id);
   const depositAmount = dispute.contract.depositAmount;
   const [deductionInput, setDeductionInput] = useState('0');
   const [reasoning, setReasoning] = useState('');
   const [confirming, setConfirming] = useState(false);
-  const [submitting, setSubmitting] = useState(false);
+  const submitting = adminResolve.isPending;
 
   const numericDeduction = Number(deductionInput);
   const clampedDeduction = Number.isFinite(numericDeduction)
@@ -35,20 +37,15 @@ export function AdminResolutionPanel({
       return;
     }
     try {
-      setSubmitting(true);
       onError(null);
-      await api.disputes.adminResolve(dispute.id, {
+      await adminResolve.mutateAsync({
         deductionAmount: clampedDeduction,
         reasoning: reasoning.trim(),
       });
       setConfirming(false);
       await onUpdated();
     } catch (err: unknown) {
-      onError(
-        err instanceof Error ? err.message : 'Failed to issue binding decision'
-      );
-    } finally {
-      setSubmitting(false);
+      onError(getApiErrorMessage(err) || 'Failed to issue binding decision');
     }
   };
 

@@ -1,3 +1,4 @@
+import '@/lib/api-config';
 import type { Metadata, Viewport } from 'next';
 import { Inter, Plus_Jakarta_Sans, Space_Grotesk } from 'next/font/google';
 import './globals.css';

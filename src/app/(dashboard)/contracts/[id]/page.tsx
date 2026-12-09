@@ -1,14 +1,19 @@
 'use client';
 
-import { use, useState, useEffect, useCallback } from 'react';
+import { use, useState } from 'react';
 import Link from 'next/link';
 import { useSession } from '@/lib/auth-client';
-import { api } from '@/lib/api';
-import type { Property } from '@/types/property';
+import {
+  useContractDetail,
+  useContractFairness,
+  useGenerateContract,
+  useSignContract,
+} from '@/hooks/queries/use-contracts';
+import { usePropertyDetail } from '@/hooks/use-property-discovery';
+import { getApiErrorMessage } from '@/lib/api-error';
 import { AIAnalysisSummary } from '@/components/contracts/AIAnalysisSummary';
 import { ContractPaperViewer } from '@/components/contracts/ContractPaperViewer';
 import { ContractStickyActions } from '@/components/contracts/ContractStickyActions';
-import type { Contract } from '@/types/contract';
 
 interface ContractPageProps {
   params: Promise<{ id: string }>;
@@ -18,82 +23,47 @@ export default function ContractPage({ params }: ContractPageProps) {
   const { id } = use(params);
   const { data: session, isPending } = useSession();
 
-  const [contract, setContract] = useState<Contract | null>(null);
-  const [property, setProperty] = useState<Property | null>(null);
-  const [fairness, setFairness] = useState<{
-    score: number;
-    summary: string;
-  } | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [actionLoading, setActionLoading] = useState(false);
-  const [errorMessage, setErrorMessage] = useState('');
+  const contractQuery = useContractDetail(id, Boolean(session));
+  const contract = contractQuery.data ?? null;
+  const propertyQuery = usePropertyDetail(contract?.propertyId ?? null);
+  const property = propertyQuery.data?.data ?? null;
+  const fairnessQuery = useContractFairness(id, Boolean(session && contract));
 
-  const loadData = useCallback(async () => {
-    try {
-      setLoading(true);
-      setErrorMessage('');
+  const signMutation = useSignContract(id);
+  const generateMutation = useGenerateContract(id);
+  const [actionError, setActionError] = useState('');
 
-      const contractRes = await api.contracts.getDetail(id);
-      const cData = contractRes.data as unknown as Contract;
-      setContract(cData);
-
-      const propRes = await api.properties.getDetail(cData.propertyId);
-      setProperty(propRes.data);
-
-      try {
-        const fairnessRes = await api.contracts.getFairness(id);
-        setFairness(fairnessRes.data);
-      } catch (err) {
-        console.warn('Failed to fetch fairness score, using fallback', err);
-        setFairness({
-          score: cData.fairnessScore || 50,
-          summary: `Evaluasi AI menunjukkan kesepakatan berimbang dengan nilai keadilan ${cData.fairnessScore || 50}/100.`,
-        });
-      }
-    } catch (err: unknown) {
-      const msg =
-        err instanceof Error ? err.message : 'Gagal memuat detail kontrak';
-      setErrorMessage(msg);
-    } finally {
-      setLoading(false);
-    }
-  }, [id]);
-
-  useEffect(() => {
-    if (session) {
-      loadData();
-    }
-  }, [session, loadData]);
+  const loading = contractQuery.isLoading;
+  const actionLoading = signMutation.isPending || generateMutation.isPending;
+  const fairness =
+    fairnessQuery.data ??
+    (contract
+      ? {
+          score: contract.fairnessScore || 50,
+          summary: `Evaluasi AI menunjukkan kesepakatan berimbang dengan nilai keadilan ${contract.fairnessScore || 50}/100.`,
+        }
+      : null);
+  const errorMessage =
+    actionError ||
+    (contractQuery.error ? getApiErrorMessage(contractQuery.error) : '');
 
   const handleSign = async () => {
     if (!contract) return;
-    setActionLoading(true);
-    setErrorMessage('');
+    setActionError('');
     try {
-      await api.contracts.sign(contract.id);
-      await loadData();
+      await signMutation.mutateAsync();
     } catch (err: unknown) {
-      const msg =
-        err instanceof Error ? err.message : 'Gagal menandatangani kontrak';
-      setErrorMessage(msg);
-    } finally {
-      setActionLoading(false);
+      setActionError(getApiErrorMessage(err) || 'Gagal menandatangani kontrak');
     }
   };
 
   const handleGenerate = async () => {
     if (!contract) return;
-    setActionLoading(true);
-    setErrorMessage('');
+    setActionError('');
     try {
-      await api.contracts.generate(contract.bookingId);
-      await loadData();
+      await generateMutation.mutateAsync(contract.bookingId);
     } catch (err: unknown) {
-      const msg =
-        err instanceof Error ? err.message : 'Gagal menghasilkan kontrak';
-      setErrorMessage(msg);
-    } finally {
-      setActionLoading(false);
+      setActionError(getApiErrorMessage(err) || 'Gagal menghasilkan kontrak');
     }
   };
 

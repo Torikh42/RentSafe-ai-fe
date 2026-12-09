@@ -1,8 +1,8 @@
 'use client';
 
-import { useState, useEffect, useCallback } from 'react';
-import { api } from '@/lib/api';
-import type { Booking } from '@/types/booking';
+import { useState } from 'react';
+import { useMyBookings, useRespondBooking } from '@/hooks/queries/use-bookings';
+import { getApiErrorMessage } from '@/lib/api-error';
 import {
   Loader2,
   Calendar,
@@ -21,49 +21,28 @@ const formatDate = (date: string) =>
   });
 
 export default function LandlordBookingsPage() {
-  const [bookings, setBookings] = useState<Booking[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const { data, isLoading, error, refetch } = useMyBookings();
+  const respondBooking = useRespondBooking();
+  const bookings = data?.data ?? [];
+
   const [actionError, setActionError] = useState<string | null>(null);
   const [confirmRejectId, setConfirmRejectId] = useState<string | null>(null);
   const [processingId, setProcessingId] = useState<string | null>(null);
-
-  const loadBookings = useCallback(async () => {
-    try {
-      setLoading(true);
-      setError(null);
-      const res = await api.bookings.listMy();
-      setBookings(res.data);
-    } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : 'Failed to load');
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    loadBookings();
-  }, [loadBookings]);
 
   const handleAction = async (id: string, action: 'accept' | 'reject') => {
     try {
       setActionError(null);
       setProcessingId(id);
-      await (action === 'accept'
-        ? api.bookings.accept(id)
-        : api.bookings.reject(id));
+      await respondBooking.mutateAsync({ id, action });
       setConfirmRejectId(null);
-      await loadBookings();
     } catch (err) {
-      setActionError(
-        err instanceof Error ? err.message : `Failed to ${action} booking`
-      );
+      setActionError(getApiErrorMessage(err) || `Failed to ${action} booking`);
     } finally {
       setProcessingId(null);
     }
   };
 
-  if (loading)
+  if (isLoading)
     return (
       <div className="flex h-[50vh] items-center justify-center">
         <Loader2 className="h-8 w-8 animate-spin text-primary-500" />
@@ -72,9 +51,9 @@ export default function LandlordBookingsPage() {
   if (error)
     return (
       <div className="rounded-xl border border-red-200 bg-red-50 p-6 text-center text-red-600">
-        <p className="font-semibold">{error}</p>
+        <p className="font-semibold">{getApiErrorMessage(error)}</p>
         <button
-          onClick={loadBookings}
+          onClick={() => void refetch()}
           className="mt-4 rounded-lg bg-red-100 px-4 py-2 text-sm font-medium hover:bg-red-200"
         >
           Try Again

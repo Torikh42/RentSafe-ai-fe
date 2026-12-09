@@ -9,7 +9,8 @@ import {
   Sparkles,
   XCircle,
 } from 'lucide-react';
-import { api } from '@/lib/api';
+import { useDisputeActions } from '@/hooks/queries/use-disputes';
+import { getApiErrorMessage } from '@/lib/api-error';
 import { DisputeDetail } from '@/types/dispute';
 import { formatCurrency, formatDateTime } from './dispute-helpers';
 
@@ -26,10 +27,11 @@ export function DisputeVerdictCard({
   onUpdated,
   onError,
 }: DisputeVerdictCardProps) {
+  const { acceptVerdict, rejectVerdict } = useDisputeActions(dispute.id);
   const [confirmAction, setConfirmAction] = useState<
     'accept' | 'reject' | null
   >(null);
-  const [submitting, setSubmitting] = useState(false);
+  const submitting = acceptVerdict.isPending || rejectVerdict.isPending;
 
   const isTenant = currentUserId === dispute.contract.tenantId;
   const isLandlord = currentUserId === dispute.contract.landlordId;
@@ -44,21 +46,16 @@ export function DisputeVerdictCard({
 
   const runDecision = async (decision: 'accept' | 'reject') => {
     try {
-      setSubmitting(true);
       onError(null);
       if (decision === 'accept') {
-        await api.disputes.accept(dispute.id);
+        await acceptVerdict.mutateAsync();
       } else {
-        await api.disputes.reject(dispute.id);
+        await rejectVerdict.mutateAsync();
       }
       setConfirmAction(null);
       await onUpdated();
     } catch (err: unknown) {
-      onError(
-        err instanceof Error ? err.message : `Failed to ${decision} verdict`
-      );
-    } finally {
-      setSubmitting(false);
+      onError(getApiErrorMessage(err) || `Failed to ${decision} verdict`);
     }
   };
 

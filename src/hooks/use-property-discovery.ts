@@ -1,26 +1,50 @@
 'use client';
 
-import { useQuery, useInfiniteQuery } from '@tanstack/react-query';
-import { api } from '@/lib/api';
+import '@/lib/api-config';
+import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
+import {
+  getPropertyDetail,
+  getPropertyInspections,
+  listProperties,
+  searchProperties,
+} from '@/lib/api/sdk.gen';
+import { queryKeys } from '@/lib/query-keys';
+import type { InspectionResponse } from '@/types/inspection';
 
 export function usePropertiesList(limit: number = 12) {
   return useInfiniteQuery({
-    queryKey: ['properties', 'list', limit],
-    queryFn: ({ pageParam }) =>
-      api.properties.list(pageParam as string | undefined, limit),
-    getNextPageParam: (lastPage) => lastPage.pagination.nextCursor || undefined,
+    queryKey: queryKeys.properties.list(limit),
+    queryFn: async ({ pageParam }) => {
+      const { data } = await listProperties({
+        query: {
+          cursor: pageParam,
+          limit,
+        },
+      });
+      return data;
+    },
+    getNextPageParam: (lastPage) => lastPage.pagination.nextCursor ?? undefined,
     initialPageParam: undefined as string | undefined,
-    staleTime: 5 * 60 * 1000, // 5 minutes
+    staleTime: 5 * 60 * 1000,
   });
 }
 
 export function usePropertyDetail(id: string | null) {
   return useQuery({
-    queryKey: ['properties', 'detail', id],
-    queryFn: () =>
-      id ? api.properties.getDetail(id) : Promise.reject('No ID'),
-    enabled: !!id,
-    staleTime: 10 * 60 * 1000, // 10 minutes
+    queryKey: queryKeys.properties.detail(id ?? ''),
+    queryFn: async () => {
+      if (!id) throw new Error('No ID');
+      const { data } = await getPropertyDetail({ path: { id } });
+      return {
+        ...data,
+        data: {
+          ...data.data,
+          available: data.data.available ?? true,
+        },
+      };
+    },
+    enabled: Boolean(id),
+    staleTime: 10 * 60 * 1000,
   });
 }
 
@@ -30,31 +54,47 @@ export function usePropertySearch(
   limit: number = 12
 ) {
   return useInfiniteQuery({
-    queryKey: ['properties', 'search', query, filters, limit],
-    queryFn: ({ pageParam }) =>
-      api.properties.search(
-        query,
-        filters,
-        pageParam as string | undefined,
-        limit
-      ),
-    getNextPageParam: (lastPage) => lastPage.pagination.nextCursor || undefined,
+    queryKey: queryKeys.properties.search({
+      query,
+      minPrice: filters?.minPrice,
+      maxPrice: filters?.maxPrice,
+      available: filters?.available,
+      limit,
+    }),
+    queryFn: async ({ pageParam }) => {
+      const { data } = await searchProperties({
+        query: {
+          q: query || undefined,
+          minPrice: filters?.minPrice,
+          maxPrice: filters?.maxPrice,
+          available:
+            filters?.available !== undefined
+              ? String(filters.available)
+              : undefined,
+          cursor: pageParam,
+          limit,
+        },
+      });
+      return data;
+    },
+    getNextPageParam: (lastPage) => lastPage.pagination.nextCursor ?? undefined,
     initialPageParam: undefined as string | undefined,
     enabled:
-      !!query ||
-      (filters && Object.values(filters).some((v) => v !== undefined)),
-    staleTime: 5 * 60 * 1000, // 5 minutes
+      Boolean(query) ||
+      Boolean(filters && Object.values(filters).some((v) => v !== undefined)),
+    staleTime: 5 * 60 * 1000,
   });
 }
 
 export function usePropertyInspections(propertyId: string | null) {
   return useQuery({
-    queryKey: ['properties', propertyId, 'inspections'],
-    queryFn: () =>
-      propertyId
-        ? api.inspections.getByProperty(propertyId)
-        : Promise.reject('No Property ID'),
-    enabled: !!propertyId,
+    queryKey: queryKeys.inspections.byProperty(propertyId ?? ''),
+    queryFn: async () => {
+      if (!propertyId) throw new Error('No Property ID');
+      const { data } = await getPropertyInspections({ path: { propertyId } });
+      return data as unknown as InspectionResponse[];
+    },
+    enabled: Boolean(propertyId),
     staleTime: 5 * 60 * 1000,
   });
 }

@@ -1,12 +1,15 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useState } from 'react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { AlertCircle, ArrowLeft, Loader2, Sparkles } from 'lucide-react';
-import { api } from '@/lib/api';
+import {
+  useDisputeActions,
+  useDisputeDetail,
+} from '@/hooks/queries/use-disputes';
+import { getApiErrorMessage } from '@/lib/api-error';
 import { useSession } from '@/lib/auth-client';
-import { DisputeDetail } from '@/types/dispute';
 import {
   DISPUTE_STATUS_META,
   formatCurrency,
@@ -22,61 +25,34 @@ export default function DisputeDetailPage() {
   const id = params.id as string;
   const { data: session, isPending: sessionPending } = useSession();
 
-  const [dispute, setDispute] = useState<DisputeDetail | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [mediating, setMediating] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const {
+    data: dispute = null,
+    isLoading,
+    error: queryError,
+    refetch,
+  } = useDisputeDetail(id, Boolean(session && id));
+  const { mediate } = useDisputeActions(id);
+  const [actionError, setError] = useState<string | null>(null);
 
-  const reloadDetail = useCallback(async () => {
-    const res = await api.disputes.getDetail(id);
-    setDispute(res.data);
-  }, [id]);
+  const mediating = mediate.isPending;
+  const error =
+    actionError ?? (queryError ? getApiErrorMessage(queryError) : null);
 
-  useEffect(() => {
-    if (!session || !id) return;
-    let cancelled = false;
-    void api.disputes
-      .getDetail(id)
-      .then((res) => {
-        if (!cancelled) {
-          setDispute(res.data);
-          setError(null);
-        }
-      })
-      .catch((err: unknown) => {
-        if (!cancelled) {
-          setError(
-            err instanceof Error ? err.message : 'Failed to load dispute case'
-          );
-        }
-      })
-      .finally(() => {
-        if (!cancelled) {
-          setLoading(false);
-        }
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [session, id]);
+  const reloadDetail = async () => {
+    await refetch();
+  };
 
   const handleRequestMediation = async () => {
     if (!dispute) return;
     try {
-      setMediating(true);
       setError(null);
-      await api.disputes.mediate(dispute.id);
-      await reloadDetail();
+      await mediate.mutateAsync();
     } catch (err: unknown) {
-      setError(
-        err instanceof Error ? err.message : 'Failed to generate AI mediation'
-      );
-    } finally {
-      setMediating(false);
+      setError(getApiErrorMessage(err) || 'Failed to generate AI mediation');
     }
   };
 
-  if (sessionPending || loading) {
+  if (sessionPending || isLoading) {
     return (
       <div className="flex h-[50vh] items-center justify-center">
         <Loader2 className="h-8 w-8 animate-spin text-primary-500" />

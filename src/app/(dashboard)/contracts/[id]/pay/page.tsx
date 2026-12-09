@@ -1,11 +1,11 @@
 'use client';
 
-import { use, useState, useEffect, useCallback } from 'react';
+import { use } from 'react';
 import Link from 'next/link';
 import { useSession } from '@/lib/auth-client';
-import { api } from '@/lib/api';
-import type { Property } from '@/types/property';
-import type { Contract } from '@/types/contract';
+import { useContractDetail } from '@/hooks/queries/use-contracts';
+import { usePropertyDetail } from '@/hooks/use-property-discovery';
+import { getApiErrorMessage } from '@/lib/api-error';
 import { PaymentCheckout } from '@/components/features/escrows/PaymentCheckout';
 
 interface PayContractPageProps {
@@ -16,36 +16,18 @@ export default function PayContractPage({ params }: PayContractPageProps) {
   const { id } = use(params);
   const { data: session, isPending } = useSession();
 
-  const [contract, setContract] = useState<Contract | null>(null);
-  const [property, setProperty] = useState<Property | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [errorMessage, setErrorMessage] = useState('');
+  const contractQuery = useContractDetail(id, Boolean(session));
+  const contract = contractQuery.data ?? null;
+  const propertyQuery = usePropertyDetail(contract?.propertyId ?? null);
+  const property = propertyQuery.data?.data ?? null;
 
-  const loadData = useCallback(async () => {
-    try {
-      setLoading(true);
-      setErrorMessage('');
-
-      const contractRes = await api.contracts.getDetail(id);
-      const cData = contractRes.data as unknown as Contract;
-      setContract(cData);
-
-      const propRes = await api.properties.getDetail(cData.propertyId);
-      setProperty(propRes.data);
-    } catch (err: unknown) {
-      const msg =
-        err instanceof Error ? err.message : 'Gagal memuat detail kontrak';
-      setErrorMessage(msg);
-    } finally {
-      setLoading(false);
-    }
-  }, [id]);
-
-  useEffect(() => {
-    if (session) {
-      loadData();
-    }
-  }, [session, loadData]);
+  const loading =
+    contractQuery.isLoading || (Boolean(contract) && propertyQuery.isLoading);
+  const errorMessage = contractQuery.error
+    ? getApiErrorMessage(contractQuery.error)
+    : propertyQuery.error
+      ? getApiErrorMessage(propertyQuery.error)
+      : '';
 
   if (isPending || loading) {
     return (

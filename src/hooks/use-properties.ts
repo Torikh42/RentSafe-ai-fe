@@ -1,24 +1,30 @@
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { fetchApi } from '../lib/api';
+import '@/lib/api-config';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import {
+  createProperty,
+  deleteProperty,
+  listMyProperties,
+  updateProperty,
+} from '@/lib/api/sdk.gen';
+import { queryKeys } from '@/lib/query-keys';
 import type {
-  PropertiesListResponse,
-  PropertyResponse,
   CreatePropertyInput,
   UpdatePropertyInput,
-} from '../types/property';
-
-export const propertyKeys = {
-  all: ['properties'] as const,
-  lists: () => [...propertyKeys.all, 'list'] as const,
-  list: (filters: string) => [...propertyKeys.lists(), { filters }] as const,
-  details: () => [...propertyKeys.all, 'detail'] as const,
-  detail: (id: string) => [...propertyKeys.details(), id] as const,
-};
+} from '@/types/property';
 
 export function useGetMyProperties() {
   return useQuery({
-    queryKey: propertyKeys.lists(),
-    queryFn: () => fetchApi<PropertiesListResponse>('/api/properties/me'),
+    queryKey: queryKeys.properties.mine(),
+    queryFn: async () => {
+      const { data } = await listMyProperties();
+      return {
+        ...data,
+        data: data.data.map((item) => ({
+          ...item,
+          available: item.available ?? true,
+        })),
+      };
+    },
   });
 }
 
@@ -26,25 +32,24 @@ export function useCreateProperty() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (data: CreatePropertyInput) => {
-      const formData = new FormData();
-      Object.entries(data).forEach(([key, value]) => {
-        if (value !== undefined && value !== null) {
-          if (key === 'image' && value instanceof File) {
-            formData.append('image', value);
-          } else {
-            formData.append(key, String(value));
-          }
-        }
+    mutationFn: async (input: CreatePropertyInput) => {
+      const { data } = await createProperty({
+        body: {
+          name: input.name,
+          address: input.address,
+          price: input.price,
+          description: input.description,
+          available:
+            input.available !== undefined ? String(input.available) : undefined,
+          image: input.image instanceof File ? input.image : undefined,
+        },
       });
-
-      return fetchApi<PropertyResponse>('/api/properties', {
-        method: 'POST',
-        body: formData,
-      });
+      return data;
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: propertyKeys.lists() });
+      void queryClient.invalidateQueries({
+        queryKey: queryKeys.properties.all,
+      });
     },
   });
 }
@@ -53,27 +58,33 @@ export function useUpdateProperty() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: ({ id, data }: { id: string; data: UpdatePropertyInput }) => {
-      const formData = new FormData();
-      Object.entries(data).forEach(([key, value]) => {
-        if (value !== undefined && value !== null) {
-          if (key === 'image' && value instanceof File) {
-            formData.append('image', value);
-          } else {
-            formData.append(key, String(value));
-          }
-        }
+    mutationFn: async ({
+      id,
+      data: input,
+    }: {
+      id: string;
+      data: UpdatePropertyInput;
+    }) => {
+      const { data } = await updateProperty({
+        path: { id },
+        body: {
+          name: input.name,
+          address: input.address,
+          price: input.price,
+          description: input.description,
+          available:
+            input.available !== undefined ? String(input.available) : undefined,
+          image: input.image instanceof File ? input.image : undefined,
+        },
       });
-
-      return fetchApi<PropertyResponse>(`/api/properties/${id}`, {
-        method: 'PATCH',
-        body: formData,
-      });
+      return data;
     },
     onSuccess: (_, variables) => {
-      queryClient.invalidateQueries({ queryKey: propertyKeys.lists() });
-      queryClient.invalidateQueries({
-        queryKey: propertyKeys.detail(variables.id),
+      void queryClient.invalidateQueries({
+        queryKey: queryKeys.properties.all,
+      });
+      void queryClient.invalidateQueries({
+        queryKey: queryKeys.properties.detail(variables.id),
       });
     },
   });
@@ -83,12 +94,14 @@ export function useDeleteProperty() {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (id: string) =>
-      fetchApi<{ message: string }>(`/api/properties/${id}`, {
-        method: 'DELETE',
-      }),
+    mutationFn: async (id: string) => {
+      const { data } = await deleteProperty({ path: { id } });
+      return data;
+    },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: propertyKeys.lists() });
+      void queryClient.invalidateQueries({
+        queryKey: queryKeys.properties.all,
+      });
     },
   });
 }

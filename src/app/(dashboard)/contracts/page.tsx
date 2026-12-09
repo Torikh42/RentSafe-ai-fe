@@ -1,7 +1,7 @@
 'use client';
 
-import { useState, useEffect, useCallback } from 'react';
-import { api } from '@/lib/api';
+import { useMyContracts } from '@/hooks/queries/use-contracts';
+import { getApiErrorMessage } from '@/lib/api-error';
 import { useSession } from '@/lib/auth-client';
 import {
   Loader2,
@@ -14,28 +14,6 @@ import {
 } from 'lucide-react';
 import Link from 'next/link';
 
-type Contract = {
-  id: string;
-  propertyId: string;
-  tenantId: string;
-  landlordId: string;
-  startDate: string;
-  endDate: string;
-  status:
-    | 'draft'
-    | 'pending_signature'
-    | 'pending_payment'
-    | 'active'
-    | 'completed'
-    | 'expired'
-    | 'terminated';
-  fairnessScore?: number | null;
-  createdAt: string;
-  property?: { id: string; name: string; address: string };
-  tenant?: { id: string; name: string; email: string };
-  landlord?: { id: string; name: string; email: string };
-};
-
 const formatDate = (date: string) =>
   new Date(date).toLocaleDateString('en-US', {
     month: 'short',
@@ -47,30 +25,14 @@ export default function ContractsPage() {
   const { data: session, isPending: sessionPending } = useSession();
   const userRole = (session?.user as { role?: string })?.role ?? 'tenant';
 
-  const [contracts, setContracts] = useState<Contract[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const {
+    data: contracts = [],
+    isLoading,
+    error,
+    refetch,
+  } = useMyContracts(Boolean(session));
 
-  const loadContracts = useCallback(async () => {
-    try {
-      setLoading(true);
-      setError(null);
-      const res = await api.contracts.listMy();
-      setContracts(res.data as unknown as Contract[]);
-    } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : 'Failed to load');
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    if (session) {
-      loadContracts();
-    }
-  }, [session, loadContracts]);
-
-  if (sessionPending || loading)
+  if (sessionPending || isLoading)
     return (
       <div className="flex h-[50vh] items-center justify-center">
         <Loader2 className="h-8 w-8 animate-spin text-primary-500" />
@@ -80,9 +42,9 @@ export default function ContractsPage() {
   if (error)
     return (
       <div className="rounded-xl border border-red-200 bg-red-50 p-6 text-center text-red-600">
-        <p className="font-semibold">{error}</p>
+        <p className="font-semibold">{getApiErrorMessage(error)}</p>
         <button
-          onClick={loadContracts}
+          onClick={() => void refetch()}
           className="mt-4 rounded-lg bg-red-100 px-4 py-2 text-sm font-medium hover:bg-red-200"
         >
           Try Again

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import Link from 'next/link';
 import {
   AlertCircle,
@@ -9,7 +9,8 @@ import {
   Scale,
   ShieldAlert,
 } from 'lucide-react';
-import { api } from '@/lib/api';
+import { useMyDisputes } from '@/hooks/queries/use-disputes';
+import { getApiErrorMessage } from '@/lib/api-error';
 import { useSession } from '@/lib/auth-client';
 import { Dispute } from '@/types/dispute';
 import {
@@ -42,54 +43,23 @@ function matchesTab(dispute: Dispute, tab: FilterTab): boolean {
 export default function DisputesPage() {
   const { data: session, isPending: sessionPending } = useSession();
   const userRole = (session?.user as { role?: string })?.role ?? 'tenant';
-  const [disputes, setDisputes] = useState<Dispute[]>([]);
   const [activeTab, setActiveTab] = useState<FilterTab>('all');
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => {
-    if (!session) return;
-    let cancelled = false;
-    void api.disputes
-      .listMy()
-      .then((res) => {
-        if (!cancelled) {
-          setDisputes(res.data);
-          setError(null);
-        }
-      })
-      .catch((err: unknown) => {
-        if (!cancelled) {
-          setError(
-            err instanceof Error ? err.message : 'Failed to load disputes'
-          );
-        }
-      })
-      .finally(() => {
-        if (!cancelled) {
-          setLoading(false);
-        }
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [session]);
+  const {
+    data: disputes = [],
+    isLoading,
+    error: queryError,
+    refetch,
+  } = useMyDisputes(undefined, Boolean(session));
+  const error = queryError ? getApiErrorMessage(queryError) : null;
 
   const handleRetry = () => {
-    setLoading(true);
-    setError(null);
-    void api.disputes
-      .listMy()
-      .then((res) => setDisputes(res.data))
-      .catch((err: unknown) =>
-        setError(err instanceof Error ? err.message : 'Failed to load disputes')
-      )
-      .finally(() => setLoading(false));
+    void refetch();
   };
 
   const filtered = disputes.filter((d) => matchesTab(d, activeTab));
 
-  if (sessionPending || loading) {
+  if (sessionPending || isLoading) {
     return (
       <div className="flex h-[50vh] items-center justify-center">
         <Loader2 className="h-8 w-8 animate-spin text-primary-500" />

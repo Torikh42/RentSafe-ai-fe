@@ -1,18 +1,12 @@
 'use client';
 
 import { useState } from 'react';
-import {
-  CheckCircle2,
-  Loader2,
-  Scale,
-  ShieldAlert,
-  Sparkles,
-  XCircle,
-} from 'lucide-react';
+import { Scale, ShieldAlert, Sparkles } from 'lucide-react';
 import { useDisputeActions } from '@/hooks/queries/use-disputes';
 import { getApiErrorMessage } from '@/lib/api-error';
 import { DisputeDetail } from '@/types/dispute';
 import { formatCurrency, formatDateTime } from './dispute-helpers';
+import { VerdictDecisionActions } from './VerdictDecisionActions';
 
 interface DisputeVerdictCardProps {
   dispute: DisputeDetail;
@@ -95,8 +89,8 @@ export function DisputeVerdictCard({
                 )}
                 <h3 className="text-lg font-bold text-secondary-900">
                   {verdict.issuedBy === 'admin'
-                    ? 'Admin Final Verdict'
-                    : `AI Mediation Verdict (Round ${verdict.round}/2)`}
+                    ? 'Admin Binding Verdict'
+                    : `AI Mediation Verdict (Round ${verdict.round})`}
                 </h3>
               </div>
               <span className="text-xs text-secondary-500">
@@ -135,99 +129,26 @@ export function DisputeVerdictCard({
                   {confidencePct}%
                 </span>
               </div>
-              <div className="h-2 w-full rounded-full bg-secondary-100 overflow-hidden">
-                <div
-                  className="h-full rounded-full bg-primary-500"
-                  style={{ width: `${confidencePct}%` }}
-                />
-              </div>
+              <progress
+                value={confidencePct}
+                max={100}
+                aria-label="Decision confidence percentage"
+                className="h-2 w-full overflow-hidden rounded-full [&::-webkit-progress-bar]:bg-secondary-100 [&::-webkit-progress-value]:bg-primary-500 [&::-moz-progress-bar]:bg-primary-500"
+              />
             </div>
 
             {isLatest && verdict.issuedBy === 'ai' && (
-              <div className="flex flex-wrap items-center gap-3 pt-2 border-t border-secondary-100 text-xs">
-                <span
-                  className={`rounded-full px-2.5 py-1 font-semibold ${
-                    dispute.acceptedByTenant
-                      ? 'bg-success-50 text-success-700'
-                      : 'bg-secondary-100 text-secondary-600'
-                  }`}
-                >
-                  Tenant:{' '}
-                  {dispute.acceptedByTenant ? 'Accepted' : 'Pending response'}
-                </span>
-                <span
-                  className={`rounded-full px-2.5 py-1 font-semibold ${
-                    dispute.acceptedByLandlord
-                      ? 'bg-success-50 text-success-700'
-                      : 'bg-secondary-100 text-secondary-600'
-                  }`}
-                >
-                  Landlord:{' '}
-                  {dispute.acceptedByLandlord ? 'Accepted' : 'Pending response'}
-                </span>
-              </div>
-            )}
-
-            {isLatest && waitingOtherParty && (
-              <p className="text-sm text-primary-700 font-medium">
-                You accepted this verdict. Waiting for the other party to
-                respond.
-              </p>
-            )}
-
-            {isLatest && canRespond && !confirmAction && (
-              <div className="flex flex-wrap gap-3 pt-1">
-                <button
-                  type="button"
-                  onClick={() => setConfirmAction('accept')}
-                  disabled={submitting}
-                  className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-primary-500 px-4 py-2.5 text-sm font-semibold text-white hover:bg-primary-600 disabled:opacity-60"
-                >
-                  <CheckCircle2 className="h-4 w-4" /> Accept Verdict
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setConfirmAction('reject')}
-                  disabled={submitting}
-                  className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-error-500/30 bg-error-50 px-4 py-2.5 text-sm font-semibold text-error-700 hover:bg-error-500/10 disabled:opacity-60"
-                >
-                  <XCircle className="h-4 w-4" />
-                  {dispute.mediationRound < 2
-                    ? 'Reject & Continue to Round 2'
-                    : 'Reject & Escalate to Admin'}
-                </button>
-              </div>
-            )}
-
-            {isLatest && canRespond && confirmAction && (
-              <div className="rounded-xl border border-secondary-200 bg-secondary-50 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-                <p className="text-sm font-medium text-secondary-900">
-                  {confirmAction === 'accept'
-                    ? 'Confirm accepting this verdict? Once both parties accept, escrow settles immediately.'
-                    : dispute.mediationRound < 2
-                      ? 'Confirm rejecting Round 1 verdict and reopening Round 2 mediation?'
-                      : 'Confirm rejecting the final AI round and escalating this dispute to an Admin?'}
-                </p>
-                <div className="flex gap-2 shrink-0">
-                  <button
-                    type="button"
-                    onClick={() => runDecision(confirmAction)}
-                    disabled={submitting}
-                    className="inline-flex cursor-pointer items-center gap-2 rounded-lg bg-secondary-900 px-4 py-2 text-sm font-semibold text-white hover:bg-secondary-800 disabled:opacity-60"
-                  >
-                    {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
-                    Confirm
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setConfirmAction(null)}
-                    disabled={submitting}
-                    className="cursor-pointer rounded-lg border border-secondary-200 bg-white px-4 py-2 text-sm font-medium text-secondary-700 hover:bg-secondary-50"
-                  >
-                    Cancel
-                  </button>
-                </div>
-              </div>
+              <VerdictDecisionActions
+                mediationRound={dispute.mediationRound}
+                acceptedByTenant={dispute.acceptedByTenant}
+                acceptedByLandlord={dispute.acceptedByLandlord}
+                canRespond={canRespond}
+                waitingOtherParty={waitingOtherParty}
+                confirmAction={confirmAction}
+                submitting={submitting}
+                onSelectAction={setConfirmAction}
+                onConfirmDecision={runDecision}
+              />
             )}
           </div>
         );

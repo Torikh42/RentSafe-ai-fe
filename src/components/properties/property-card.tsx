@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import Image from 'next/image';
 import Link from 'next/link';
 import { type Property } from '@/types/property';
 import { Badge } from '@/components/ui/badge';
@@ -29,9 +30,11 @@ export function PropertyCard({
         {/* Minimal Image Thumbnail */}
         <div className="relative size-16 shrink-0 overflow-hidden rounded-sm bg-muted/50 border border-border/40">
           {property.image ? (
-            <img
+            <Image
               src={property.image}
               alt={property.name}
+              fill
+              unoptimized
               className="size-full object-cover grayscale transition-all duration-300 group-hover:grayscale-0"
             />
           ) : (

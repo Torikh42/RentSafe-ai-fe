@@ -1,6 +1,7 @@
 'use client';
 
 import { use } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import {
@@ -61,9 +62,11 @@ export default function PropertyDetailPage({
           <div className="space-y-8 md:col-span-7">
             <div className="relative aspect-[4/3] w-full overflow-hidden border border-secondary-300 bg-secondary-100">
               {property.image ? (
-                <img
+                <Image
                   src={property.image}
                   alt={property.name}
+                  fill
+                  unoptimized
                   className="h-full w-full object-cover"
                 />
               ) : (

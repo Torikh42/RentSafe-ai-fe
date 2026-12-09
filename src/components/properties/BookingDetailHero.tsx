@@ -1,3 +1,5 @@
+import Image from 'next/image';
+
 interface BookingDetailHeroProps {
   property: {
     image?: string | null;
@@ -11,10 +13,12 @@ export function BookingDetailHero({ property }: BookingDetailHeroProps) {
   return (
     <section className="relative w-full aspect-[4/3] max-h-[400px] bg-secondary-900 overflow-hidden">
       {property.image ? (
-        <img
+        <Image
           className="w-full h-full object-cover opacity-80"
           src={property.image}
           alt={property.name}
+          fill
+          unoptimized
         />
       ) : (
         <div className="flex h-full w-full items-center justify-center font-mono text-xs text-secondary-400">

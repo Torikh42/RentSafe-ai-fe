@@ -16,7 +16,7 @@ export function StatsBentoGrid() {
       >
         <Card className="relative flex min-h-[280px] flex-col justify-between overflow-hidden rounded-md border-border/40 bg-white shadow-none">
           {/* Subtle background mesh glow */}
-          <div className="pointer-events-none absolute right-0 top-0 h-64 w-64 rounded-full bg-[#e38b29]/5 blur-3xl" />
+          <div className="pointer-events-none absolute right-0 top-0 h-64 w-64 rounded-full bg-accent-500/5 blur-3xl" />
           <CardContent className="relative z-10 flex h-full w-full flex-col justify-between p-8">
             <div className="mb-10 flex items-start gap-4">
               <div className="flex size-11 items-center justify-center rounded-sm border border-primary/10 bg-primary/5 text-primary">
@@ -62,15 +62,15 @@ export function StatsBentoGrid() {
                   <p className="font-mono text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">
                     Available Liquidity
                   </p>
-                  <span className="font-mono text-[10px] font-bold text-[#e38b29]">
+                  <span className="font-mono text-[10px] font-bold text-accent-500">
                     20%
                   </span>
                 </div>
-                <p className="font-mono text-xl font-bold text-[#e38b29]">
+                <p className="font-mono text-xl font-bold text-accent-500">
                   Rp 2.500.000
                 </p>
                 <div className="mt-2 h-1 w-full overflow-hidden rounded-full bg-muted">
-                  <div className="h-full w-[20%] rounded-full bg-[#e38b29]" />
+                  <div className="h-full w-[20%] rounded-full bg-accent-500" />
                 </div>
               </div>
             </div>
@@ -92,7 +92,7 @@ export function StatsBentoGrid() {
           <Card className="group relative flex h-full cursor-pointer flex-col justify-between overflow-hidden rounded-md border-border/40 bg-white p-8 shadow-none transition-colors hover:border-primary/20">
             <CardContent className="flex h-full flex-col justify-between p-0">
               <div className="w-full">
-                <div className="mb-6 flex size-11 items-center justify-center rounded-sm border border-[#e38b29]/20 bg-[#e38b29]/10 text-[#e38b29]">
+                <div className="mb-6 flex size-11 items-center justify-center rounded-sm border border-accent-500/20 bg-accent-500/10 text-accent-500">
                   <Home className="size-5" />
                 </div>
                 <h3 className="text-lg font-semibold tracking-tight text-primary">

@@ -60,7 +60,7 @@ export default function AuthLayout({
             className="max-w-md"
           >
             <div className="flex items-center gap-2 mb-4">
-              <span className="h-px w-8 bg-accent-500 shadow-[0_0_8px_#e38b29]" />
+              <span className="h-px w-8 bg-accent-500 shadow-[0_0_8px_var(--color-accent-500)]" />
               <span className="text-[10px] font-bold uppercase tracking-widest text-accent-500">
                 AI Powered Assurance
               </span>

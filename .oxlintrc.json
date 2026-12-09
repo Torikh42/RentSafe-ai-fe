@@ -5,7 +5,8 @@
     "oxc",
     "react",
     "react-hooks",
-    "jsx-a11y"
+    "jsx-a11y",
+    "nextjs"
   ],
   "categories": {},
   "rules": {
@@ -67,6 +68,10 @@
       "warn",
       { "max": 200, "skipBlankLines": true, "skipComments": true }
     ],
+    "eslint/complexity": ["error", { "max": 15, "variant": "classic" }],
+    "no-console": "warn",
+    "nextjs/no-img-element": "warn",
+    "react/forbid-dom-props": ["error", { "forbid": ["style"] }],
     "oxc/bad-array-method-on-arguments": "warn",
     "oxc/bad-char-at-comparison": "warn",
     "oxc/bad-comparison-sequence": "warn",
@@ -151,9 +156,43 @@
       }
     },
     {
+      "files": ["src/app/global-error.tsx"],
+      "rules": {
+        "nextjs/no-html-link-for-pages": "off"
+      }
+    },
+    {
       "files": ["scripts/**"],
       "rules": {
         "no-console": "off"
+      }
+    },
+    {
+      "files": ["tests/**"],
+      "rules": {
+        "no-console": "off",
+        "max-lines": "off"
+      }
+    },
+    {
+      "files": [
+        "src/components/**",
+        "src/hooks/**",
+        "src/lib/**",
+        "src/providers/**"
+      ],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "regex": "^(?:@/|(?:\\.\\./)+)app/",
+                "message": "src/app is private to routes: move shared logic to src/lib, src/components, or src/hooks."
+              }
+            ]
+          }
+        ]
       }
     }
   ],

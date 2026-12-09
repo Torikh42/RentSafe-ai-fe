@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { CheckCircle2, AlertTriangle, ImageIcon } from 'lucide-react';
 import type { InspectionResponse } from '@/types/inspection';
 
@@ -53,9 +54,9 @@ export function InspectionResults({ result, onReset }: InspectionResultsProps) {
                   New Material Damages
                 </h4>
                 <div className="grid gap-4 sm:grid-cols-2">
-                  {result.comparisonReport.newDamages.map((damage, idx) => (
+                  {result.comparisonReport.newDamages.map((damage) => (
                     <div
-                      key={idx}
+                      key={`${damage.description}-${damage.severity}-${damage.estimatedRepairCost ?? 'none'}`}
                       className="rounded-xl border border-error-500/20 bg-error-500/5 p-4"
                     >
                       <p className="text-sm font-medium text-foreground">
@@ -112,9 +113,11 @@ export function InspectionResults({ result, onReset }: InspectionResultsProps) {
               className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-surface shadow-sm transition-all hover:border-accent-500/30"
             >
               <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-border bg-primary-50 dark:bg-primary-950">
-                <img
+                <Image
                   src={img.url}
                   alt="Scanned area"
+                  fill
+                  unoptimized
                   className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
                 <div className="absolute left-4 top-4 flex items-center gap-1.5 rounded-lg bg-background/90 px-3 py-1.5 text-[10px] font-bold tracking-widest text-foreground uppercase backdrop-blur-md shadow-sm border border-border">
@@ -144,9 +147,9 @@ export function InspectionResults({ result, onReset }: InspectionResultsProps) {
                       </div>
 
                       <div className="space-y-2">
-                        {analysis.detectedIssues.map((issue, i) => (
+                        {analysis.detectedIssues.map((issue) => (
                           <div
-                            key={`${issue.description}-${i}`}
+                            key={`${img.id}-${issue.description}-${issue.severity}-${issue.estimatedRepairCost ?? 'none'}`}
                             className="rounded-xl border border-border bg-surface-hover p-4"
                           >
                             <p className="text-sm font-medium text-foreground">

@@ -10,69 +10,63 @@ interface PropertiesListingPageProps {
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }
 
+function parseNumberParam(
+  value: string | string[] | undefined
+): number | undefined {
+  if (typeof value !== 'string') return undefined;
+  const parsed = Number(value);
+  return Number.isNaN(parsed) ? undefined : parsed;
+}
+
+function parseBoolParam(
+  value: string | string[] | undefined
+): boolean | undefined {
+  return typeof value === 'string' ? value === 'true' : undefined;
+}
+
 export default async function PropertiesListingPage({
   searchParams,
 }: PropertiesListingPageProps) {
   const params = await searchParams;
-  const query = typeof params.q === 'string' ? params.q : undefined;
-  const minPrice =
-    typeof params.minPrice === 'string' &&
-    !Number.isNaN(Number(params.minPrice))
-      ? Number(params.minPrice)
-      : undefined;
-  const maxPrice =
-    typeof params.maxPrice === 'string' &&
-    !Number.isNaN(Number(params.maxPrice))
-      ? Number(params.maxPrice)
-      : undefined;
-  const available =
+  const query = typeof params.q === 'string' ? params.q : '';
+  const minPrice = parseNumberParam(params.minPrice);
+  const maxPrice = parseNumberParam(params.maxPrice);
+  const availableStr =
     typeof params.available === 'string' ? params.available : undefined;
   const hasFilters = Boolean(
-    query || minPrice !== undefined || maxPrice !== undefined || available
+    query || minPrice !== undefined || maxPrice !== undefined || availableStr
   );
 
   let initialData: ListPropertiesResponse | SearchPropertiesResponse;
-
   try {
-    if (hasFilters) {
-      const { data } = await searchProperties({
-        query: { q: query, minPrice, maxPrice, available, limit: 12 },
-      });
-      initialData = data;
-    } else {
-      const { data } = await listProperties({ query: { limit: 12 } });
-      initialData = data;
-    }
-  } catch (error) {
-    console.error('Failed to fetch initial properties:', error);
+    initialData = hasFilters
+      ? (
+          await searchProperties({
+            query: {
+              q: query || undefined,
+              minPrice,
+              maxPrice,
+              available: availableStr,
+              limit: 12,
+            },
+          })
+        ).data
+      : (await listProperties({ query: { limit: 12 } })).data;
+  } catch {
     initialData = {
       message: 'Error',
       data: [],
-      pagination: {
-        limit: 12,
-        hasNext: false,
-      },
+      pagination: { limit: 12, hasNext: false },
     };
   }
-
-  // Parse initial query params to pass to client state
-  const initialSearch = typeof params.q === 'string' ? params.q : '';
-  const initialMinPrice =
-    typeof params.minPrice === 'string' ? Number(params.minPrice) : undefined;
-  const initialMaxPrice =
-    typeof params.maxPrice === 'string' ? Number(params.maxPrice) : undefined;
-  const initialAvailable =
-    typeof params.available === 'string'
-      ? params.available === 'true'
-      : undefined;
 
   return (
     <PropertyDiscoveryClient
       initialData={initialData}
-      initialSearch={initialSearch}
-      initialMinPrice={initialMinPrice}
-      initialMaxPrice={initialMaxPrice}
-      initialAvailable={initialAvailable}
+      initialSearch={query}
+      initialMinPrice={minPrice}
+      initialMaxPrice={maxPrice}
+      initialAvailable={parseBoolParam(params.available)}
     />
   );
 }

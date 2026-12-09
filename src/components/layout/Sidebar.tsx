@@ -41,7 +41,7 @@ export function Sidebar({
   };
 
   return (
-    <aside className="hidden lg:flex flex-col w-72 border-r border-white/5 bg-[#030c24] text-white fixed inset-y-0 left-0 z-30">
+    <aside className="hidden lg:flex flex-col w-72 border-r border-white/5 bg-secondary-950 text-white fixed inset-y-0 left-0 z-30">
       {/* Brand */}
       <div className="h-20 flex items-center px-8 border-b border-white/5">
         <Link href="/" className="flex items-center gap-3 group">
@@ -69,11 +69,11 @@ export function Sidebar({
         <div className="flex items-center gap-4 p-4 rounded-2xl bg-white/5 border border-white/5 hover:bg-white/10 transition-colors duration-300 cursor-pointer group">
           <div className="relative">
             <div className="w-11 h-11 rounded-full bg-gradient-to-tr from-primary-600 to-accent-500 flex items-center justify-center p-[2px]">
-              <div className="w-full h-full rounded-full bg-[#030c24] flex items-center justify-center overflow-hidden">
+              <div className="w-full h-full rounded-full bg-secondary-950 flex items-center justify-center overflow-hidden">
                 <User className="w-5 h-5 text-gray-400 group-hover:text-white transition-colors" />
               </div>
             </div>
-            <div className="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-success-500 border-2 border-[#030c24] shadow-sm" />
+            <div className="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-success-500 border-2 border-secondary-950 shadow-sm" />
           </div>
           <div className="min-w-0">
             <p className="text-sm font-bold text-white truncate leading-none mb-1">

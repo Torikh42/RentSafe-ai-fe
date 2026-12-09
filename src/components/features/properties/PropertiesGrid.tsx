@@ -37,8 +37,8 @@ export function PropertiesGrid({
     return (
       <div className="flex flex-col items-center justify-center gap-6 py-32">
         <div className="relative">
-          <div className="size-16 animate-pulse rounded-full border-2 border-[#e38b29]/20" />
-          <div className="absolute inset-0 size-16 animate-spin rounded-full border-t-2 border-[#e38b29]" />
+          <div className="size-16 animate-pulse rounded-full border-2 border-accent-500/20" />
+          <div className="absolute inset-0 size-16 animate-spin rounded-full border-t-2 border-accent-500" />
         </div>
         <p className="animate-pulse font-mono text-[10px] font-medium uppercase tracking-wide text-muted-foreground">
           Synchronizing your assets...
@@ -79,8 +79,8 @@ export function PropertiesGrid({
         transition={{ duration: 0.5 }}
         className="flex flex-col items-center justify-center rounded-md border border-dashed border-border/60 bg-muted/10 px-8 py-32 text-center"
       >
-        <div className="mb-8 flex size-24 items-center justify-center rounded-sm border border-[#e38b29]/20 bg-[#e38b29]/10">
-          <LayoutGrid className="size-10 text-[#e38b29]" />
+        <div className="mb-8 flex size-24 items-center justify-center rounded-sm border border-accent-500/20 bg-accent-500/10">
+          <LayoutGrid className="size-10 text-accent-500" />
         </div>
         <h3 className="mb-3 font-sans text-2xl font-semibold text-primary">
           {searchQuery || filterAvailable !== null
@@ -97,7 +97,7 @@ export function PropertiesGrid({
           size="lg"
           className="rounded-sm bg-primary font-mono text-xs font-semibold uppercase tracking-widest text-primary-foreground shadow-sm"
         >
-          <Plus data-icon="inline-start" className="text-[#e38b29]" />
+          <Plus data-icon="inline-start" className="text-accent-500" />
           Add First Asset
         </Button>
       </motion.div>

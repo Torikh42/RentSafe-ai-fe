@@ -22,6 +22,56 @@ interface PropertyDiscoveryClientProps {
   initialAvailable?: boolean;
 }
 
+type DiscoveryItem = ListPropertiesResponse['data'][number];
+
+function DiscoveryListContent({
+  isLoading,
+  properties,
+  hasMore,
+  isFetchingNextPage,
+  onLoadMore,
+}: {
+  isLoading: boolean;
+  properties: DiscoveryItem[];
+  hasMore: boolean;
+  isFetchingNextPage: boolean;
+  onLoadMore: () => void;
+}) {
+  if (isLoading) {
+    return (
+      <div className="py-8 text-center font-mono text-sm text-secondary-500">
+        MEMUAT DATA...
+      </div>
+    );
+  }
+  if (properties.length === 0) {
+    return (
+      <div className="py-8 text-center font-mono text-sm text-secondary-500">
+        TIDAK ADA PROPERTI DITEMUKAN
+      </div>
+    );
+  }
+  return (
+    <>
+      {properties.map((property) => (
+        <DiscoveryPropertyCard key={property.id} property={property} />
+      ))}
+
+      {hasMore && (
+        <div className="mt-12 flex justify-center border-t border-secondary-300 pt-12">
+          <button
+            onClick={onLoadMore}
+            disabled={isFetchingNextPage}
+            className="rounded border border-primary-900 px-8 py-3 font-mono text-xs font-bold uppercase tracking-widest text-primary-900 transition-colors hover:bg-primary-900 hover:text-white disabled:opacity-50"
+          >
+            {isFetchingNextPage ? 'MEMUAT...' : 'Muat Lebih Banyak'}
+          </button>
+        </div>
+      )}
+    </>
+  );
+}
+
 export function PropertyDiscoveryClient({
   initialData,
   initialSearch = '',
@@ -31,7 +81,6 @@ export function PropertyDiscoveryClient({
 }: PropertyDiscoveryClientProps) {
   const [searchQuery, setSearchQuery] = useState(initialSearch);
   const debouncedSearchQuery = useDebounce(searchQuery, 500);
-
   const [minPrice] = useState<number | undefined>(initialMinPrice);
   const [maxPrice] = useState<number | undefined>(initialMaxPrice);
   const [available, setAvailable] = useState<boolean | undefined>(
@@ -40,33 +89,27 @@ export function PropertyDiscoveryClient({
   const limit = 12;
 
   const hasActiveFilters =
-    debouncedSearchQuery ||
+    Boolean(debouncedSearchQuery) ||
     minPrice !== undefined ||
     maxPrice !== undefined ||
     available !== undefined;
 
-  const searchQuery_use = usePropertySearch(
+  const searchQueryResult = usePropertySearch(
     debouncedSearchQuery,
     { minPrice, maxPrice, available },
     limit
   );
+  const listQueryResult = usePropertiesList(limit);
+  const currentQuery = hasActiveFilters ? searchQueryResult : listQueryResult;
 
-  const listQuery = usePropertiesList(limit);
-
-  const currentQuery = hasActiveFilters ? searchQuery_use : listQuery;
-
-  // Flatten pages for infinite scroll
   const properties =
-    currentQuery.data?.pages.flatMap((page) => page.data) ||
-    (!currentQuery.isFetching && initialData ? initialData.data : []);
-
+    currentQuery.data?.pages.flatMap((page) => page.data) ??
+    (!currentQuery.isFetching ? initialData.data : []);
   const isLoading = currentQuery.isLoading && properties.length === 0;
-
-  // The last page determines if there is more data
-  const hasMore = currentQuery.hasNextPage || false;
+  const hasMore = Boolean(currentQuery.hasNextPage);
 
   const handleLoadMore = useCallback(() => {
-    currentQuery.fetchNextPage();
+    void currentQuery.fetchNextPage();
   }, [currentQuery]);
 
   return (
@@ -92,38 +135,13 @@ export function PropertyDiscoveryClient({
         <div className="grid grid-cols-12 gap-8">
           <div className="col-span-12 md:col-span-10 md:col-start-2">
             <div className="flex w-full flex-col">
-              {isLoading ? (
-                <div className="py-8 text-center font-mono text-sm text-secondary-500">
-                  MEMUAT DATA...
-                </div>
-              ) : properties.length === 0 ? (
-                <div className="py-8 text-center font-mono text-sm text-secondary-500">
-                  TIDAK ADA PROPERTI DITEMUKAN
-                </div>
-              ) : (
-                properties.map((property) => (
-                  <DiscoveryPropertyCard
-                    key={property.id}
-                    property={property}
-                  />
-                ))
-              )}
-
-              <div className="mt-8 border-t border-secondary-300"></div>
-
-              {hasMore && (
-                <div className="mt-8 flex justify-center">
-                  <button
-                    onClick={handleLoadMore}
-                    disabled={currentQuery.isFetching}
-                    className="rounded border border-primary-500 bg-transparent px-6 py-2 font-mono text-[11px] font-bold uppercase tracking-widest text-primary-500 transition-colors hover:bg-primary-50 disabled:opacity-50"
-                  >
-                    {currentQuery.isFetching
-                      ? 'MEMUAT...'
-                      : 'MUAT LEBIH BANYAK'}
-                  </button>
-                </div>
-              )}
+              <DiscoveryListContent
+                isLoading={isLoading}
+                properties={properties}
+                hasMore={hasMore}
+                isFetchingNextPage={currentQuery.isFetchingNextPage}
+                onLoadMore={handleLoadMore}
+              />
             </div>
           </div>
         </div>

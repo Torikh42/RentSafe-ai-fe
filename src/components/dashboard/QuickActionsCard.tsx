@@ -9,7 +9,7 @@ export function QuickActionsCard({
   onAddPropertyClick,
 }: QuickActionsCardProps) {
   return (
-    <Card className="relative overflow-hidden rounded-xl border border-accent-100 bg-[#fffbeb] p-6 shadow-sm">
+    <Card className="relative overflow-hidden rounded-xl border border-accent-100 bg-accent-50 p-6 shadow-sm">
       <button
         onClick={onAddPropertyClick}
         className="absolute right-6 top-5 flex h-9 w-9 items-center justify-center rounded-full bg-accent-500 text-white shadow-md hover:bg-accent-600 transition-all"

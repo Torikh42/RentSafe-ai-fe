@@ -32,8 +32,8 @@ export function PropertiesStats({
           label: 'Available Units',
           value: available,
           icon: LayoutGrid,
-          accent: 'text-[#e38b29]',
-          bg: 'bg-[#e38b29]/10',
+          accent: 'text-accent-500',
+          bg: 'bg-accent-500/10',
         },
         {
           label: 'Active Tenancies',

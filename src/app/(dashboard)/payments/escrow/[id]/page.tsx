@@ -1,7 +1,7 @@
 'use client';
 
-import { useState, useEffect, useCallback } from 'react';
-import { api } from '@/lib/api';
+import { useEscrowDetail } from '@/hooks/queries/use-payments';
+import { getApiErrorMessage } from '@/lib/api-error';
 import { useSession } from '@/lib/auth-client';
 import { Loader2, ArrowLeft, Home, User, FileText } from 'lucide-react';
 import Link from 'next/link';
@@ -9,7 +9,6 @@ import { useParams } from 'next/navigation';
 import { EscrowStatusCard } from '@/components/features/escrows/EscrowStatusCard';
 import { EscrowTimeline } from '@/components/features/escrows/EscrowTimeline';
 import { EscrowSettlementPanel } from '@/components/features/escrows/EscrowSettlementPanel';
-import { EscrowDetail } from '@/types/escrow';
 
 const formatDate = (date: string) =>
   new Date(date).toLocaleDateString('en-US', {
@@ -33,32 +32,18 @@ export default function EscrowDetailPage() {
   const id = params.id as string;
   const { data: session, isPending: sessionPending } = useSession();
 
-  const [escrow, setEscrow] = useState<EscrowDetail | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const {
+    data: escrow = null,
+    isLoading,
+    error,
+    refetch,
+  } = useEscrowDetail(id, Boolean(session && id));
 
-  const loadEscrow = useCallback(async () => {
-    try {
-      setLoading(true);
-      setError(null);
-      const res = await api.escrows.getDetail(id);
-      setEscrow(res);
-    } catch (err: unknown) {
-      setError(
-        err instanceof Error ? err.message : 'Failed to load escrow details'
-      );
-    } finally {
-      setLoading(false);
-    }
-  }, [id]);
+  const loadEscrow = async () => {
+    await refetch();
+  };
 
-  useEffect(() => {
-    if (session && id) {
-      loadEscrow();
-    }
-  }, [session, id, loadEscrow]);
-
-  if (sessionPending || loading) {
+  if (sessionPending || isLoading) {
     return (
       <div className="flex h-[50vh] items-center justify-center">
         <Loader2 className="h-8 w-8 animate-spin text-primary-500" />
@@ -69,7 +54,9 @@ export default function EscrowDetailPage() {
   if (error || !escrow) {
     return (
       <div className="rounded-xl border border-red-200 bg-red-50 p-6 text-center text-red-600 max-w-3xl mx-auto mt-8">
-        <p className="font-semibold">{error || 'Escrow not found'}</p>
+        <p className="font-semibold">
+          {error ? getApiErrorMessage(error) : 'Escrow not found'}
+        </p>
         <Link
           href="/payments"
           className="mt-4 inline-flex items-center gap-2 text-sm font-medium hover:underline text-red-700"

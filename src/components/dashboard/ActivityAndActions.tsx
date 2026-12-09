@@ -29,7 +29,7 @@ export function ActivityAndActions() {
             </CardTitle>
             <Link
               href="/dashboard/activity"
-              className="group flex items-center gap-1 font-mono text-[10px] font-semibold uppercase tracking-widest text-muted-foreground transition-colors hover:text-[#e38b29]"
+              className="group flex items-center gap-1 font-mono text-[10px] font-semibold uppercase tracking-widest text-muted-foreground transition-colors hover:text-accent-500"
             >
               View All{' '}
               <ArrowRight className="size-3 transition-transform group-hover:translate-x-0.5" />
@@ -60,8 +60,9 @@ export function ActivityAndActions() {
                   date: '12 Oct • System Generated',
                   amount: 'Verified',
                   status: 'Active',
-                  icon: <ShieldCheck className="size-4 text-[#e38b29]" />,
-                  badgeBg: 'border-[#e38b29]/20 bg-[#e38b29]/10 text-[#e38b29]',
+                  icon: <ShieldCheck className="size-4 text-accent-500" />,
+                  badgeBg:
+                    'border-accent-500/20 bg-accent-500/10 text-accent-500',
                 },
               ].map((item, index) => (
                 <div
@@ -109,25 +110,25 @@ export function ActivityAndActions() {
       >
         <Card className="relative h-full overflow-hidden rounded-md border-border/40 bg-white shadow-none">
           {/* Subtle decorative glow */}
-          <div className="pointer-events-none absolute right-0 top-0 h-48 w-48 rounded-full bg-[#e38b29]/5 blur-3xl" />
+          <div className="pointer-events-none absolute right-0 top-0 h-48 w-48 rounded-full bg-accent-500/5 blur-3xl" />
 
           <CardHeader className="relative z-10 px-8 pb-4 pt-6">
             <CardTitle className="flex items-center gap-2 text-lg font-semibold tracking-tight text-primary">
-              <AlertCircle className="size-5 animate-pulse text-[#e38b29]" />{' '}
+              <AlertCircle className="size-5 animate-pulse text-accent-500" />{' '}
               Critical Actions
             </CardTitle>
           </CardHeader>
 
           <CardContent className="relative z-10 flex flex-col gap-4 px-8 pb-8 pt-0">
-            <div className="group flex flex-col gap-4 rounded-sm border border-[#e38b29]/20 bg-[#e38b29]/5 p-6 transition-colors hover:bg-[#e38b29]/10">
+            <div className="group flex flex-col gap-4 rounded-sm border border-accent-500/20 bg-accent-500/5 p-6 transition-colors hover:bg-accent-500/10">
               <div className="flex items-start gap-4">
-                <div className="flex size-10 shrink-0 items-center justify-center rounded-sm border border-[#e38b29]/20 bg-[#e38b29]/10 text-[#e38b29]">
+                <div className="flex size-10 shrink-0 items-center justify-center rounded-sm border border-accent-500/20 bg-accent-500/10 text-accent-500">
                   <FileText className="size-5" />
                 </div>
                 <div className="flex flex-col gap-1">
                   <div className="flex items-center gap-1.5">
-                    <span className="size-1.5 animate-ping rounded-full bg-[#e38b29]" />
-                    <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#e38b29]">
+                    <span className="size-1.5 animate-ping rounded-full bg-accent-500" />
+                    <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-accent-500">
                       Inspection Alert
                     </p>
                   </div>

@@ -2,7 +2,8 @@
 
 import { useState } from 'react';
 import { Loader2, MessageSquare, Send } from 'lucide-react';
-import { api } from '@/lib/api';
+import { useDisputeActions } from '@/hooks/queries/use-disputes';
+import { getApiErrorMessage } from '@/lib/api-error';
 import { DisputeDetail } from '@/types/dispute';
 import { formatDateTime, resolvePartyLabel } from './dispute-helpers';
 
@@ -19,22 +20,20 @@ export function DisputeThreadPanel({
   onUpdated,
   onError,
 }: DisputeThreadPanelProps) {
+  const { postMessage } = useDisputeActions(dispute.id);
   const [draft, setDraft] = useState('');
-  const [submitting, setSubmitting] = useState(false);
+  const submitting = postMessage.isPending;
 
   const handleSend = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!draft.trim()) return;
     try {
-      setSubmitting(true);
       onError(null);
-      await api.disputes.postMessage(dispute.id, draft.trim());
+      await postMessage.mutateAsync(draft.trim());
       setDraft('');
       await onUpdated();
     } catch (err: unknown) {
-      onError(err instanceof Error ? err.message : 'Failed to send message');
-    } finally {
-      setSubmitting(false);
+      onError(getApiErrorMessage(err) || 'Failed to send message');
     }
   };
 

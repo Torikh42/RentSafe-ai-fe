@@ -1,7 +1,10 @@
 'use client';
 
+import { configureApiClient } from '@/lib/api-config';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { useState } from 'react';
+
+configureApiClient();
 
 export function QueryProvider({ children }: { children: React.ReactNode }) {
   const [queryClient] = useState(

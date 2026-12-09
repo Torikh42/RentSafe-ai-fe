@@ -31,7 +31,7 @@ export function DashboardHeader({ firstName }: DashboardHeaderProps) {
         </div>
         <h1 className="font-sans text-3xl font-semibold tracking-tight text-primary md:text-4xl">
           Welcome back,{' '}
-          <span className="font-medium text-[#e38b29]">{firstName}</span>.
+          <span className="font-medium text-accent-500">{firstName}</span>.
         </h1>
         <p className="text-sm text-muted-foreground">
           Monitor your property compliance, escrow transactions, and rental

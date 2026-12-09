@@ -1,11 +1,11 @@
 'use client';
 
 import { useState } from 'react';
-import { api } from '@/lib/api';
+import { useInitiateEscrowPayment } from '@/hooks/queries/use-payments';
+import { getApiErrorMessage } from '@/lib/api-error';
 import { useRouter } from 'next/navigation';
 import Script from 'next/script';
 import type { Contract } from '@/types/contract';
-import type { Property } from '@/types/property';
 
 // Snap.js interface
 declare global {
@@ -26,7 +26,7 @@ declare global {
 
 interface PaymentCheckoutProps {
   contract: Contract;
-  property: Property;
+  property: { id: string; name: string; address: string };
   tenantName: string;
   tenantEmail: string;
 }
@@ -38,6 +38,7 @@ export function PaymentCheckout({
   tenantEmail,
 }: PaymentCheckoutProps) {
   const router = useRouter();
+  const initiatePayment = useInitiateEscrowPayment();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
@@ -47,39 +48,27 @@ export function PaymentCheckout({
     setLoading(true);
     setError('');
     try {
-      // 1. Call backend to initiate payment and get snap token
-      const res = await api.escrows.pay(contract.id);
-      const { token } = res;
+      const { token } = await initiatePayment.mutateAsync(contract.id);
 
-      // 2. Open Snap popup
       window.snap.pay(token, {
-        onSuccess: function (result) {
-          console.log('Payment success:', result);
-          // Midtrans webhook handles the actual status update.
-          // Wait a second and redirect to contract page.
+        onSuccess: function () {
           setTimeout(() => {
             router.push(`/contracts/${contract.id}`);
             router.refresh();
           }, 2000);
         },
-        onPending: function (result) {
-          console.log('Payment pending:', result);
+        onPending: function () {
           router.push(`/contracts/${contract.id}`);
         },
-        onError: function (result) {
-          console.error('Payment error:', result);
+        onError: function () {
           setError('Terjadi kesalahan pada pembayaran.');
         },
         onClose: function () {
-          console.log('User closed the popup without finishing the payment');
           setLoading(false);
         },
       });
     } catch (err: unknown) {
-      console.error(err);
-      const msg =
-        err instanceof Error ? err.message : 'Gagal memulai pembayaran.';
-      setError(msg);
+      setError(getApiErrorMessage(err) || 'Gagal memulai pembayaran.');
       setLoading(false);
     }
   };

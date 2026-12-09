@@ -1,9 +1,10 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Loader2 } from 'lucide-react';
-import { api } from '@/lib/api';
-import { InspectionResponse } from '@/types/inspection';
+import { usePropertyInspectionsQuery } from '@/hooks/queries/use-inspections';
+import { useProposeSettlement } from '@/hooks/queries/use-payments';
+import { getApiErrorMessage } from '@/lib/api-error';
 
 interface SettlementProposalFormProps {
   escrowId: string;
@@ -22,32 +23,16 @@ export function SettlementProposalForm({
   onSuccess,
   onError,
 }: SettlementProposalFormProps) {
+  const { data: inspections = [] } = usePropertyInspectionsQuery(propertyId);
+  const proposeSettlement = useProposeSettlement(escrowId);
   const [deductionInput, setDeductionInput] = useState('0');
   const [reason, setReason] = useState('');
   const [inspectionId, setInspectionId] = useState('');
-  const [postInspections, setPostInspections] = useState<InspectionResponse[]>(
-    []
-  );
-  const [submitting, setSubmitting] = useState(false);
+  const submitting = proposeSettlement.isPending;
 
-  useEffect(() => {
-    let cancelled = false;
-    void api.inspections
-      .getByProperty(propertyId)
-      .then((items) => {
-        if (!cancelled) {
-          setPostInspections(
-            items.filter((i) => i.type === 'post' && i.status === 'completed')
-          );
-        }
-      })
-      .catch(() => {
-        // Inspection attachment is optional for settlement proposals
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [propertyId]);
+  const postInspections = inspections.filter(
+    (i) => i.type === 'post' && i.status === 'completed'
+  );
 
   const numericDeduction = Number(deductionInput);
   const clampedDeduction = Number.isFinite(numericDeduction)
@@ -62,20 +47,15 @@ export function SettlementProposalForm({
       return;
     }
     try {
-      setSubmitting(true);
       onError(null);
-      await api.escrows.proposeSettlement(escrowId, {
+      await proposeSettlement.mutateAsync({
         deductionAmount: clampedDeduction,
         reason: reason.trim(),
         ...(inspectionId ? { inspectionId } : {}),
       });
       await onSuccess();
     } catch (err: unknown) {
-      onError(
-        err instanceof Error ? err.message : 'Failed to propose settlement'
-      );
-    } finally {
-      setSubmitting(false);
+      onError(getApiErrorMessage(err) || 'Failed to propose settlement');
     }
   };
 

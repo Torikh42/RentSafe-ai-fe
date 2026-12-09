@@ -44,6 +44,17 @@ jobs:
       - run: bun install --frozen-lockfile
       - run: bun run check
 
+  openapi-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - run: bun install --frozen-lockfile
+      - run: bun run openapi:check
+
   test:
     runs-on: ubuntu-latest
     steps:

@@ -3,7 +3,8 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Loader2 } from 'lucide-react';
-import { api } from '@/lib/api';
+import { useOpenDispute } from '@/hooks/queries/use-disputes';
+import { getApiErrorMessage } from '@/lib/api-error';
 
 interface SettlementDisputeFormProps {
   contractId: string;
@@ -19,8 +20,9 @@ export function SettlementDisputeForm({
   onError,
 }: SettlementDisputeFormProps) {
   const router = useRouter();
+  const openDispute = useOpenDispute();
   const [reason, setReason] = useState('');
-  const [submitting, setSubmitting] = useState(false);
+  const submitting = openDispute.isPending;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -29,17 +31,15 @@ export function SettlementDisputeForm({
       return;
     }
     try {
-      setSubmitting(true);
       onError(null);
-      const res = await api.disputes.open({
+      const created = await openDispute.mutateAsync({
         contractId,
         reason: reason.trim(),
         ...(inspectionId ? { inspectionId } : {}),
       });
-      router.push(`/disputes/${res.data.id}`);
+      router.push(`/disputes/${created.id}`);
     } catch (err: unknown) {
-      onError(err instanceof Error ? err.message : 'Failed to open dispute');
-      setSubmitting(false);
+      onError(getApiErrorMessage(err) || 'Failed to open dispute');
     }
   };
 

@@ -2,7 +2,7 @@
 
 import { useSession } from '@/lib/auth-client';
 import { useRouter, usePathname } from 'next/navigation';
-import { useEffect, useState, Suspense } from 'react';
+import { useEffect, Suspense } from 'react';
 import {
   Loader2,
   Building2,
@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { signOut } from '@/lib/auth-client';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useHydrated } from '@/hooks/use-hydrated';
 import { Sidebar } from '@/components/layout/Sidebar';
 import { MobileTopbar } from '@/components/layout/MobileTopbar';
 
@@ -71,11 +72,7 @@ export default function DashboardGroupLayout({
   const { data: session, isPending } = useSession();
   const router = useRouter();
   const pathname = usePathname();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const mounted = useHydrated();
 
   useEffect(() => {
     if (mounted && !isPending && !session) {
@@ -115,7 +112,7 @@ export default function DashboardGroupLayout({
     <div className="flex min-h-screen bg-background text-foreground selection:bg-primary-500 selection:text-white">
       <Suspense
         fallback={
-          <div className="hidden lg:flex w-72 bg-[#030c24] text-white fixed inset-y-0 left-0 z-30" />
+          <div className="hidden lg:flex w-72 bg-secondary-950 text-white fixed inset-y-0 left-0 z-30" />
         }
       >
         <Sidebar

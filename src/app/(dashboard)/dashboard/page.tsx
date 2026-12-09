@@ -1,35 +1,11 @@
 'use client';
 
-import { Suspense, useState, useEffect } from 'react';
+import { Suspense } from 'react';
 import { useRouter } from 'next/navigation';
 import { Loader2 } from 'lucide-react';
 import { useSession } from '@/lib/auth-client';
-import { api } from '@/lib/api';
+import { useOverviewStatistics } from '@/hooks/queries/use-statistics';
 import { OverviewContent } from '@/components/dashboard/OverviewContent';
-
-interface StatsData {
-  properties: Array<{
-    available: boolean;
-    price: number;
-    name?: string;
-    address?: string;
-  }>;
-  bookings: Array<{
-    status: string;
-    startDate: string;
-    endDate: string;
-    createdAt: string;
-    property?: { name: string; price: number };
-    tenant?: { name: string };
-    landlord?: { name: string };
-  }>;
-  contracts: Array<{
-    status: string;
-    signedByTenant: boolean;
-    createdAt: string;
-    property?: { name: string };
-  }>;
-}
 
 function DashboardLoading() {
   return (
@@ -46,15 +22,7 @@ function DashboardContent() {
   const router = useRouter();
   const { data: session } = useSession();
   const userRole = (session?.user as { role?: string })?.role ?? 'tenant';
-  const [stats, setStats] = useState<StatsData | null>(null);
-
-  useEffect(() => {
-    if (session) {
-      api.statistics
-        .get()
-        .then((res) => setStats(res.data as unknown as StatsData));
-    }
-  }, [session]);
+  const { data: stats } = useOverviewStatistics(Boolean(session));
 
   const handleAddPropertyRedirect = () => {
     router.push('/landlord/properties?add=true');

@@ -1,4 +1,5 @@
 import { ChangeEvent } from 'react';
+import Image from 'next/image';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { UploadZone } from '@/components/features/inspections/components/UploadZone';
@@ -142,9 +143,11 @@ export function PropertyFormFields({
         </Label>
         {previewUrl && selectedFiles.length === 0 && (
           <div className="relative group aspect-video overflow-hidden rounded-xl border border-primary-100 mb-4">
-            <img
+            <Image
               src={previewUrl}
               alt="Property"
+              fill
+              unoptimized
               className="h-full w-full object-cover"
             />
             <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">

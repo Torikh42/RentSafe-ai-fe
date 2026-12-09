@@ -1,6 +1,8 @@
+import '@/lib/api-config';
 import type { Metadata, Viewport } from 'next';
 import { Inter, Plus_Jakarta_Sans, Space_Grotesk } from 'next/font/google';
 import './globals.css';
+import { colors } from '@/lib/colors';
 import { QueryProvider } from '@/lib/query-provider';
 
 const inter = Inter({
@@ -43,7 +45,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: '#0B2147',
+  themeColor: colors.primary[900],
 };
 
 export default function RootLayout({

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useCallback } from 'react';
+import { useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { Plus } from 'lucide-react';
 import {
@@ -22,24 +22,19 @@ export default function LandlordPropertiesPage() {
   const updateMutation = useUpdateProperty();
   const deleteMutation = useDeleteProperty();
 
-  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isModalOpen, setIsModalOpen] = useState(
+    () => searchParams.get('add') === 'true'
+  );
   const [editingProperty, setEditingProperty] = useState<Property | null>(null);
   const [pendingDeleteId, setPendingDeleteId] = useState<string | null>(null);
   const [actionError, setActionError] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [filterAvailable, setFilterAvailable] = useState<boolean | null>(null);
 
-  const handleOpenCreate = useCallback(() => {
+  const handleOpenCreate = () => {
     setEditingProperty(null);
     setIsModalOpen(true);
-  }, []);
-
-  // Automatically open create modal if redirect query has ?add=true
-  useEffect(() => {
-    if (searchParams.get('add') === 'true') {
-      handleOpenCreate();
-    }
-  }, [searchParams, handleOpenCreate]);
+  };
 
   const allProperties = propertiesResponse?.data ?? [];
 

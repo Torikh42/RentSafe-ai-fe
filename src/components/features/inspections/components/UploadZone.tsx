@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { UploadCloud, X } from 'lucide-react';
 import { motion } from 'framer-motion';
 
@@ -45,9 +46,11 @@ export function UploadZone({
               key={`${file.name}-${file.size}-${file.lastModified}`}
               className="group relative aspect-square overflow-hidden rounded-xl border border-border bg-surface"
             >
-              <img
+              <Image
                 src={URL.createObjectURL(file)}
                 alt={`preview ${i}`}
+                fill
+                unoptimized
                 className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-black/40 opacity-0 transition-opacity group-hover:opacity-100" />

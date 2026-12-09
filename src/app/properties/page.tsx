@@ -1,63 +1,72 @@
-import { fetchApi } from '@/lib/api';
+import '@/lib/api-config';
+import { listProperties, searchProperties } from '@/lib/api/sdk.gen';
+import type {
+  ListPropertiesResponse,
+  SearchPropertiesResponse,
+} from '@/lib/api/types.gen';
 import { PropertyDiscoveryClient } from '@/components/features/property-discovery/PropertyDiscoveryClient';
-import type { PropertyListResponse } from '@/lib/api';
 
 interface PropertiesListingPageProps {
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+}
+
+function parseNumberParam(
+  value: string | string[] | undefined
+): number | undefined {
+  if (typeof value !== 'string') return undefined;
+  const parsed = Number(value);
+  return Number.isNaN(parsed) ? undefined : parsed;
+}
+
+function parseBoolParam(
+  value: string | string[] | undefined
+): boolean | undefined {
+  return typeof value === 'string' ? value === 'true' : undefined;
 }
 
 export default async function PropertiesListingPage({
   searchParams,
 }: PropertiesListingPageProps) {
   const params = await searchParams;
-  const queryString = new URLSearchParams(
-    params as Record<string, string>
-  ).toString();
+  const query = typeof params.q === 'string' ? params.q : '';
+  const minPrice = parseNumberParam(params.minPrice);
+  const maxPrice = parseNumberParam(params.maxPrice);
+  const availableStr =
+    typeof params.available === 'string' ? params.available : undefined;
+  const hasFilters = Boolean(
+    query || minPrice !== undefined || maxPrice !== undefined || availableStr
+  );
 
-  // If there are search params, use the search endpoint, otherwise use the list endpoint
-  let initialData: PropertyListResponse;
-
+  let initialData: ListPropertiesResponse | SearchPropertiesResponse;
   try {
-    if (queryString) {
-      initialData = await fetchApi<PropertyListResponse>(
-        `/api/properties/search?${queryString}`
-      );
-    } else {
-      initialData = await fetchApi<PropertyListResponse>(
-        `/api/properties?limit=12`
-      );
-    }
-  } catch (error) {
-    console.error('Failed to fetch initial properties:', error);
-    // Provide an empty fallback so the client can still render and try again
+    initialData = hasFilters
+      ? (
+          await searchProperties({
+            query: {
+              q: query || undefined,
+              minPrice,
+              maxPrice,
+              available: availableStr,
+              limit: 12,
+            },
+          })
+        ).data
+      : (await listProperties({ query: { limit: 12 } })).data;
+  } catch {
     initialData = {
       message: 'Error',
       data: [],
-      pagination: {
-        nextCursor: null,
-        hasNext: false,
-      },
+      pagination: { limit: 12, hasNext: false },
     };
   }
-
-  // Parse initial query params to pass to client state
-  const initialSearch = typeof params.q === 'string' ? params.q : '';
-  const initialMinPrice =
-    typeof params.minPrice === 'string' ? Number(params.minPrice) : undefined;
-  const initialMaxPrice =
-    typeof params.maxPrice === 'string' ? Number(params.maxPrice) : undefined;
-  const initialAvailable =
-    typeof params.available === 'string'
-      ? params.available === 'true'
-      : undefined;
 
   return (
     <PropertyDiscoveryClient
       initialData={initialData}
-      initialSearch={initialSearch}
-      initialMinPrice={initialMinPrice}
-      initialMaxPrice={initialMaxPrice}
-      initialAvailable={initialAvailable}
+      initialSearch={query}
+      initialMinPrice={minPrice}
+      initialMaxPrice={maxPrice}
+      initialAvailable={parseBoolParam(params.available)}
     />
   );
 }

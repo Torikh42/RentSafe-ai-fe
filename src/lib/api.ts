@@ -1,7 +1,19 @@
 import type { InspectionResponse } from '@/types/inspection';
 import type { Property } from '@/types/property';
 import type { PaymentWithEscrow } from '@/types/payment';
-import type { EscrowDetail } from '@/types/escrow';
+import type {
+  EscrowDetail,
+  SettlementActionResult,
+  SettlementProposalResult,
+} from '@/types/escrow';
+import type {
+  Dispute,
+  DisputeDetail,
+  DisputeEvidence,
+  DisputeMessage,
+  DisputeStatus,
+  DisputeVerdict,
+} from '@/types/dispute';
 import type {
   BookingResponse,
   BookingsListResponse,
@@ -164,6 +176,89 @@ export const api = {
       }),
     getDetail: (escrowId: string) =>
       fetchApi<EscrowDetail>(`/api/escrows/${escrowId}`),
+    proposeSettlement: (
+      escrowId: string,
+      data: {
+        deductionAmount: number;
+        reason: string;
+        inspectionId?: string;
+      }
+    ) =>
+      fetchApi<SettlementProposalResult>(
+        `/api/escrows/${escrowId}/propose-settlement`,
+        {
+          method: 'POST',
+          body: JSON.stringify(data),
+        }
+      ),
+    acceptSettlement: (escrowId: string) =>
+      fetchApi<SettlementActionResult>(
+        `/api/escrows/${escrowId}/accept-settlement`,
+        {
+          method: 'POST',
+        }
+      ),
+  },
+  disputes: {
+    open: (data: {
+      contractId: string;
+      reason: string;
+      inspectionId?: string;
+    }) =>
+      fetchApi<{ message: string; data: Dispute }>('/api/disputes', {
+        method: 'POST',
+        body: JSON.stringify(data),
+      }),
+    listMy: (status?: DisputeStatus) => {
+      const qs = status ? `?status=${encodeURIComponent(status)}` : '';
+      return fetchApi<{ message: string; data: Dispute[] }>(
+        `/api/disputes/my${qs}`
+      );
+    },
+    getDetail: (id: string) =>
+      fetchApi<{ message: string; data: DisputeDetail }>(`/api/disputes/${id}`),
+    postMessage: (id: string, message: string) =>
+      fetchApi<{ message: string; data: DisputeMessage }>(
+        `/api/disputes/${id}/messages`,
+        {
+          method: 'POST',
+          body: JSON.stringify({ message }),
+        }
+      ),
+    uploadEvidence: (id: string, formData: FormData) =>
+      fetchApi<{ message: string; data: DisputeEvidence }>(
+        `/api/disputes/${id}/evidence`,
+        {
+          method: 'POST',
+          body: formData,
+        }
+      ),
+    mediate: (id: string) =>
+      fetchApi<{ message: string; data: DisputeVerdict }>(
+        `/api/disputes/${id}/mediate`,
+        { method: 'POST' }
+      ),
+    accept: (id: string) =>
+      fetchApi<{ message: string; data: Dispute }>(
+        `/api/disputes/${id}/accept`,
+        { method: 'POST' }
+      ),
+    reject: (id: string) =>
+      fetchApi<{ message: string; data: Dispute }>(
+        `/api/disputes/${id}/reject`,
+        { method: 'POST' }
+      ),
+    adminResolve: (
+      id: string,
+      data: { deductionAmount: number; reasoning: string }
+    ) =>
+      fetchApi<{ message: string; data: Dispute }>(
+        `/api/disputes/${id}/admin-resolve`,
+        {
+          method: 'POST',
+          body: JSON.stringify(data),
+        }
+      ),
   },
   payments: {
     listMy: () => fetchApi<PaymentWithEscrow[]>('/api/payments/my'),

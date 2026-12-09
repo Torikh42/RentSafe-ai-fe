@@ -19,7 +19,14 @@ type Contract = {
   tenantId: string;
   startDate: string;
   endDate: string;
-  status: 'draft' | 'pending_signature' | 'active' | 'expired' | 'terminated';
+  status:
+    | 'draft'
+    | 'pending_signature'
+    | 'pending_payment'
+    | 'active'
+    | 'completed'
+    | 'expired'
+    | 'terminated';
   fairnessScore?: number | null;
   createdAt: string;
   property?: { id: string; name: string; address: string };
@@ -112,15 +119,20 @@ export default function LandlordContractsPage() {
                       className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ${
                         contract.status === 'active'
                           ? 'bg-success-50 text-success-700'
-                          : contract.status === 'pending_signature' ||
-                              contract.status === 'draft'
-                            ? 'bg-warning-50 text-warning-700'
-                            : 'bg-secondary-100 text-secondary-700'
+                          : contract.status === 'completed'
+                            ? 'bg-primary-50 text-primary-700'
+                            : contract.status === 'pending_signature' ||
+                                contract.status === 'pending_payment' ||
+                                contract.status === 'draft'
+                              ? 'bg-warning-50 text-warning-700'
+                              : 'bg-secondary-100 text-secondary-700'
                       }`}
                     >
-                      {contract.status === 'active' ? (
+                      {contract.status === 'active' ||
+                      contract.status === 'completed' ? (
                         <CheckCircle2 className="w-3.5 h-3.5" />
-                      ) : contract.status === 'pending_signature' ? (
+                      ) : contract.status === 'pending_signature' ||
+                        contract.status === 'pending_payment' ? (
                         <Clock className="w-3.5 h-3.5" />
                       ) : (
                         <AlertCircle className="w-3.5 h-3.5" />

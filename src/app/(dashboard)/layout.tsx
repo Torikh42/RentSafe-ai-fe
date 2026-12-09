@@ -10,6 +10,7 @@ import {
   Calendar,
   FileText,
   CreditCard,
+  Scale,
 } from 'lucide-react';
 import { signOut } from '@/lib/auth-client';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -52,6 +53,12 @@ const NAV_ITEMS: NavItem[] = [
     label: 'Payments',
     href: '/payments',
     icon: <CreditCard className="w-4 h-4" />,
+    roles: ['landlord', 'tenant', 'admin'],
+  },
+  {
+    label: 'Disputes',
+    href: '/disputes',
+    icon: <Scale className="w-4 h-4" />,
     roles: ['landlord', 'tenant', 'admin'],
   },
 ];

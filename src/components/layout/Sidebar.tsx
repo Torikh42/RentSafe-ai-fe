@@ -37,7 +37,7 @@ export function Sidebar({
     if (href === '/dashboard') {
       return pathname === '/dashboard' && !currentTab;
     }
-    return pathname === href;
+    return pathname === href || pathname.startsWith(`${href}/`);
   };
 
   return (

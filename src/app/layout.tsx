@@ -1,6 +1,6 @@
 import '@/lib/api-config';
 import type { Metadata, Viewport } from 'next';
-import { Inter, Plus_Jakarta_Sans, Space_Grotesk } from 'next/font/google';
+import { IBM_Plex_Mono, Inter, Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
 import { colors } from '@/lib/colors';
 import { QueryProvider } from '@/lib/query-provider';
@@ -17,8 +17,9 @@ const plusJakartaSans = Plus_Jakarta_Sans({
   variable: '--font-heading',
 });
 
-const spaceGrotesk = Space_Grotesk({
+const ibmPlexMono = IBM_Plex_Mono({
   subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
   display: 'swap',
   variable: '--font-mono',
 });
@@ -36,18 +37,18 @@ export const metadata: Metadata = {
     template: '%s | RentSafe AI',
   },
   description:
-    'AI-powered platform untuk menyelesaikan sengketa sewa kos-kosan & apartemen di Indonesia. Smart contracts, AI inspection, dan escrow system.',
+    'Platform perlindungan sewa kos dan apartemen di Indonesia dengan Contract KUHPerdata, Inspection visual, Escrow Midtrans, dan penyelesaian Dispute.',
   keywords: [
     'sewa kos',
     'sewa apartemen',
     'properti Indonesia',
-    'AI smart contract',
-    'escrow',
+    'kontrak sewa KUHPerdata',
+    'escrow deposit',
   ],
   authors: [{ name: 'RentSafe AI' }],
   openGraph: {
     title: 'RentSafe AI',
-    description: 'Safe and Secure Property Rental Platform',
+    description: 'Platform perlindungan sewa kos dan apartemen di Indonesia',
     type: 'website',
   },
 };
@@ -55,7 +56,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: colors.primary[900],
+  themeColor: colors.primary[500],
 };
 
 export default function RootLayout({
@@ -66,9 +67,9 @@ export default function RootLayout({
   return (
     <html
       lang="id"
-      className={`${inter.variable} ${plusJakartaSans.variable} ${spaceGrotesk.variable}`}
+      className={`${inter.variable} ${plusJakartaSans.variable} ${ibmPlexMono.variable}`}
     >
-      <body className="font-sans antialiased selection:bg-accent-500 selection:text-white">
+      <body className="font-sans antialiased selection:bg-accent-500 selection:text-primary-900">
         <QueryProvider>{children}</QueryProvider>
       </body>
     </html>

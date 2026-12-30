@@ -32,14 +32,14 @@ const PROTECTION_STAGES = [
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen flex-col bg-secondary-50 font-sans text-primary-900 selection:bg-primary-500 selection:text-white antialiased">
+    <div className="flex min-h-screen flex-col bg-secondary-50 font-sans text-primary-900 antialiased selection:bg-primary-500 selection:text-white">
       <Navbar />
 
       <main className="flex-grow">
         {/* Section 1: Hero */}
         <section className="grid grid-cols-1 items-center gap-8 border-b border-secondary-200 px-4 py-16 md:px-12 lg:grid-cols-12 lg:py-24 xl:px-16">
           <div className="lg:col-span-5 lg:pr-12">
-            <h1 className="mb-6 font-display text-5xl font-semibold leading-[1.05] tracking-tight text-primary-900 lg:text-[42px] xl:text-6xl">
+            <h1 className="mb-6 font-display text-5xl leading-[1.05] font-semibold tracking-tight text-primary-900 lg:text-[42px] xl:text-6xl">
               Sewa Properti
               <br />
               Tanpa Sengketa.
@@ -54,13 +54,13 @@ export default function Home() {
             <div className="flex flex-wrap items-center gap-4">
               <Link
                 href="/properties"
-                className="inline-flex min-h-11 items-center rounded border border-transparent bg-accent-500 px-6 py-3 font-mono text-xs font-bold uppercase tracking-widest text-primary-900 transition-colors hover:bg-accent-400"
+                className="inline-flex min-h-11 items-center rounded border border-transparent bg-accent-500 px-6 py-3 font-mono text-xs font-bold tracking-widest text-primary-900 uppercase transition-colors hover:bg-accent-400"
               >
                 Cari Properti
               </Link>
               <Link
                 href="/register"
-                className="inline-flex min-h-11 items-center rounded border border-primary-500 bg-transparent px-6 py-3 font-mono text-xs font-bold uppercase tracking-widest text-primary-500 transition-colors hover:bg-primary-50"
+                className="inline-flex min-h-11 items-center rounded border border-primary-500 bg-transparent px-6 py-3 font-mono text-xs font-bold tracking-widest text-primary-500 uppercase transition-colors hover:bg-primary-50"
               >
                 Daftar Tenant
               </Link>
@@ -84,7 +84,7 @@ export default function Home() {
         <section>
           <div className="grid grid-cols-1 items-center gap-12 border-b border-secondary-200 px-4 py-16 md:px-12 lg:grid-cols-12 xl:px-16">
             <div className="max-w-2xl lg:col-span-6 lg:col-start-1">
-              <div className="mb-2 font-mono text-[11px] font-semibold uppercase tracking-widest text-secondary-600">
+              <div className="mb-2 font-mono text-[11px] font-semibold tracking-widest text-secondary-600 uppercase">
                 Legal &amp; Kepatuhan
               </div>
               <h2 className="mb-4 font-display text-2xl font-semibold text-primary-900 lg:text-3xl">
@@ -119,7 +119,7 @@ export default function Home() {
               />
             </div>
             <div className="order-1 max-w-2xl lg:order-2 lg:col-span-6 lg:pl-8">
-              <div className="mb-2 font-mono text-[11px] font-semibold uppercase tracking-widest text-secondary-600">
+              <div className="mb-2 font-mono text-[11px] font-semibold tracking-widest text-secondary-600 uppercase">
                 Dokumentasi Kondisi
               </div>
               <h2 className="mb-4 font-display text-2xl font-semibold text-primary-900 lg:text-3xl">
@@ -142,8 +142,8 @@ export default function Home() {
               Alur Perlindungan Sewa
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-secondary-600">
-              Empat tahap terdokumentasi dari penandatanganan hingga pengembalian
-              Deposit.
+              Empat tahap terdokumentasi dari penandatanganan hingga
+              pengembalian Deposit.
             </p>
           </div>
           <div className="grid grid-cols-1 border border-secondary-200 md:grid-cols-4">
@@ -152,11 +152,11 @@ export default function Home() {
                 key={stage.step}
                 className={`p-8 ${
                   index < PROTECTION_STAGES.length - 1
-                    ? 'border-b border-secondary-200 md:border-b-0 md:border-r'
+                    ? 'border-b border-secondary-200 md:border-r md:border-b-0'
                     : ''
                 }`}
               >
-                <div className="mb-4 font-mono text-[11px] font-semibold uppercase tracking-wider text-secondary-600">
+                <div className="mb-4 font-mono text-[11px] font-semibold tracking-wider text-secondary-600 uppercase">
                   {stage.label}
                 </div>
                 <div className="mb-3 font-mono text-[32px] font-bold text-primary-900">

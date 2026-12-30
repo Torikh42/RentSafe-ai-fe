@@ -12,21 +12,21 @@ export function InspectionHistoryTable({
       <h2 className="mb-8 font-display text-3xl font-semibold text-primary-900">
         Log Inspeksi AI
       </h2>
-      <div className="w-full overflow-x-auto bg-white border border-secondary-200 p-4">
+      <div className="w-full overflow-x-auto border border-secondary-200 bg-white p-4">
         {inspections.length > 0 ? (
           <table className="w-full border-collapse text-left">
             <thead>
               <tr className="border-b border-secondary-300">
-                <th className="px-4 py-4 font-mono text-[11px] font-semibold uppercase text-secondary-500">
+                <th className="px-4 py-4 font-mono text-[11px] font-semibold text-secondary-500 uppercase">
                   TANGGAL
                 </th>
-                <th className="px-4 py-4 font-mono text-[11px] font-semibold uppercase text-secondary-500">
+                <th className="px-4 py-4 font-mono text-[11px] font-semibold text-secondary-500 uppercase">
                   ID INSPEKSI
                 </th>
-                <th className="px-4 py-4 text-right font-mono text-[11px] font-semibold uppercase text-secondary-500">
+                <th className="px-4 py-4 text-right font-mono text-[11px] font-semibold text-secondary-500 uppercase">
                   TIPE
                 </th>
-                <th className="px-4 py-4 text-right font-mono text-[11px] font-semibold uppercase text-secondary-500">
+                <th className="px-4 py-4 text-right font-mono text-[11px] font-semibold text-secondary-500 uppercase">
                   STATUS
                 </th>
               </tr>

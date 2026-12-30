@@ -63,12 +63,12 @@ export default function LandlordBookingsPage() {
     );
 
   return (
-    <div className="space-y-6 max-w-5xl mx-auto py-8 px-4">
+    <div className="mx-auto max-w-5xl space-y-6 px-4 py-8">
       <div>
         <h1 className="text-2xl font-bold text-secondary-900">
           Booking Requests
         </h1>
-        <p className="text-secondary-600 text-sm mt-1">
+        <p className="mt-1 text-sm text-secondary-600">
           Tinjau dan setujui permintaan Booking dari calon Tenant
         </p>
       </div>

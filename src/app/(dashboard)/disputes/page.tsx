@@ -69,12 +69,12 @@ export default function DisputesPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-2xl font-bold text-secondary-900">
             Disputes Center
           </h1>
-          <p className="text-sm text-secondary-500 mt-1">
+          <p className="mt-1 text-sm text-secondary-500">
             {userRole === 'admin'
               ? 'Review escalated deposit disputes and issue binding resolutions.'
               : 'Resolve security deposit disagreements with bounded 2-round AI mediation.'}
@@ -102,7 +102,7 @@ export default function DisputesPage() {
       {error && (
         <div
           role="alert"
-          className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 rounded-xl border border-error-500/30 bg-error-50 p-4 text-sm text-error-700"
+          className="flex flex-col gap-3 rounded-xl border border-error-500/30 bg-error-50 p-4 text-sm text-error-700 sm:flex-row sm:items-center sm:justify-between"
         >
           <div className="flex items-center gap-2">
             <AlertCircle className="h-4 w-4 shrink-0" />
@@ -111,7 +111,7 @@ export default function DisputesPage() {
           <button
             type="button"
             onClick={handleRetry}
-            className="cursor-pointer rounded-lg bg-white px-3 py-1.5 text-xs font-semibold text-error-700 border border-error-500/30"
+            className="cursor-pointer rounded-lg border border-error-500/30 bg-white px-3 py-1.5 text-xs font-semibold text-error-700"
           >
             Retry
           </button>
@@ -119,12 +119,12 @@ export default function DisputesPage() {
       )}
 
       {!error && filtered.length === 0 ? (
-        <div className="rounded-2xl border border-secondary-100 bg-white p-10 text-center space-y-3 shadow-sm">
-          <Scale className="h-10 w-10 text-secondary-300 mx-auto" />
+        <div className="space-y-3 rounded-2xl border border-secondary-100 bg-white p-10 text-center shadow-sm">
+          <Scale className="mx-auto h-10 w-10 text-secondary-300" />
           <h2 className="text-lg font-bold text-secondary-900">
             No disputes found
           </h2>
-          <p className="text-sm text-secondary-500 max-w-md mx-auto">
+          <p className="mx-auto max-w-md text-sm text-secondary-500">
             {activeTab === 'all'
               ? 'Disputes opened from an escrow settlement appear here.'
               : `No disputes match the ${activeTab} filter.`}
@@ -144,7 +144,7 @@ export default function DisputesPage() {
               <Link
                 key={dispute.id}
                 href={`/disputes/${dispute.id}`}
-                className="group rounded-2xl border border-secondary-100 bg-white p-5 shadow-sm hover:border-primary-300 transition-colors flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4"
+                className="group flex flex-col gap-4 rounded-2xl border border-secondary-100 bg-white p-5 shadow-sm transition-colors hover:border-primary-300 sm:flex-row sm:items-center sm:justify-between"
               >
                 <div className="space-y-2">
                   <div className="flex flex-wrap items-center gap-2">
@@ -163,7 +163,7 @@ export default function DisputesPage() {
                       {formatDateTime(dispute.updatedAt)}
                     </span>
                   </div>
-                  <p className="text-sm font-semibold text-secondary-900 line-clamp-2">
+                  <p className="line-clamp-2 text-sm font-semibold text-secondary-900">
                     {dispute.reason}
                   </p>
                   <p className="text-xs text-secondary-500">
@@ -172,7 +172,7 @@ export default function DisputesPage() {
                   </p>
                 </div>
 
-                <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary-600 group-hover:translate-x-0.5 transition-transform shrink-0">
+                <span className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-primary-600 transition-transform group-hover:translate-x-0.5">
                   Open Mediation Room <ArrowRight className="h-4 w-4" />
                 </span>
               </Link>

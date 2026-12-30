@@ -38,7 +38,7 @@ export function DisputeThreadPanel({
   };
 
   return (
-    <section className="rounded-2xl border border-secondary-100 bg-white p-6 shadow-sm space-y-4">
+    <section className="space-y-4 rounded-2xl border border-secondary-100 bg-white p-6 shadow-sm">
       <div className="flex items-center gap-2">
         <MessageSquare className="h-5 w-5 text-primary-600" />
         <h2 className="text-lg font-bold text-secondary-900">
@@ -51,7 +51,7 @@ export function DisputeThreadPanel({
           No messages yet. Share context clearly to assist AI mediation.
         </p>
       ) : (
-        <ul className="space-y-3 max-h-96 overflow-y-auto pr-1">
+        <ul className="max-h-96 space-y-3 overflow-y-auto pr-1">
           {dispute.messages.map((msg) => {
             const roleLabel = resolvePartyLabel(
               msg.userId,
@@ -61,7 +61,7 @@ export function DisputeThreadPanel({
             return (
               <li
                 key={msg.id}
-                className="rounded-xl border border-secondary-100 bg-secondary-50 p-4 space-y-1.5"
+                className="space-y-1.5 rounded-xl border border-secondary-100 bg-secondary-50 p-4"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                   <span className="font-bold text-secondary-900">
@@ -71,7 +71,7 @@ export function DisputeThreadPanel({
                     Round {msg.round} · {formatDateTime(msg.createdAt)}
                   </span>
                 </div>
-                <p className="text-sm text-secondary-800 whitespace-pre-line">
+                <p className="text-sm whitespace-pre-line text-secondary-800">
                   {msg.message}
                 </p>
               </li>
@@ -94,7 +94,7 @@ export function DisputeThreadPanel({
             value={draft}
             onChange={(e) => setDraft(e.target.value)}
             placeholder="Write your statement or response for this mediation round..."
-            className="w-full rounded-xl border border-secondary-200 px-3 py-2 text-sm text-secondary-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+            className="w-full rounded-xl border border-secondary-200 px-3 py-2 text-sm text-secondary-900 focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:outline-none"
             required
           />
           <button

@@ -37,10 +37,10 @@ export function PropertiesGrid({
     return (
       <div className="flex flex-col items-center justify-center gap-6 py-32">
         <div className="relative">
-          <div className="size-16 animate-pulse motion-reduce:animate-none rounded-full border-2 border-accent-500/20" />
+          <div className="size-16 animate-pulse rounded-full border-2 border-accent-500/20 motion-reduce:animate-none" />
           <div className="absolute inset-0 size-16 animate-spin rounded-full border-t-2 border-accent-500" />
         </div>
-        <p className="animate-pulse motion-reduce:animate-none font-mono text-[10px] font-medium uppercase tracking-wide text-muted-foreground">
+        <p className="animate-pulse font-mono text-[10px] font-medium tracking-wide text-muted-foreground uppercase motion-reduce:animate-none">
           Synchronizing your assets...
         </p>
       </div>
@@ -63,7 +63,7 @@ export function PropertiesGrid({
         <Button
           onClick={() => window.location.reload()}
           variant="outline"
-          className="rounded-sm font-mono text-xs font-semibold uppercase tracking-widest"
+          className="rounded-sm font-mono text-xs font-semibold tracking-widest uppercase"
         >
           Retry Connection
         </Button>
@@ -95,7 +95,7 @@ export function PropertiesGrid({
         <Button
           onClick={onAddProperty}
           size="lg"
-          className="rounded-sm bg-primary font-mono text-xs font-semibold uppercase tracking-widest text-primary-foreground shadow-sm"
+          className="rounded-sm bg-primary font-mono text-xs font-semibold tracking-widest text-primary-foreground uppercase shadow-sm"
         >
           <Plus data-icon="inline-start" className="text-accent-500" />
           Add First Asset

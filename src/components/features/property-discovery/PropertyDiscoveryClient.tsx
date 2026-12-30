@@ -61,7 +61,7 @@ function DiscoveryListContent({
         <button
           type="button"
           onClick={onRetry}
-          className="mt-4 min-h-11 cursor-pointer rounded border border-error-300 bg-white px-6 py-2 font-mono text-xs font-bold uppercase tracking-widest text-error-700 transition-colors hover:bg-error-100"
+          className="mt-4 min-h-11 cursor-pointer rounded border border-error-300 bg-white px-6 py-2 font-mono text-xs font-bold tracking-widest text-error-700 uppercase transition-colors hover:bg-error-100"
         >
           Coba Lagi
         </button>
@@ -87,7 +87,7 @@ function DiscoveryListContent({
             type="button"
             onClick={onLoadMore}
             disabled={isFetchingNextPage}
-            className="min-h-11 cursor-pointer rounded border border-primary-900 px-8 py-3 font-mono text-xs font-bold uppercase tracking-widest text-primary-900 transition-colors hover:bg-primary-900 hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
+            className="min-h-11 cursor-pointer rounded border border-primary-900 px-8 py-3 font-mono text-xs font-bold tracking-widest text-primary-900 uppercase transition-colors hover:bg-primary-900 hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
           >
             {isFetchingNextPage ? 'MEMUAT...' : 'Muat Lebih Banyak'}
           </button>
@@ -178,7 +178,7 @@ export function PropertyDiscoveryClient({
   }, [currentQuery]);
 
   return (
-    <main className="flex min-h-screen flex-col bg-secondary-50 font-sans text-primary-900 selection:bg-primary-500 selection:text-white antialiased">
+    <main className="flex min-h-screen flex-col bg-secondary-50 font-sans text-primary-900 antialiased selection:bg-primary-500 selection:text-white">
       <Navbar />
 
       <div className="mx-auto w-full max-w-7xl flex-grow px-4 py-16 md:px-12 xl:px-16">

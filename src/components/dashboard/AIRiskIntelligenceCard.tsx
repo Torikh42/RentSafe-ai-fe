@@ -10,7 +10,7 @@ export function AIRiskIntelligenceCard({
 }: AIRiskIntelligenceCardProps) {
   return (
     <Card className="rounded-xl border border-secondary-100 bg-white p-6 shadow-sm">
-      <h3 className="flex items-center gap-2 text-base font-bold tracking-tight text-primary-900 mb-6">
+      <h3 className="mb-6 flex items-center gap-2 text-base font-bold tracking-tight text-primary-900">
         <ShieldCheck
           className="h-4.5 w-4.5 text-accent-700"
           aria-hidden="true"
@@ -25,7 +25,7 @@ export function AIRiskIntelligenceCard({
                 <AlertCircle className="h-5 w-5" />
               </div>
               <div>
-                <span className="font-mono text-[9px] font-bold uppercase tracking-widest text-accent-400">
+                <span className="font-mono text-[9px] font-bold tracking-widest text-accent-400 uppercase">
                   Security Notification
                 </span>
                 <h4 className="text-sm font-bold tracking-tight">

@@ -27,7 +27,7 @@ export function PropertyFormFields({
       <div className="grid gap-2">
         <Label
           htmlFor="name"
-          className="text-sm font-bold text-primary-900 uppercase tracking-wider"
+          className="text-sm font-bold tracking-wider text-primary-900 uppercase"
         >
           Property Name
         </Label>
@@ -37,14 +37,14 @@ export function PropertyFormFields({
           value={formData.name}
           onChange={(e) => setFormData({ ...formData, name: e.target.value })}
           placeholder="Contoh: Kos Melati Kemang Tipe A"
-          className="bg-primary-50/30 border-primary-100 text-primary-900 focus-visible:ring-primary-500 h-12 rounded-xl"
+          className="h-12 rounded-xl border-primary-100 bg-primary-50/30 text-primary-900 focus-visible:ring-primary-500"
         />
       </div>
 
       <div className="grid gap-2">
         <Label
           htmlFor="address"
-          className="text-sm font-bold text-primary-900 uppercase tracking-wider"
+          className="text-sm font-bold tracking-wider text-primary-900 uppercase"
         >
           Address
         </Label>
@@ -56,14 +56,14 @@ export function PropertyFormFields({
             setFormData({ ...formData, address: e.target.value })
           }
           placeholder="Contoh: Jl. Kemang Raya No. 12, Jakarta Selatan"
-          className="bg-primary-50/30 border-primary-100 text-primary-900 focus-visible:ring-primary-500 h-12 rounded-xl"
+          className="h-12 rounded-xl border-primary-100 bg-primary-50/30 text-primary-900 focus-visible:ring-primary-500"
         />
       </div>
 
       <div className="grid gap-2">
         <Label
           htmlFor="price"
-          className="text-sm font-bold text-primary-900 uppercase tracking-wider"
+          className="text-sm font-bold tracking-wider text-primary-900 uppercase"
         >
           Monthly Rent (Rp)
         </Label>
@@ -80,14 +80,14 @@ export function PropertyFormFields({
             })
           }
           placeholder="2500000"
-          className="bg-primary-50/30 border-primary-100 text-primary-900 focus-visible:ring-primary-500 h-12 rounded-xl"
+          className="h-12 rounded-xl border-primary-100 bg-primary-50/30 text-primary-900 focus-visible:ring-primary-500"
         />
       </div>
 
       <div className="grid gap-2">
         <Label
           htmlFor="description"
-          className="text-sm font-bold text-primary-900 uppercase tracking-wider"
+          className="text-sm font-bold tracking-wider text-primary-900 uppercase"
         >
           Description
         </Label>
@@ -98,11 +98,11 @@ export function PropertyFormFields({
             setFormData({ ...formData, description: e.target.value })
           }
           placeholder="Tuliskan fasilitas kamar, luas, aturan kos, dan akses transportasi terdekat"
-          className="flex min-h-[100px] w-full rounded-xl border border-primary-100 bg-primary-50/30 px-3 py-2 text-sm text-primary-900 shadow-sm placeholder:text-secondary-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 disabled:cursor-not-allowed disabled:opacity-50"
+          className="flex min-h-[100px] w-full rounded-xl border border-primary-100 bg-primary-50/30 px-3 py-2 text-sm text-primary-900 shadow-sm placeholder:text-secondary-500 focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50"
         />
       </div>
 
-      <div className="flex items-center gap-2 mt-2">
+      <div className="mt-2 flex items-center gap-2">
         <button
           id="property-available"
           type="button"
@@ -115,7 +115,7 @@ export function PropertyFormFields({
               available: !formData.available,
             })
           }
-          className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white ${
+          className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full transition-colors focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white focus-visible:outline-none ${
             formData.available ? 'bg-accent-500' : 'bg-secondary-300'
           }`}
         >
@@ -128,21 +128,21 @@ export function PropertyFormFields({
         <Label
           id="property-available-label"
           htmlFor="property-available"
-          className="text-sm font-semibold cursor-pointer text-primary-900"
+          className="cursor-pointer text-sm font-semibold text-primary-900"
         >
           Available for rent
         </Label>
       </div>
 
-      <div className="grid gap-2 mt-2">
+      <div className="mt-2 grid gap-2">
         <Label
           htmlFor="property-image-upload"
-          className="text-sm font-bold text-primary-900 uppercase tracking-wider"
+          className="text-sm font-bold tracking-wider text-primary-900 uppercase"
         >
           Property Image
         </Label>
         {previewUrl && selectedFiles.length === 0 && (
-          <div className="relative group aspect-video overflow-hidden rounded-xl border border-primary-100 mb-4">
+          <div className="group relative mb-4 aspect-video overflow-hidden rounded-xl border border-primary-100">
             <Image
               src={previewUrl}
               alt="Property"
@@ -151,8 +151,8 @@ export function PropertyFormFields({
               sizes="(min-width: 640px) 400px, 100vw"
               className="h-full w-full object-cover"
             />
-            <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-              <p className="text-white text-sm font-medium">
+            <div className="absolute inset-0 flex items-center justify-center bg-black/20 opacity-0 transition-opacity group-hover:opacity-100">
+              <p className="text-sm font-medium text-white">
                 Click below to change image
               </p>
             </div>

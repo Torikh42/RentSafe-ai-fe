@@ -25,7 +25,7 @@ export function VerdictDecisionActions({
 }: VerdictDecisionActionsProps) {
   return (
     <>
-      <div className="flex flex-wrap items-center gap-3 pt-2 border-t border-secondary-100 text-xs">
+      <div className="flex flex-wrap items-center gap-3 border-t border-secondary-100 pt-2 text-xs">
         <span
           className={`rounded-full px-2.5 py-1 font-semibold ${
             acceptedByTenant
@@ -47,7 +47,7 @@ export function VerdictDecisionActions({
       </div>
 
       {waitingOtherParty && (
-        <p className="text-sm text-primary-700 font-medium">
+        <p className="text-sm font-medium text-primary-700">
           You accepted this verdict. Waiting for the other party to respond.
         </p>
       )}
@@ -77,7 +77,7 @@ export function VerdictDecisionActions({
       )}
 
       {canRespond && confirmAction && (
-        <div className="rounded-xl border border-secondary-200 bg-secondary-50 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div className="flex flex-col gap-3 rounded-xl border border-secondary-200 bg-secondary-50 p-4 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm font-medium text-secondary-900">
             {confirmAction === 'accept'
               ? 'Confirm accepting this verdict? Once both parties accept, escrow settles immediately.'
@@ -85,7 +85,7 @@ export function VerdictDecisionActions({
                 ? 'Confirm rejecting Round 1 verdict and reopening Round 2 mediation?'
                 : 'Confirm rejecting the final AI round and escalating this dispute to an Admin?'}
           </p>
-          <div className="flex gap-2 shrink-0">
+          <div className="flex shrink-0 gap-2">
             <button
               type="button"
               onClick={() => onConfirmDecision(confirmAction)}

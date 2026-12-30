@@ -19,15 +19,15 @@ export function PropertySidebar({
   return (
     <div className="sticky top-24 flex h-full flex-col border border-secondary-300 bg-white p-8">
       <div className="mb-12 border-b border-secondary-200 pb-8">
-        <div className="mb-2 font-mono text-[11px] font-semibold uppercase text-secondary-500">
+        <div className="mb-2 font-mono text-[11px] font-semibold text-secondary-500 uppercase">
           HARGA SEWA / BULAN
         </div>
-        <div className="mb-6 font-mono text-3xl font-bold leading-tight text-primary-900">
+        <div className="mb-6 font-mono text-3xl leading-tight font-bold text-primary-900">
           Rp {property.price.toLocaleString('id-ID')}
         </div>
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <div className="mb-1 font-mono text-[11px] font-semibold uppercase text-secondary-500">
+            <div className="mb-1 font-mono text-[11px] font-semibold text-secondary-500 uppercase">
               STATUS
             </div>
             <div
@@ -37,11 +37,11 @@ export function PropertySidebar({
             </div>
           </div>
           <div>
-            <div className="mb-1 font-mono text-[11px] font-semibold uppercase text-secondary-500">
+            <div className="mb-1 font-mono text-[11px] font-semibold text-secondary-500 uppercase">
               LANDLORD ID
             </div>
             <div
-              className="font-mono text-[13px] text-primary-900 truncate"
+              className="truncate font-mono text-[13px] text-primary-900"
               title={property.landlordId}
             >
               {property.landlordId.split('-')[0]}...
@@ -77,24 +77,24 @@ export function PropertySidebar({
           </div>
         )}
 
-        <h4 className="mb-4 font-mono text-[11px] font-semibold uppercase text-secondary-500">
+        <h4 className="mb-4 font-mono text-[11px] font-semibold text-secondary-500 uppercase">
           STATUS SMART ESCROW
         </h4>
         <div className="relative ml-2 space-y-6 border-l border-secondary-300 pb-2">
           <div className="relative pl-6">
-            <div className="absolute left-[-5px] top-1.5 h-2 w-2 rounded-full bg-secondary-400"></div>
+            <div className="absolute top-1.5 left-[-5px] h-2 w-2 rounded-full bg-secondary-400"></div>
             <div className="font-mono text-[13px] text-secondary-500">
               Diinisialisasi
             </div>
           </div>
           <div className="relative pl-6">
-            <div className="absolute left-[-5px] top-1.5 h-2 w-2 rounded-full bg-secondary-400"></div>
+            <div className="absolute top-1.5 left-[-5px] h-2 w-2 rounded-full bg-secondary-400"></div>
             <div className="font-mono text-[13px] text-secondary-500">
               Terverifikasi
             </div>
           </div>
           <div className="relative pl-6">
-            <div className="absolute left-[-5px] top-1.5 h-2 w-2 rounded-full bg-accent-500 ring-4 ring-white"></div>
+            <div className="absolute top-1.5 left-[-5px] h-2 w-2 rounded-full bg-accent-500 ring-4 ring-white"></div>
             <div className="font-mono text-[13px] font-bold text-primary-900">
               Aktif & Aman
             </div>

@@ -21,11 +21,11 @@ export function AIAnalysisSummary({
   property,
 }: AIAnalysisSummaryProps) {
   return (
-    <section className="bg-white border border-secondary-200 rounded-xl p-6 shadow-md relative overflow-hidden">
+    <section className="relative overflow-hidden rounded-xl border border-secondary-200 bg-white p-6 shadow-md">
       <div className="flex flex-col items-center text-center">
         {/* Fairness Score Gauge */}
-        <div className="relative w-32 h-32">
-          <svg className="w-full h-full transform -rotate-90">
+        <div className="relative h-32 w-32">
+          <svg className="h-full w-full -rotate-90 transform">
             <circle
               className="text-secondary-100"
               cx="64"
@@ -52,32 +52,35 @@ export function AIAnalysisSummary({
             <span className="font-mono text-3xl font-extrabold text-primary-900">
               {score}
             </span>
-            <span className="font-mono text-[10px] text-secondary-600 -mt-1">
+            <span className="-mt-1 font-mono text-[10px] text-secondary-600">
               / 100
             </span>
           </div>
         </div>
-        <span className="mt-3 font-mono text-[11px] font-bold text-accent-700 uppercase tracking-widest">
+        <span className="mt-3 font-mono text-[11px] font-bold tracking-widest text-accent-700 uppercase">
           Fairness Score
         </span>
 
         {/* Report Summary */}
-        <div className="mt-6 border-t border-secondary-200 pt-6 text-left w-full space-y-4">
-          <h2 className="font-display text-lg font-bold text-primary-900 flex items-center gap-2">
+        <div className="mt-6 w-full space-y-4 border-t border-secondary-200 pt-6 text-left">
+          <h2 className="flex items-center gap-2 font-display text-lg font-bold text-primary-900">
             <Scale className="h-4 w-4 text-accent-700" aria-hidden="true" />
             Evaluasi Kontrak
           </h2>
-          <p className="text-sm text-secondary-600 leading-relaxed">
+          <p className="text-sm leading-relaxed text-secondary-600">
             {summary}
           </p>
 
           <div className="space-y-2 pt-2">
-            <div className="flex items-center gap-2 p-2 bg-secondary-50 rounded-lg text-xs font-semibold text-secondary-700">
-              <Banknote className="h-4 w-4 text-primary-500" aria-hidden="true" />
+            <div className="flex items-center gap-2 rounded-lg bg-secondary-50 p-2 text-xs font-semibold text-secondary-700">
+              <Banknote
+                className="h-4 w-4 text-primary-500"
+                aria-hidden="true"
+              />
               Pembayaran Awal: Rp {initialPayment.toLocaleString('id-ID')}
             </div>
             {property && (
-              <div className="flex items-center gap-2 p-2 bg-secondary-50 rounded-lg text-xs font-semibold text-secondary-700">
+              <div className="flex items-center gap-2 rounded-lg bg-secondary-50 p-2 text-xs font-semibold text-secondary-700">
                 <Home className="h-4 w-4 text-primary-500" aria-hidden="true" />
                 Properti: {property.name}
               </div>

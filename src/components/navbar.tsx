@@ -55,7 +55,7 @@ export function Navbar() {
             {session && !isMobileMenuOpen && (
               <Link
                 href="/dashboard"
-                className="rounded bg-primary-900 px-4 py-2 font-mono text-[10px] font-bold uppercase tracking-widest text-white transition-colors hover:bg-primary-800"
+                className="rounded bg-primary-900 px-4 py-2 font-mono text-[10px] font-bold tracking-widest text-white uppercase transition-colors hover:bg-primary-800"
               >
                 Dashboard
               </Link>

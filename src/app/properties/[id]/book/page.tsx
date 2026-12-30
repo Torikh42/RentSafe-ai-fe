@@ -70,7 +70,7 @@ export default function BookingPage({ params }: BookingPageProps) {
 
   if (isLoading) {
     return (
-      <div className="flex min-h-screen flex-col bg-secondary-50 font-sans text-primary-900 selection:bg-primary-500 selection:text-white antialiased">
+      <div className="flex min-h-screen flex-col bg-secondary-50 font-sans text-primary-900 antialiased selection:bg-primary-500 selection:text-white">
         <Navbar />
         <div className="flex flex-grow items-center justify-center">
           <div className="font-mono text-sm text-secondary-500">
@@ -84,7 +84,7 @@ export default function BookingPage({ params }: BookingPageProps) {
 
   if (error || !property) {
     return (
-      <div className="flex min-h-screen flex-col bg-secondary-50 font-sans text-primary-900 selection:bg-primary-500 selection:text-white antialiased">
+      <div className="flex min-h-screen flex-col bg-secondary-50 font-sans text-primary-900 antialiased selection:bg-primary-500 selection:text-white">
         <Navbar />
         <div className="flex flex-grow items-center justify-center">
           <div className="text-center">
@@ -93,7 +93,7 @@ export default function BookingPage({ params }: BookingPageProps) {
             </h2>
             <Link
               href="/properties"
-              className="mt-4 inline-flex min-h-11 items-center font-mono text-xs font-bold uppercase tracking-widest text-accent-700 hover:text-accent-800"
+              className="mt-4 inline-flex min-h-11 items-center font-mono text-xs font-bold tracking-widest text-accent-700 uppercase hover:text-accent-800"
             >
               Kembali ke Daftar Properti
             </Link>
@@ -109,7 +109,7 @@ export default function BookingPage({ params }: BookingPageProps) {
   const totalInitialPayment = monthlyRent + securityDeposit;
 
   return (
-    <div className="flex min-h-screen flex-col bg-secondary-50 font-sans text-primary-900 selection:bg-primary-500 selection:text-white antialiased">
+    <div className="flex min-h-screen flex-col bg-secondary-50 font-sans text-primary-900 antialiased selection:bg-primary-500 selection:text-white">
       <Navbar />
 
       <main className="flex-grow">

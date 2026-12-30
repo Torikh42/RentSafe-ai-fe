@@ -91,8 +91,8 @@ export function PropertyInspectionForm({
   };
 
   return (
-    <div className="mx-auto max-w-6xl w-full">
-      <div className="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-border pb-8">
+    <div className="mx-auto w-full max-w-6xl">
+      <div className="mb-10 flex flex-col justify-between gap-6 border-b border-border pb-8 md:flex-row md:items-end">
         <div>
           <div className="mb-3 flex items-center gap-2">
             <span className="flex h-6 w-6 items-center justify-center rounded bg-accent-50 text-accent-700">
@@ -106,7 +106,7 @@ export function PropertyInspectionForm({
             Property <span className="text-accent-700 italic">Inspection</span>
           </h1>
         </div>
-        <p className="max-w-md text-sm text-foreground-muted">
+        <p className="text-foreground-muted max-w-md text-sm">
           Upload clear photos of the property. Our Gemini Vision model will
           analyze the conditions, detect damages, and calculate estimated repair
           costs automatically.
@@ -144,17 +144,17 @@ export function PropertyInspectionForm({
             key="uploading"
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="flex min-h-[500px] flex-col items-center justify-center rounded-2xl border border-border bg-surface p-12 text-center shadow-sm"
+            className="bg-surface flex min-h-[500px] flex-col items-center justify-center rounded-2xl border border-border p-12 text-center shadow-sm"
           >
             <div className="relative mb-10 flex h-24 w-24 items-center justify-center">
-              <div className="absolute inset-0 animate-ping motion-reduce:animate-none rounded-full border-2 border-accent-500/30" />
-              <div className="absolute inset-2 animate-pulse motion-reduce:animate-none rounded-full bg-accent-500/20" />
+              <div className="absolute inset-0 animate-ping rounded-full border-2 border-accent-500/30 motion-reduce:animate-none" />
+              <div className="absolute inset-2 animate-pulse rounded-full bg-accent-500/20 motion-reduce:animate-none" />
               <Loader2 className="relative h-10 w-10 animate-spin text-accent-500" />
             </div>
             <h2 className="font-display text-3xl font-semibold text-foreground">
               Processing Vision Data
             </h2>
-            <p className="mt-3 max-w-sm text-sm text-foreground-muted leading-relaxed">
+            <p className="text-foreground-muted mt-3 max-w-sm text-sm leading-relaxed">
               Gemini AI is analyzing {files.length} image
               {files.length !== 1 && 's'} to detect material damages, assess
               severity, and calculate standardized repair costs.

@@ -18,7 +18,7 @@ export function DiscoveryFilters({
           <div className="flex min-w-[200px] flex-col gap-2">
             <label
               htmlFor="search-property"
-              className="font-mono text-[11px] font-semibold uppercase tracking-wider text-secondary-600"
+              className="font-mono text-[11px] font-semibold tracking-wider text-secondary-600 uppercase"
             >
               Pencarian
             </label>
@@ -31,7 +31,7 @@ export function DiscoveryFilters({
                 onChange={(e) => {
                   setSearchQuery(e.target.value);
                 }}
-                className="w-full appearance-none border-b border-secondary-300 bg-transparent px-0 py-2 font-sans text-base text-primary-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2"
+                className="w-full appearance-none border-b border-secondary-300 bg-transparent px-0 py-2 font-sans text-base text-primary-900 focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 focus-visible:outline-none"
               />
             </div>
           </div>
@@ -39,7 +39,7 @@ export function DiscoveryFilters({
           <div className="flex min-w-[200px] flex-col gap-2">
             <label
               htmlFor="availability-filter"
-              className="font-mono text-[11px] font-semibold uppercase tracking-wider text-secondary-600"
+              className="font-mono text-[11px] font-semibold tracking-wider text-secondary-600 uppercase"
             >
               Ketersediaan
             </label>
@@ -51,7 +51,7 @@ export function DiscoveryFilters({
                   const val = e.target.value;
                   setAvailable(val === '' ? undefined : val === 'true');
                 }}
-                className="w-full cursor-pointer appearance-none border-b border-secondary-300 bg-transparent px-0 py-2 font-sans text-base text-primary-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2"
+                className="w-full cursor-pointer appearance-none border-b border-secondary-300 bg-transparent px-0 py-2 font-sans text-base text-primary-900 focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 focus-visible:outline-none"
               >
                 <option value="">Semua Status</option>
                 <option value="true">Tersedia</option>
@@ -59,7 +59,7 @@ export function DiscoveryFilters({
               </select>
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 text-secondary-600"
+                className="pointer-events-none absolute top-1/2 right-0 -translate-y-1/2 text-secondary-600"
               >
                 ▼
               </span>

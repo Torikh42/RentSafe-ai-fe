@@ -80,7 +80,7 @@ function PropertyFormInner({
       open
       aria-modal="true"
       aria-labelledby="property-form-modal-title"
-      className="fixed left-1/2 top-1/2 z-50 m-0 flex max-h-[90vh] w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-2xl border border-primary-100 bg-white p-0 text-left shadow-premium animate-in fade-in zoom-in-95 duration-150 motion-reduce:animate-none"
+      className="fixed top-1/2 left-1/2 z-50 m-0 flex max-h-[90vh] w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 animate-in flex-col overflow-hidden rounded-2xl border border-primary-100 bg-white p-0 text-left shadow-premium duration-150 zoom-in-95 fade-in motion-reduce:animate-none"
     >
       <div className="flex shrink-0 items-center justify-between border-b border-primary-50 bg-white p-6">
         <h2

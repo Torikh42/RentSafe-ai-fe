@@ -22,7 +22,7 @@ export function LiveActivityLogCard({ activities }: LiveActivityLogCardProps) {
           Belum ada aktivitas Booking atau Contract terbaru.
         </p>
       ) : (
-        <div className="relative space-y-6 before:absolute before:left-2 before:top-2 before:h-[80%] before:w-0.5 before:bg-secondary-200">
+        <div className="relative space-y-6 before:absolute before:top-2 before:left-2 before:h-[80%] before:w-0.5 before:bg-secondary-200">
           {activities.map((activity) => (
             <div
               key={`${activity.title}-${activity.time.getTime()}`}
@@ -30,9 +30,9 @@ export function LiveActivityLogCard({ activities }: LiveActivityLogCardProps) {
             >
               <span
                 aria-hidden="true"
-                className={`absolute left-0.5 top-1.5 h-3.5 w-3.5 rounded-full border-2 border-white shadow-sm ${activity.color}`}
+                className={`absolute top-1.5 left-0.5 h-3.5 w-3.5 rounded-full border-2 border-white shadow-sm ${activity.color}`}
               />
-              <p className="truncate text-xs font-bold leading-tight text-primary-900">
+              <p className="truncate text-xs leading-tight font-bold text-primary-900">
                 {activity.title}
               </p>
               <p className="text-[11px] leading-normal text-secondary-600">

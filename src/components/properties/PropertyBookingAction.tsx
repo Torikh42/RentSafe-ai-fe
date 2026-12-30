@@ -22,7 +22,7 @@ export function PropertyBookingAction({
   if (isOwner) {
     return (
       <div className="space-y-3">
-        <p className="rounded border border-primary-200 bg-primary-50 px-3 py-2 text-center font-mono text-[11px] font-semibold uppercase tracking-wider text-primary-700">
+        <p className="rounded border border-primary-200 bg-primary-50 px-3 py-2 text-center font-mono text-[11px] font-semibold tracking-wider text-primary-700 uppercase">
           Properti Milik Anda
         </p>
         <Link

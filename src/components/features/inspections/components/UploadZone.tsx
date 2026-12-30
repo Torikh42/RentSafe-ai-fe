@@ -19,7 +19,7 @@ export function UploadZone({
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="group relative flex min-h-[140px] w-full cursor-pointer flex-col items-center justify-center overflow-hidden rounded-2xl border-2 border-dashed border-primary-100 bg-primary-50/20 hover:border-accent-500/50 hover:bg-primary-50/50 transition-all duration-300">
+      <div className="group relative flex min-h-[140px] w-full cursor-pointer flex-col items-center justify-center overflow-hidden rounded-2xl border-2 border-dashed border-primary-100 bg-primary-50/20 transition-all duration-300 hover:border-accent-500/50 hover:bg-primary-50/50">
         <input
           id={inputId}
           type="file"
@@ -30,14 +30,14 @@ export function UploadZone({
           className="absolute inset-0 z-10 cursor-pointer opacity-0"
         />
 
-        <div className="pointer-events-none flex flex-col items-center text-center z-20 p-4">
-          <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-white text-primary-600 group-hover:scale-110 group-hover:bg-accent-500 group-hover:text-white transition-all duration-500 shadow-sm border border-primary-100">
+        <div className="pointer-events-none z-20 flex flex-col items-center p-4 text-center">
+          <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-xl border border-primary-100 bg-white text-primary-600 shadow-sm transition-all duration-500 group-hover:scale-110 group-hover:bg-accent-500 group-hover:text-white">
             <UploadCloud className="h-6 w-6" aria-hidden="true" />
           </div>
           <h3 className="text-sm font-bold text-primary-900">
             Upload Property Photos
           </h3>
-          <p className="mt-1 text-[10px] text-secondary-500 font-medium">
+          <p className="mt-1 text-[10px] font-medium text-secondary-500">
             JPG, PNG or WEBP (Max 5MB)
           </p>
         </div>
@@ -48,7 +48,7 @@ export function UploadZone({
           {previews.map((entry, i) => (
             <div
               key={entry.key}
-              className="group relative aspect-square overflow-hidden rounded-xl border border-border bg-surface animate-in fade-in zoom-in-95 duration-200 motion-reduce:animate-none"
+              className="group bg-surface relative aspect-square animate-in overflow-hidden rounded-xl border border-border duration-200 zoom-in-95 fade-in motion-reduce:animate-none"
             >
               <Image
                 src={entry.url}
@@ -63,7 +63,7 @@ export function UploadZone({
                 type="button"
                 onClick={() => onRemoveFile(i)}
                 aria-label={`Remove ${entry.file.name}`}
-                className="absolute right-2 top-2 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-black/70 text-white opacity-100 transition-opacity hover:bg-error-600 focus-visible:opacity-100 md:h-9 md:w-9 md:opacity-0 md:group-hover:opacity-100"
+                className="absolute top-2 right-2 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-black/70 text-white opacity-100 transition-opacity hover:bg-error-600 focus-visible:opacity-100 md:h-9 md:w-9 md:opacity-0 md:group-hover:opacity-100"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>

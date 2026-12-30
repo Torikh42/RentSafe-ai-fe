@@ -25,20 +25,20 @@ export function PropertyFilterPanel({
   ];
 
   return (
-    <div className="rounded-2xl border border-primary-100 bg-white p-6 shadow-premium space-y-6">
+    <div className="space-y-6 rounded-2xl border border-primary-100 bg-white p-6 shadow-premium">
       <div>
-        <h3 className="font-bold text-primary-900 mb-4 font-display text-lg">
+        <h3 className="mb-4 font-display text-lg font-bold text-primary-900">
           Filters
         </h3>
 
         {/* Availability Filter */}
         <div className="space-y-3">
-          <h4 className="text-[10px] font-bold uppercase tracking-widest text-primary-400 mb-3">
+          <h4 className="mb-3 text-[10px] font-bold tracking-widest text-primary-400 uppercase">
             Availability
           </h4>
 
-          <label className="flex items-center gap-3 cursor-pointer p-3 rounded-xl hover:bg-primary-50 transition-colors group">
-            <div className="relative w-4 h-4">
+          <label className="group flex cursor-pointer items-center gap-3 rounded-xl p-3 transition-colors hover:bg-primary-50">
+            <div className="relative h-4 w-4">
               <input
                 type="checkbox"
                 checked={available === undefined}
@@ -46,15 +46,15 @@ export function PropertyFilterPanel({
                 className="sr-only"
               />
               <div
-                className={`w-4 h-4 rounded border-2 transition-all ${
+                className={`h-4 w-4 rounded border-2 transition-all ${
                   available === undefined
-                    ? 'bg-accent-500 border-accent-500'
+                    ? 'border-accent-500 bg-accent-500'
                     : 'border-primary-100 group-hover:border-primary-300'
                 }`}
               >
                 {available === undefined && (
                   <svg
-                    className="w-full h-full text-white p-0.5"
+                    className="h-full w-full p-0.5 text-white"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
@@ -69,13 +69,13 @@ export function PropertyFilterPanel({
                 )}
               </div>
             </div>
-            <span className="text-sm font-semibold text-secondary-600 group-hover:text-primary-900 transition-colors">
+            <span className="text-sm font-semibold text-secondary-600 transition-colors group-hover:text-primary-900">
               All Properties
             </span>
           </label>
 
-          <label className="flex items-center gap-3 cursor-pointer p-3 rounded-xl hover:bg-primary-50 transition-colors group">
-            <div className="relative w-4 h-4">
+          <label className="group flex cursor-pointer items-center gap-3 rounded-xl p-3 transition-colors hover:bg-primary-50">
+            <div className="relative h-4 w-4">
               <input
                 type="checkbox"
                 checked={available === true}
@@ -83,15 +83,15 @@ export function PropertyFilterPanel({
                 className="sr-only"
               />
               <div
-                className={`w-4 h-4 rounded border-2 transition-all ${
+                className={`h-4 w-4 rounded border-2 transition-all ${
                   available === true
-                    ? 'bg-accent-500 border-accent-500'
+                    ? 'border-accent-500 bg-accent-500'
                     : 'border-primary-100 group-hover:border-primary-300'
                 }`}
               >
                 {available === true && (
                   <svg
-                    className="w-full h-full text-white p-0.5"
+                    className="h-full w-full p-0.5 text-white"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
@@ -106,13 +106,13 @@ export function PropertyFilterPanel({
                 )}
               </div>
             </div>
-            <span className="text-sm font-semibold text-secondary-600 group-hover:text-primary-900 transition-colors">
+            <span className="text-sm font-semibold text-secondary-600 transition-colors group-hover:text-primary-900">
               Available Only
             </span>
           </label>
 
-          <label className="flex items-center gap-3 cursor-pointer p-3 rounded-xl hover:bg-primary-50 transition-colors group">
-            <div className="relative w-4 h-4">
+          <label className="group flex cursor-pointer items-center gap-3 rounded-xl p-3 transition-colors hover:bg-primary-50">
+            <div className="relative h-4 w-4">
               <input
                 type="checkbox"
                 checked={available === false}
@@ -120,15 +120,15 @@ export function PropertyFilterPanel({
                 className="sr-only"
               />
               <div
-                className={`w-4 h-4 rounded border-2 transition-all ${
+                className={`h-4 w-4 rounded border-2 transition-all ${
                   available === false
-                    ? 'bg-accent-500 border-accent-500'
+                    ? 'border-accent-500 bg-accent-500'
                     : 'border-primary-100 group-hover:border-primary-300'
                 }`}
               >
                 {available === false && (
                   <svg
-                    className="w-full h-full text-white p-0.5"
+                    className="h-full w-full p-0.5 text-white"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
@@ -143,15 +143,15 @@ export function PropertyFilterPanel({
                 )}
               </div>
             </div>
-            <span className="text-sm font-semibold text-secondary-600 group-hover:text-primary-900 transition-colors">
+            <span className="text-sm font-semibold text-secondary-600 transition-colors group-hover:text-primary-900">
               Occupied Only
             </span>
           </label>
         </div>
 
         {/* Price Ranges */}
-        <div className="mt-6 pt-6 border-t border-primary-50">
-          <h4 className="text-[10px] font-bold uppercase tracking-widest text-primary-400 mb-3">
+        <div className="mt-6 border-t border-primary-50 pt-6">
+          <h4 className="mb-3 text-[10px] font-bold tracking-widest text-primary-400 uppercase">
             Price Range
           </h4>
 
@@ -163,10 +163,10 @@ export function PropertyFilterPanel({
                   onMinPriceChange(range.min);
                   onMaxPriceChange(range.max);
                 }}
-                className={`w-full text-left px-4 py-2.5 rounded-xl text-sm font-bold transition-all ${
+                className={`w-full rounded-xl px-4 py-2.5 text-left text-sm font-bold transition-all ${
                   minPrice === range.min && maxPrice === range.max
-                    ? 'bg-accent-500/10 text-accent-600 border border-accent-500/20'
-                    : 'text-secondary-500 hover:text-primary-900 hover:bg-primary-50 border border-transparent'
+                    ? 'border border-accent-500/20 bg-accent-500/10 text-accent-600'
+                    : 'border border-transparent text-secondary-500 hover:bg-primary-50 hover:text-primary-900'
                 }`}
               >
                 {range.label}
@@ -184,7 +184,7 @@ export function PropertyFilterPanel({
             onMaxPriceChange(undefined);
             onAvailableChange(undefined);
           }}
-          className="w-full px-4 py-2 rounded-lg border border-error-500/30 bg-error-500/10 text-error-400 hover:bg-error-500/20 transition-colors text-sm font-medium"
+          className="w-full rounded-lg border border-error-500/30 bg-error-500/10 px-4 py-2 text-sm font-medium text-error-400 transition-colors hover:bg-error-500/20"
         >
           Clear All Filters
         </button>

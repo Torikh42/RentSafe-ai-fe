@@ -19,7 +19,7 @@ export function DiscoveryPropertyCard({
   property,
 }: DiscoveryPropertyCardProps) {
   return (
-    <div className="group flex flex-col items-start gap-6 border-t border-secondary-300 py-8 transition-colors duration-200 hover:bg-white animate-in fade-in motion-reduce:animate-none md:flex-row md:items-center">
+    <div className="group flex animate-in flex-col items-start gap-6 border-t border-secondary-300 py-8 transition-colors duration-200 fade-in hover:bg-white motion-reduce:animate-none md:flex-row md:items-center">
       <div className="relative h-32 w-full shrink-0 overflow-hidden rounded bg-secondary-200 md:w-48">
         {property.image ? (
           <Image
@@ -52,7 +52,7 @@ export function DiscoveryPropertyCard({
 
         <div className="flex flex-col gap-3 md:col-span-4">
           <div className="flex items-center gap-2">
-            <span className="font-mono text-[13px] font-semibold uppercase text-secondary-600">
+            <span className="font-mono text-[13px] font-semibold text-secondary-600 uppercase">
               ID:
             </span>
             <span
@@ -64,7 +64,7 @@ export function DiscoveryPropertyCard({
           </div>
           <div>
             <span
-              className={`inline-flex items-center rounded border px-2 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider ${
+              className={`inline-flex items-center rounded border px-2 py-1 font-mono text-[11px] font-semibold tracking-wider uppercase ${
                 property.available
                   ? 'border-primary-200 bg-primary-50 text-primary-700'
                   : 'border-secondary-300 bg-secondary-100 text-secondary-600'
@@ -82,7 +82,7 @@ export function DiscoveryPropertyCard({
           </div>
           <Link
             href={`/properties/${property.id}`}
-            className="inline-flex min-h-11 w-full items-center justify-center rounded border border-transparent bg-accent-500 px-6 py-2 text-center font-mono text-[11px] font-bold uppercase tracking-widest text-primary-900 transition-colors hover:bg-accent-400 md:w-auto"
+            className="inline-flex min-h-11 w-full items-center justify-center rounded border border-transparent bg-accent-500 px-6 py-2 text-center font-mono text-[11px] font-bold tracking-widest text-primary-900 uppercase transition-colors hover:bg-accent-400 md:w-auto"
           >
             Detail
           </Link>

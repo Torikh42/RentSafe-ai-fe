@@ -36,9 +36,9 @@ export function MobileTopbar({
   };
 
   return (
-    <div className="lg:hidden h-16 flex items-center justify-between px-6 border-b border-primary-100 bg-white/95 sticky top-0 z-20">
+    <div className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-primary-100 bg-white/95 px-6 lg:hidden">
       <Link href="/" className="flex items-center gap-2.5">
-        <div className="relative w-7 h-7 rounded-lg bg-white overflow-hidden shadow-md">
+        <div className="relative h-7 w-7 overflow-hidden rounded-lg bg-white shadow-md">
           <Image
             src="/images/logo.jpg"
             alt="RentSafe AI"
@@ -47,7 +47,7 @@ export function MobileTopbar({
             className="object-cover"
           />
         </div>
-        <span className="font-bold text-primary-900 text-base tracking-tight">
+        <span className="text-base font-bold tracking-tight text-primary-900">
           RentSafe <span className="text-accent-500">AI</span>
         </span>
       </Link>

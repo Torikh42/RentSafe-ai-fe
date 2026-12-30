@@ -78,7 +78,7 @@ export function DisputeVerdictCard({
         return (
           <div
             key={verdict.id}
-            className="rounded-2xl border border-secondary-100 bg-white p-6 shadow-sm space-y-4"
+            className="space-y-4 rounded-2xl border border-secondary-100 bg-white p-6 shadow-sm"
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
@@ -98,7 +98,7 @@ export function DisputeVerdictCard({
               </span>
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-2 rounded-xl bg-secondary-50 p-4">
+            <div className="grid gap-4 rounded-xl bg-secondary-50 p-4 sm:grid-cols-2">
               <div>
                 <p className="text-xs font-medium text-secondary-500">
                   Landlord Deduction
@@ -123,7 +123,7 @@ export function DisputeVerdictCard({
             </div>
 
             <div>
-              <div className="flex items-center justify-between text-xs text-secondary-600 mb-1">
+              <div className="mb-1 flex items-center justify-between text-xs text-secondary-600">
                 <span>Decision Confidence</span>
                 <span className="font-semibold tabular-nums">
                   {confidencePct}%
@@ -133,7 +133,7 @@ export function DisputeVerdictCard({
                 value={confidencePct}
                 max={100}
                 aria-label="Decision confidence percentage"
-                className="h-2 w-full overflow-hidden rounded-full [&::-webkit-progress-bar]:bg-secondary-100 [&::-webkit-progress-value]:bg-primary-500 [&::-moz-progress-bar]:bg-primary-500"
+                className="h-2 w-full overflow-hidden rounded-full [&::-moz-progress-bar]:bg-primary-500 [&::-webkit-progress-bar]:bg-secondary-100 [&::-webkit-progress-value]:bg-primary-500"
               />
             </div>
 

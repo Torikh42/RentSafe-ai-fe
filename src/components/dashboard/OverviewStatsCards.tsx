@@ -28,14 +28,14 @@ export function OverviewStatsCards({ stats }: OverviewStatsCardsProps) {
             {card.badge && (
               <Badge
                 variant="outline"
-                className="rounded-full border-accent-200 bg-accent-50 px-2.5 py-0.5 font-mono text-[9px] font-bold uppercase tracking-wider text-accent-700"
+                className="rounded-full border-accent-200 bg-accent-50 px-2.5 py-0.5 font-mono text-[9px] font-bold tracking-wider text-accent-700 uppercase"
               >
                 {card.badge}
               </Badge>
             )}
           </div>
           <div className="mt-4">
-            <p className="text-[10px] font-bold uppercase tracking-widest text-secondary-600">
+            <p className="text-[10px] font-bold tracking-widest text-secondary-600 uppercase">
               {card.title}
             </p>
             <p className="mt-1 truncate font-mono text-xl font-bold tracking-tight text-primary-900">

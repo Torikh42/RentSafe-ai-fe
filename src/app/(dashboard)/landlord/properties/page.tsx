@@ -28,7 +28,7 @@ const PropertyFormModal = dynamic(
         aria-live="polite"
         className="fixed inset-0 z-50 flex items-center justify-center bg-black/40"
       >
-        <div className="rounded-xl border border-primary-100 bg-white px-6 py-4 font-mono text-xs font-semibold uppercase tracking-widest text-primary-900 shadow-sm">
+        <div className="rounded-xl border border-primary-100 bg-white px-6 py-4 font-mono text-xs font-semibold tracking-widest text-primary-900 uppercase shadow-sm">
           Loading property form...
         </div>
       </output>
@@ -121,7 +121,7 @@ export default function LandlordPropertiesPage() {
 
         <Button
           onClick={handleOpenCreate}
-          className="rounded-lg bg-primary-500 font-mono text-[10px] font-bold uppercase tracking-widest text-white shadow-sm hover:bg-primary-600"
+          className="rounded-lg bg-primary-500 font-mono text-[10px] font-bold tracking-widest text-white uppercase shadow-sm hover:bg-primary-600"
         >
           <Plus className="mr-1 h-3.5 w-3.5" /> Add Property
         </Button>

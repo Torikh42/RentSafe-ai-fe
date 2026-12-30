@@ -14,7 +14,7 @@ export function QuickActionsCard({
         type="button"
         onClick={onAddPropertyClick}
         aria-label="Add property"
-        className="absolute right-5 top-4 flex h-11 w-11 items-center justify-center rounded-full bg-accent-500 text-primary-900 shadow-sm transition-colors hover:bg-accent-400"
+        className="absolute top-4 right-5 flex h-11 w-11 items-center justify-center rounded-full bg-accent-500 text-primary-900 shadow-sm transition-colors hover:bg-accent-400"
       >
         <Plus className="h-5 w-5" aria-hidden="true" />
       </button>
@@ -30,7 +30,7 @@ export function QuickActionsCard({
           <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-accent-50 text-accent-700">
             <Building2 className="h-4.5 w-4.5" aria-hidden="true" />
           </div>
-          <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-secondary-700 group-hover:text-primary-900">
+          <span className="font-mono text-[10px] font-bold tracking-wider text-secondary-700 uppercase group-hover:text-primary-900">
             Add Property
           </span>
         </button>

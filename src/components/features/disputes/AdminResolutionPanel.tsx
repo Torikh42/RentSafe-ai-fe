@@ -50,7 +50,7 @@ export function AdminResolutionPanel({
   };
 
   return (
-    <section className="rounded-2xl border border-error-500/30 bg-white p-6 shadow-sm space-y-4">
+    <section className="space-y-4 rounded-2xl border border-error-500/30 bg-white p-6 shadow-sm">
       <div className="flex items-center gap-2">
         <ShieldAlert className="h-5 w-5 text-error-600" />
         <h2 className="text-lg font-bold text-secondary-900">
@@ -66,7 +66,7 @@ export function AdminResolutionPanel({
         <div>
           <label
             htmlFor="admin-deduction"
-            className="block text-sm font-semibold text-secondary-700 mb-1"
+            className="mb-1 block text-sm font-semibold text-secondary-700"
           >
             Binding Deduction Amount (IDR)
           </label>
@@ -81,7 +81,7 @@ export function AdminResolutionPanel({
             required
           />
         </div>
-        <div className="rounded-xl bg-primary-50 px-4 py-2.5 flex flex-col justify-center">
+        <div className="flex flex-col justify-center rounded-xl bg-primary-50 px-4 py-2.5">
           <span className="text-xs font-medium text-primary-700">
             Binding Tenant Refund
           </span>
@@ -94,7 +94,7 @@ export function AdminResolutionPanel({
       <div>
         <label
           htmlFor="admin-reasoning"
-          className="block text-sm font-semibold text-secondary-700 mb-1"
+          className="mb-1 block text-sm font-semibold text-secondary-700"
         >
           Binding Decision Reasoning
         </label>
@@ -120,17 +120,17 @@ export function AdminResolutionPanel({
             onError(null);
             setConfirming(true);
           }}
-          className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-error-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-error-700 transition-colors"
+          className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-error-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-error-700"
         >
           Issue Binding Decision
         </button>
       ) : (
-        <div className="rounded-xl border border-error-500/30 bg-error-50 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div className="flex flex-col gap-3 rounded-xl border border-error-500/30 bg-error-50 p-4 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm font-medium text-secondary-900">
             This will permanently settle the escrow and close the dispute.
             Continue?
           </p>
-          <div className="flex gap-2 shrink-0">
+          <div className="flex shrink-0 gap-2">
             <button
               type="button"
               onClick={handleResolve}

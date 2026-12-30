@@ -36,19 +36,19 @@ function getContractBadgeStyle(status: Contract['status']): string {
 
 function ContractStatusIcon({ status }: { status: Contract['status'] }) {
   if (status === 'active' || status === 'completed') {
-    return <CheckCircle2 className="w-3.5 h-3.5" />;
+    return <CheckCircle2 className="h-3.5 w-3.5" />;
   }
   if (status === 'pending_signature' || status === 'pending_payment') {
-    return <Clock className="w-3.5 h-3.5" />;
+    return <Clock className="h-3.5 w-3.5" />;
   }
-  return <AlertCircle className="w-3.5 h-3.5" />;
+  return <AlertCircle className="h-3.5 w-3.5" />;
 }
 
 function LandlordContractCard({ contract }: { contract: Contract }) {
   return (
     <div className="rounded-2xl border border-secondary-100 bg-white p-6 shadow-sm transition-all hover:shadow-md">
-      <div className="flex flex-col md:flex-row gap-6 justify-between">
-        <div className="space-y-4 flex-1">
+      <div className="flex flex-col justify-between gap-6 md:flex-row">
+        <div className="flex-1 space-y-4">
           <div className="flex items-center gap-2">
             <span
               className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ${getContractBadgeStyle(contract.status)}`}
@@ -64,36 +64,36 @@ function LandlordContractCard({ contract }: { contract: Contract }) {
           </div>
 
           <div>
-            <h3 className="text-lg font-bold text-secondary-900 flex items-center gap-2">
-              <Home className="w-5 h-5 text-secondary-400" />
+            <h3 className="flex items-center gap-2 text-lg font-bold text-secondary-900">
+              <Home className="h-5 w-5 text-secondary-400" />
               {contract.property?.name || 'Unknown Property'}
             </h3>
-            <p className="text-sm text-secondary-500 mt-1 pl-7">
+            <p className="mt-1 pl-7 text-sm text-secondary-500">
               {contract.property?.address}
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4 border-t border-secondary-100">
+          <div className="grid grid-cols-1 gap-4 border-t border-secondary-100 pt-4 md:grid-cols-2">
             <div>
-              <p className="text-xs font-semibold uppercase text-secondary-500 mb-1">
+              <p className="mb-1 text-xs font-semibold text-secondary-500 uppercase">
                 Tenant Details
               </p>
               <div className="flex items-center gap-2 text-sm text-secondary-900">
-                <User className="w-4 h-4 text-secondary-400" />
+                <User className="h-4 w-4 text-secondary-400" />
                 <span className="font-medium">
                   {contract.tenant?.name || 'Unknown Tenant'}
                 </span>
               </div>
-              <p className="text-sm text-secondary-500 pl-6 mt-0.5">
+              <p className="mt-0.5 pl-6 text-sm text-secondary-500">
                 {contract.tenant?.email}
               </p>
             </div>
             <div>
-              <p className="text-xs font-semibold uppercase text-secondary-500 mb-1">
+              <p className="mb-1 text-xs font-semibold text-secondary-500 uppercase">
                 Contract Period
               </p>
               <div className="flex items-center gap-2 text-sm font-medium text-secondary-900">
-                <Clock className="w-4 h-4 text-secondary-400" />
+                <Clock className="h-4 w-4 text-secondary-400" />
                 {formatDate(contract.startDate)} -{' '}
                 {formatDate(contract.endDate)}
               </div>
@@ -101,10 +101,10 @@ function LandlordContractCard({ contract }: { contract: Contract }) {
           </div>
         </div>
 
-        <div className="flex items-center justify-center border-t md:border-t-0 md:border-l border-secondary-100 pt-4 md:pt-0 md:pl-6 min-w-[160px]">
+        <div className="flex min-w-[160px] items-center justify-center border-t border-secondary-100 pt-4 md:border-t-0 md:border-l md:pt-0 md:pl-6">
           <Link
             href={`/contracts/${contract.id}`}
-            className="w-full inline-flex justify-center items-center gap-2 rounded-xl bg-primary-50 px-4 py-2.5 text-sm font-semibold text-primary-700 transition-all hover:bg-primary-100"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary-50 px-4 py-2.5 text-sm font-semibold text-primary-700 transition-all hover:bg-primary-100"
           >
             <FileText className="h-4 w-4" /> View Details
           </Link>
@@ -140,12 +140,12 @@ export default function LandlordContractsPage() {
   }
 
   return (
-    <div className="space-y-6 max-w-5xl mx-auto py-8 px-4">
+    <div className="mx-auto max-w-5xl space-y-6 px-4 py-8">
       <div>
         <h1 className="text-2xl font-bold text-secondary-900">
           Rental Contracts
         </h1>
-        <p className="text-secondary-500 text-sm mt-1">
+        <p className="mt-1 text-sm text-secondary-500">
           Manage your AI-generated smart contracts
         </p>
       </div>

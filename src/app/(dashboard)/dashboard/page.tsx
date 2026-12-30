@@ -19,7 +19,7 @@ function DashboardLoading() {
         className="h-8 w-8 animate-spin text-accent-700 motion-reduce:animate-none"
         aria-hidden="true"
       />
-      <p className="font-mono text-xs uppercase tracking-widest text-secondary-600">
+      <p className="font-mono text-xs tracking-widest text-secondary-600 uppercase">
         Memuat ringkasan portofolio...
       </p>
     </output>

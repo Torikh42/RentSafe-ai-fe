@@ -20,7 +20,7 @@ export function DashboardHeader({ firstName }: DashboardHeaderProps) {
         <div className="flex items-center gap-2">
           <Badge
             variant="outline"
-            className="rounded-sm border-primary/20 bg-primary/5 font-mono text-[10px] font-semibold uppercase tracking-widest text-primary"
+            className="rounded-sm border-primary/20 bg-primary/5 font-mono text-[10px] font-semibold tracking-widest text-primary uppercase"
           >
             <ShieldCheck
               data-icon="inline-start"
@@ -47,7 +47,7 @@ export function DashboardHeader({ firstName }: DashboardHeaderProps) {
         <Button
           asChild
           size="lg"
-          className="rounded-sm bg-primary font-mono text-xs font-semibold uppercase tracking-widest text-primary-foreground shadow-sm hover:bg-primary/90"
+          className="rounded-sm bg-primary font-mono text-xs font-semibold tracking-widest text-primary-foreground uppercase shadow-sm hover:bg-primary/90"
         >
           <Link href="/landlord/properties">
             Manage Properties

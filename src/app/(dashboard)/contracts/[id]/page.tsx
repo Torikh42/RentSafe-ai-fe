@@ -19,9 +19,9 @@ interface ContractPageProps {
 
 function ContractLoadingView() {
   return (
-    <div className="flex flex-col items-center justify-center min-h-[400px]">
+    <div className="flex min-h-[400px] flex-col items-center justify-center">
       <div className="h-8 w-8 animate-spin rounded-full border-4 border-accent-500 border-t-transparent" />
-      <p className="mt-4 font-mono text-xs uppercase tracking-widest text-secondary-500">
+      <p className="mt-4 font-mono text-xs tracking-widest text-secondary-500 uppercase">
         Memuat Kontrak...
       </p>
     </div>
@@ -30,14 +30,14 @@ function ContractLoadingView() {
 
 function ContractErrorView({ message }: { message: string }) {
   return (
-    <div className="max-w-xl mx-auto text-center py-12">
-      <h2 className="text-2xl font-display font-bold text-primary mb-4">
+    <div className="mx-auto max-w-xl py-12 text-center">
+      <h2 className="mb-4 font-display text-2xl font-bold text-primary">
         Kontrak Tidak Ditemukan
       </h2>
-      <p className="text-secondary-600 mb-8">{message}</p>
+      <p className="mb-8 text-secondary-600">{message}</p>
       <Link
         href="/dashboard"
-        className="inline-block bg-primary px-6 py-3 text-sm font-bold text-white rounded-lg"
+        className="inline-block rounded-lg bg-primary px-6 py-3 text-sm font-bold text-white"
       >
         Kembali ke Dashboard
       </Link>

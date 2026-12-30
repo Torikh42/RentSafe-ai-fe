@@ -59,6 +59,6 @@ export default withSentryConfig(nextConfig, {
   widenClientFileUpload: true,
   tunnelRoute: '/monitoring',
   sourcemaps: {
-    deleteSourcemapsAfterUpload: true,
+    delete: true,
   },
 });

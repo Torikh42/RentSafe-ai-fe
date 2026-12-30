@@ -5,6 +5,8 @@ import './src/env';
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // Prevent @sentry/nextjs from adding itself to serverExternalPackages under Bun (breaks /var/task hashed symlink resolution on Vercel).
+  transpilePackages: ['@sentry/nextjs'],
 
   // Image configuration
   images: {

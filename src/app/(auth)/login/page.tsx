@@ -41,10 +41,10 @@ export default function LoginPage() {
   return (
     <div className="w-full">
       <div className="text-center mb-10">
-        <h1 className="font-display text-3xl font-bold tracking-tight text-charcoal-ink mb-2">
+        <h1 className="font-display text-3xl font-bold tracking-tight text-primary-900 mb-2">
           Welcome Back
         </h1>
-        <p className="text-slate-tech text-base">
+        <p className="text-secondary-600 text-base">
           Securely access your rental dashboard
         </p>
       </div>
@@ -65,7 +65,7 @@ export default function LoginPage() {
           type="button"
           onClick={() => handleSocialAuth('google')}
           disabled={isLoading}
-          className="h-14 w-full cursor-pointer bg-pure-surface border border-outline-variant hover:bg-surface-container-low text-charcoal-ink font-medium text-lg rounded-xl shadow-sm transition-all hover:-translate-y-[1px]"
+          className="h-14 w-full cursor-pointer bg-white border border-secondary-300 hover:bg-secondary-50 text-primary-900 font-medium text-lg rounded-xl shadow-sm transition-all hover:-translate-y-[1px]"
         >
           {isLoading ? (
             <Loader2 className="mr-2 h-5 w-5 animate-spin" />
@@ -82,12 +82,12 @@ export default function LoginPage() {
         </Button>
       </div>
 
-      <div className="mt-12 text-center text-sm text-slate-tech">
+      <div className="mt-12 text-center text-sm text-secondary-600">
         <p>
           Don&apos;t have an account?{' '}
           <Link
             href="/register"
-            className="font-medium text-accent-500 hover:text-info-500 transition-colors"
+            className="font-medium text-accent-700 hover:text-accent-800 transition-colors"
           >
             Create one now
           </Link>

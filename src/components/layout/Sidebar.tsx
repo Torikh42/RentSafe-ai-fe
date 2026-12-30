@@ -57,7 +57,7 @@ export function Sidebar({
             <span className="font-bold text-lg leading-tight tracking-tight text-white group-hover:text-accent-500 transition-colors">
               RentSafe <span className="text-accent-500">AI</span>
             </span>
-            <span className="text-[10px] uppercase tracking-[0.2em] text-gray-500 font-semibold">
+            <span className="text-[10px] uppercase tracking-[0.2em] text-secondary-400 font-semibold">
               Enterprise Portal
             </span>
           </div>
@@ -70,7 +70,7 @@ export function Sidebar({
           <div className="relative">
             <div className="w-11 h-11 rounded-full bg-gradient-to-tr from-primary-600 to-accent-500 flex items-center justify-center p-[2px]">
               <div className="w-full h-full rounded-full bg-secondary-950 flex items-center justify-center overflow-hidden">
-                <User className="w-5 h-5 text-gray-400 group-hover:text-white transition-colors" />
+                <User className="w-5 h-5 text-secondary-300 group-hover:text-white transition-colors" />
               </div>
             </div>
             <div className="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-success-500 border-2 border-secondary-950 shadow-sm" />
@@ -88,7 +88,7 @@ export function Sidebar({
 
       {/* Nav links */}
       <nav className="flex-1 px-4 py-2 space-y-1 overflow-y-auto">
-        <p className="px-4 text-[10px] font-bold uppercase tracking-[0.2em] text-gray-500 mb-4">
+        <p className="px-4 text-[10px] font-bold uppercase tracking-[0.2em] text-secondary-400 mb-4">
           Management
         </p>
         {visibleNav.map((item) => {
@@ -100,7 +100,7 @@ export function Sidebar({
               className={`flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm font-semibold transition-all duration-300 group relative ${
                 isActive
                   ? 'bg-white/10 text-white shadow-sm'
-                  : 'text-gray-400 hover:text-white hover:bg-white/5'
+                  : 'text-secondary-300 hover:text-white hover:bg-white/5'
               }`}
             >
               {isActive && (
@@ -113,7 +113,7 @@ export function Sidebar({
                 className={
                   isActive
                     ? 'text-accent-500'
-                    : 'text-gray-400 group-hover:text-white transition-colors'
+                    : 'text-secondary-300 group-hover:text-white transition-colors'
                 }
               >
                 {item.icon}
@@ -131,7 +131,7 @@ export function Sidebar({
       <div className="p-6 border-t border-white/5 space-y-2">
         <Link
           href="/"
-          className="flex items-center gap-3.5 px-4 py-2.5 rounded-xl text-sm font-semibold text-gray-400 hover:text-white hover:bg-white/5 transition-all duration-200"
+          className="flex items-center gap-3.5 px-4 py-2.5 rounded-xl text-sm font-semibold text-secondary-300 hover:text-white hover:bg-white/5 transition-all duration-200"
         >
           <Home className="w-4 h-4" />
           Back to Home
@@ -139,7 +139,7 @@ export function Sidebar({
         <button
           type="button"
           onClick={onSignOut}
-          className="w-full flex cursor-pointer items-center gap-3.5 px-4 py-2.5 rounded-xl text-sm font-semibold text-gray-400 hover:text-error-400 hover:bg-error-500/10 transition-all duration-200"
+          className="w-full flex cursor-pointer items-center gap-3.5 px-4 py-2.5 rounded-xl text-sm font-semibold text-secondary-300 hover:text-error-400 hover:bg-error-500/10 transition-all duration-200"
         >
           <LogOut className="w-4 h-4" />
           Sign Out

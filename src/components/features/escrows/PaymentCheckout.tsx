@@ -173,7 +173,7 @@ export function PaymentCheckout({
           </div>
 
           {error && (
-            <div className="mb-4 p-3 bg-red-50 text-red-700 text-sm rounded-lg border border-red-200">
+            <div className="mb-4 p-3 bg-error-50 text-error-700 text-sm rounded-lg border border-error-200">
               {error}
             </div>
           )}

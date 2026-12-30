@@ -50,11 +50,11 @@ export default function PaymentsPage() {
 
   if (error) {
     return (
-      <div className="rounded-xl border border-red-200 bg-red-50 p-6 text-center text-red-600 max-w-3xl mx-auto mt-8">
+      <div className="rounded-xl border border-error-200 bg-error-50 p-6 text-center text-error-700 max-w-3xl mx-auto mt-8">
         <p className="font-semibold">{getApiErrorMessage(error)}</p>
         <button
           onClick={() => void refetch()}
-          className="mt-4 rounded-lg bg-red-100 px-4 py-2 text-sm font-medium hover:bg-red-200 transition-colors"
+          className="mt-4 rounded-lg bg-error-100 px-4 py-2 text-sm font-medium hover:bg-error-200 transition-colors"
         >
           Try Again
         </button>
@@ -96,7 +96,7 @@ export default function PaymentsPage() {
               <div className="flex flex-col md:flex-row gap-6 justify-between items-start md:items-center">
                 <div className="flex items-start gap-4">
                   <div
-                    className={`p-3 rounded-xl ${payment.status === 'success' ? 'bg-success-50 text-success-600' : payment.status === 'pending' ? 'bg-warning-50 text-warning-600' : 'bg-red-50 text-red-600'}`}
+                    className={`p-3 rounded-xl ${payment.status === 'success' ? 'bg-success-50 text-success-700' : payment.status === 'pending' ? 'bg-warning-50 text-warning-700' : 'bg-error-50 text-error-700'}`}
                   >
                     {payment.status === 'success' ? (
                       <CheckCircle2 className="w-6 h-6" />

@@ -127,11 +127,11 @@ export default function LandlordContractsPage() {
 
   if (error) {
     return (
-      <div className="rounded-xl border border-red-200 bg-red-50 p-6 text-center text-red-600">
+      <div className="rounded-xl border border-error-200 bg-error-50 p-6 text-center text-error-700">
         <p className="font-semibold">{getApiErrorMessage(error)}</p>
         <button
           onClick={() => void refetch()}
-          className="mt-4 rounded-lg bg-red-100 px-4 py-2 text-sm font-medium hover:bg-red-200"
+          className="mt-4 rounded-lg bg-error-100 px-4 py-2 text-sm font-medium hover:bg-error-200"
         >
           Try Again
         </button>

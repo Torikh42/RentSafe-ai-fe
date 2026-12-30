@@ -53,13 +53,13 @@ export default function EscrowDetailPage() {
 
   if (error || !escrow) {
     return (
-      <div className="rounded-xl border border-red-200 bg-red-50 p-6 text-center text-red-600 max-w-3xl mx-auto mt-8">
+      <div className="rounded-xl border border-error-200 bg-error-50 p-6 text-center text-error-700 max-w-3xl mx-auto mt-8">
         <p className="font-semibold">
           {error ? getApiErrorMessage(error) : 'Escrow not found'}
         </p>
         <Link
           href="/payments"
-          className="mt-4 inline-flex items-center gap-2 text-sm font-medium hover:underline text-red-700"
+          className="mt-4 inline-flex items-center gap-2 text-sm font-medium hover:underline text-error-700"
         >
           <ArrowLeft className="w-4 h-4" /> Back to Payments
         </Link>

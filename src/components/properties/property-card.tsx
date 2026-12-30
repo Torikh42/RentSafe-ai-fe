@@ -51,7 +51,7 @@ export function PropertyCard({
             </h3>
             <Badge
               variant="outline"
-              className={`rounded-sm px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase tracking-widest ${property.available ? 'border-emerald-200 bg-emerald-50 text-emerald-700' : 'border-border bg-muted/50 text-muted-foreground'}`}
+              className={`rounded-sm px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase tracking-widest ${property.available ? 'border-success-200 bg-success-50 text-success-700' : 'border-border bg-muted/50 text-muted-foreground'}`}
             >
               {property.available ? 'Available' : 'Occupied'}
             </Badge>

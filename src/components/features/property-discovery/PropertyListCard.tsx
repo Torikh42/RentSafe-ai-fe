@@ -26,7 +26,7 @@ export function PropertyListCard({
       <div
         className={`h-1.5 w-full ${
           property.available
-            ? 'bg-gradient-to-r from-accent-500 via-amber-400 to-accent-600'
+            ? 'bg-gradient-to-r from-accent-500 via-accent-400 to-accent-600'
             : 'bg-secondary-200'
         }`}
       />

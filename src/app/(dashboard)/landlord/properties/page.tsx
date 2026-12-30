@@ -131,7 +131,7 @@ export default function LandlordPropertiesPage() {
         {actionError && (
           <div
             role="alert"
-            className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+            className="rounded-xl border border-error-200 bg-error-50 px-4 py-3 text-sm text-error-700"
           >
             {actionError}
           </div>
@@ -141,9 +141,9 @@ export default function LandlordPropertiesPage() {
           <div
             role="alertdialog"
             aria-label="Confirm property deletion"
-            className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3"
+            className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-error-200 bg-error-50 px-4 py-3"
           >
-            <p className="text-sm font-medium text-red-900">
+            <p className="text-sm font-medium text-error-900">
               Delete this property? This action cannot be undone.
             </p>
             <div className="flex items-center gap-2">
@@ -161,7 +161,7 @@ export default function LandlordPropertiesPage() {
                 size="sm"
                 onClick={confirmDelete}
                 disabled={deleteMutation.isPending}
-                className="bg-red-600 text-white hover:bg-red-700"
+                className="bg-error-600 text-white hover:bg-error-700"
               >
                 {deleteMutation.isPending ? 'Deleting...' : 'Confirm Delete'}
               </Button>

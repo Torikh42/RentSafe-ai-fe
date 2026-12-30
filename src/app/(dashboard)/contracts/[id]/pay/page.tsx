@@ -162,7 +162,7 @@ export default function PayContractPage({ params }: PayContractPageProps) {
         title="Kontrak Sudah Aktif"
         message="Pembayaran untuk kontrak ini telah berhasil diproses."
         ctaLabel="Lihat Kontrak"
-        titleClassName="text-green-600"
+        titleClassName="text-success-700"
       />
     );
   }

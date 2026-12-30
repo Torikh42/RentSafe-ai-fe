@@ -27,7 +27,7 @@ interface BookingRequestCardProps {
 function getStatusBadgeClasses(status: Booking['status']): string {
   if (status === 'pending') return 'bg-warning-50 text-warning-700';
   if (status === 'approved') return 'bg-success-50 text-success-700';
-  return 'bg-red-50 text-red-700';
+  return 'bg-error-50 text-error-700';
 }
 
 export function BookingRequestCard({
@@ -117,7 +117,7 @@ export function BookingRequestCard({
                   type="button"
                   onClick={() => onAction(booking.id, 'reject')}
                   disabled={isProcessing}
-                  className="inline-flex justify-center items-center gap-2 rounded-xl bg-red-600 px-4 py-2 text-xs font-semibold text-white transition-all hover:bg-red-700 disabled:opacity-50"
+                  className="inline-flex justify-center items-center gap-2 rounded-xl bg-error-600 px-4 py-2 text-xs font-semibold text-white transition-all hover:bg-error-700 disabled:opacity-50"
                 >
                   {isProcessing ? 'Rejecting...' : 'Confirm Reject'}
                 </button>
@@ -135,7 +135,7 @@ export function BookingRequestCard({
                 type="button"
                 onClick={() => onConfirmRejectChange(booking.id)}
                 disabled={isProcessing}
-                className="flex-1 inline-flex justify-center items-center gap-2 rounded-xl bg-white border border-red-200 px-4 py-2.5 text-sm font-semibold text-red-600 transition-all hover:bg-red-50 disabled:opacity-50"
+                className="flex-1 inline-flex justify-center items-center gap-2 rounded-xl bg-white border border-error-200 px-4 py-2.5 text-sm font-semibold text-error-700 transition-all hover:bg-error-50 disabled:opacity-50"
               >
                 <XCircle className="h-4 w-4" /> Reject
               </button>

@@ -32,11 +32,11 @@ export function ContractStickyActions({
       <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <div
-            className={`w-3 h-3 rounded-full ${status === 'active' ? 'bg-green-500' : 'bg-accent-500 animate-pulse motion-reduce:animate-none'}`}
+            className={`w-3 h-3 rounded-full ${status === 'active' ? 'bg-success-500' : 'bg-accent-500 animate-pulse motion-reduce:animate-none'}`}
           />
           <div className="text-sm">
             {status === 'active' ? (
-              <span className="font-sans text-green-700 font-bold">
+              <span className="font-sans text-success-700 font-bold">
                 Kontrak Aktif & Telah Ditandatangani
               </span>
             ) : status === 'pending_payment' ? (

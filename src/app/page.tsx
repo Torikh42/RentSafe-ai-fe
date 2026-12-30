@@ -22,7 +22,7 @@ export default function Home() {
           <div className="lg:col-span-5 lg:pr-12">
             <div className="mb-6 inline-flex items-center gap-2 border border-secondary-200 bg-white px-2 py-0.5 font-mono text-[10px] font-semibold text-primary-700 uppercase tracking-widest">
               <span className="flex h-2 w-2 relative">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent-400 opacity-75"></span>
+                <span className="animate-ping motion-reduce:animate-none absolute inline-flex h-full w-full rounded-full bg-accent-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-accent-500"></span>
               </span>
               Standard Keamanan Institusional

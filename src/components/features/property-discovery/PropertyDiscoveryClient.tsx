@@ -164,7 +164,8 @@ export function PropertyDiscoveryClient({
   });
   const currentQuery = hasActiveFilters ? searchQueryResult : listQueryResult;
 
-  const properties = currentQuery.data?.pages.flatMap((page) => page.data) ?? [];
+  const properties =
+    currentQuery.data?.pages.flatMap((page) => page.data) ?? [];
   const isLoading = currentQuery.isLoading && properties.length === 0;
   const hasMore = Boolean(currentQuery.hasNextPage);
 

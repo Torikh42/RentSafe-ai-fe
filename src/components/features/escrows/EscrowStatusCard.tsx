@@ -16,15 +16,15 @@ export function EscrowStatusCard({
   const isRefunded = escrow.status === 'refunded';
 
   return (
-    <div className="rounded-2xl border border-secondary-100 bg-white p-6 shadow-sm relative overflow-hidden">
+    <div className="relative overflow-hidden rounded-2xl border border-secondary-100 bg-white p-6 shadow-sm">
       {/* Decorative background element */}
-      <div className="absolute -right-10 -top-10 w-40 h-40 bg-primary-50 rounded-full opacity-50 blur-3xl pointer-events-none" />
+      <div className="pointer-events-none absolute -top-10 -right-10 h-40 w-40 rounded-full bg-primary-50 opacity-50 blur-3xl" />
 
-      <div className="relative z-10 flex flex-col md:flex-row gap-6 justify-between">
+      <div className="relative z-10 flex flex-col justify-between gap-6 md:flex-row">
         <div className="space-y-4">
           <div className="flex items-center gap-3">
-            <div className="p-2.5 rounded-xl bg-primary-50 text-primary-600">
-              <ShieldCheck className="w-6 h-6" />
+            <div className="rounded-xl bg-primary-50 p-2.5 text-primary-600">
+              <ShieldCheck className="h-6 w-6" />
             </div>
             <div>
               <h2 className="text-xl font-bold text-secondary-900">
@@ -36,22 +36,22 @@ export function EscrowStatusCard({
             </div>
           </div>
 
-          <div className="inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-sm font-semibold border bg-white">
+          <div className="inline-flex items-center gap-2 rounded-full border bg-white px-3 py-1.5 text-sm font-semibold">
             {isPending && (
               <>
-                <Clock className="w-4 h-4 text-warning-500" />{' '}
+                <Clock className="h-4 w-4 text-warning-500" />{' '}
                 <span className="text-warning-700">Waiting for Payment</span>
               </>
             )}
             {isHeld && (
               <>
-                <ShieldCheck className="w-4 h-4 text-primary-500" />{' '}
+                <ShieldCheck className="h-4 w-4 text-primary-500" />{' '}
                 <span className="text-primary-700">Funds Secured</span>
               </>
             )}
             {isReleased && (
               <>
-                <CheckCircle2 className="w-4 h-4 text-success-500" />{' '}
+                <CheckCircle2 className="h-4 w-4 text-success-500" />{' '}
                 <span className="text-success-700">
                   Funds Released to Landlord
                 </span>
@@ -59,7 +59,7 @@ export function EscrowStatusCard({
             )}
             {isRefunded && (
               <>
-                <CheckCircle2 className="w-4 h-4 text-success-500" />{' '}
+                <CheckCircle2 className="h-4 w-4 text-success-500" />{' '}
                 <span className="text-success-700">
                   Funds Refunded to Tenant
                 </span>
@@ -68,8 +68,8 @@ export function EscrowStatusCard({
           </div>
         </div>
 
-        <div className="flex flex-col items-start md:items-end gap-1 min-w-[200px] bg-secondary-50 p-4 rounded-xl">
-          <p className="text-xs font-bold uppercase tracking-wider text-secondary-500">
+        <div className="flex min-w-[200px] flex-col items-start gap-1 rounded-xl bg-secondary-50 p-4 md:items-end">
+          <p className="text-xs font-bold tracking-wider text-secondary-500 uppercase">
             Secured Amount
           </p>
           <p className="text-3xl font-black text-secondary-900">

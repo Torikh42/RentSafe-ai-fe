@@ -61,7 +61,7 @@ function DisputeDetailBody({
   const perms = computeDisputePermissions(dispute, currentUserId, userRole);
 
   return (
-    <div className="space-y-6 max-w-5xl mx-auto">
+    <div className="mx-auto max-w-5xl space-y-6">
       <DisputeCaseHeader dispute={dispute} />
 
       {error && (
@@ -140,7 +140,7 @@ export default function DisputeDetailPage() {
 
   if (!dispute) {
     return (
-      <div className="rounded-2xl border border-error-500/30 bg-error-50 p-6 text-center text-error-700 max-w-3xl mx-auto">
+      <div className="mx-auto max-w-3xl rounded-2xl border border-error-500/30 bg-error-50 p-6 text-center text-error-700">
         <p className="font-semibold">{error ?? 'Dispute case not found'}</p>
         <Link
           href="/disputes"

@@ -81,7 +81,7 @@ function HeldSettlementBody({
           <button
             type="button"
             onClick={onToggleDispute}
-            className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-secondary-200 bg-white px-4 py-2 text-sm font-semibold text-secondary-700 hover:bg-secondary-50 transition-colors"
+            className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-secondary-200 bg-white px-4 py-2 text-sm font-semibold text-secondary-700 transition-colors hover:bg-secondary-50"
           >
             <Scale className="h-4 w-4" /> Open Dispute
           </button>
@@ -135,7 +135,7 @@ export function EscrowSettlementPanel({
   if (escrow.status !== 'held' || (!isLandlord && !isTenant)) return null;
 
   return (
-    <section className="rounded-2xl border border-secondary-100 bg-white p-6 shadow-sm space-y-4">
+    <section className="space-y-4 rounded-2xl border border-secondary-100 bg-white p-6 shadow-sm">
       <div className="flex items-center gap-2">
         <ShieldCheck className="h-5 w-5 text-primary-600" />
         <h3 className="text-lg font-bold text-secondary-900">

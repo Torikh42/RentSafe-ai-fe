@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 import Link from 'next/link';
 
 interface NavLink {
@@ -25,67 +25,85 @@ export function MobileMenuOverlay({
   setMobileMenuOpen,
   handleSignOut,
 }: MobileMenuOverlayProps) {
+  const containerRef = useRef<HTMLElement>(null);
+
+  const closeAndRestoreFocus = useCallback(() => {
+    const trigger = document.querySelector<HTMLElement>(
+      '[aria-controls="mobile-menu-overlay"]'
+    );
+    setMobileMenuOpen(false);
+    trigger?.focus();
+  }, [setMobileMenuOpen]);
+
   useEffect(() => {
     if (!isMobileMenuOpen) return;
+
+    const firstFocusable = containerRef.current?.querySelector<HTMLElement>(
+      'a[href], button:not(:disabled)'
+    );
+    firstFocusable?.focus();
+
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
-        setMobileMenuOpen(false);
+        closeAndRestoreFocus();
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isMobileMenuOpen, setMobileMenuOpen]);
+  }, [isMobileMenuOpen, closeAndRestoreFocus]);
 
   if (!isMobileMenuOpen) return null;
 
   return (
-    <div
+    <nav
+      ref={containerRef}
       id="mobile-menu-overlay"
-      className="fixed inset-x-4 top-20 z-40 border border-secondary-300 bg-white p-6 shadow-none animate-in fade-in slide-in-from-top-2 duration-150 motion-reduce:animate-none md:hidden"
+      aria-label="Mobile navigation"
+      className="fixed inset-x-4 top-20 z-40 animate-in border border-secondary-300 bg-white p-6 text-left shadow-none duration-150 fade-in slide-in-from-top-2 motion-reduce:animate-none md:hidden"
     >
       <div className="flex flex-col gap-6">
-        {/* Mobile Links */}
         <div className="flex flex-col gap-4 border-b border-secondary-200 pb-6">
           {navLinks.map((link) => (
             <Link
               key={link.name}
               href={link.href}
-              className="font-mono text-[13px] font-semibold uppercase tracking-widest text-secondary-600 hover:text-primary-900"
-              onClick={() => setMobileMenuOpen(false)}
+              className="font-mono text-[13px] font-semibold tracking-widest text-secondary-600 uppercase hover:text-primary-900"
+              onClick={closeAndRestoreFocus}
             >
               {link.name}
             </Link>
           ))}
         </div>
 
-        {/* Mobile Actions */}
         <div className="flex flex-col gap-3">
           {session ? (
             <>
-              <div className="mb-2 font-mono text-[11px] text-secondary-500 uppercase">
+              <div className="mb-2 font-mono text-[11px] text-secondary-600 uppercase">
                 Logged in as{' '}
                 <span className="font-bold text-primary-900">{firstName}</span>
               </div>
               {userRole === 'landlord' && (
                 <Link
                   href="/landlord/properties"
-                  className="flex w-full items-center justify-center rounded border border-secondary-300 bg-secondary-50 py-3 font-mono text-[11px] font-bold uppercase tracking-widest text-primary-900 transition-colors hover:bg-secondary-100"
-                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex min-h-11 w-full items-center justify-center rounded border border-secondary-300 bg-secondary-50 py-3 font-mono text-[11px] font-bold tracking-widest text-primary-900 uppercase transition-colors hover:bg-secondary-100"
+                  onClick={closeAndRestoreFocus}
                 >
                   My Properties
                 </Link>
               )}
               <Link
                 href="/dashboard"
-                className="flex w-full items-center justify-center rounded bg-primary-900 py-3 font-mono text-[11px] font-bold uppercase tracking-widest text-white transition-colors hover:bg-primary-800"
-                onClick={() => setMobileMenuOpen(false)}
+                className="flex min-h-11 w-full items-center justify-center rounded bg-primary-900 py-3 font-mono text-[11px] font-bold tracking-widest text-white uppercase transition-colors hover:bg-primary-800"
+                onClick={closeAndRestoreFocus}
               >
                 Go to Dashboard
               </Link>
               <button
                 type="button"
-                onClick={handleSignOut}
-                className="flex w-full cursor-pointer items-center justify-center rounded border border-secondary-300 bg-transparent py-3 font-mono text-[11px] font-bold uppercase tracking-widest text-secondary-600 transition-colors hover:bg-secondary-50"
+                onClick={() => {
+                  void handleSignOut().finally(closeAndRestoreFocus);
+                }}
+                className="flex min-h-11 w-full cursor-pointer items-center justify-center rounded border border-secondary-300 bg-transparent py-3 font-mono text-[11px] font-bold tracking-widest text-secondary-600 uppercase transition-colors hover:bg-secondary-50"
               >
                 Sign Out
               </button>
@@ -94,15 +112,15 @@ export function MobileMenuOverlay({
             <>
               <Link
                 href="/login"
-                className="flex w-full items-center justify-center rounded border border-secondary-300 bg-transparent py-3 font-mono text-[11px] font-bold uppercase tracking-widest text-secondary-600 transition-colors hover:bg-secondary-50"
-                onClick={() => setMobileMenuOpen(false)}
+                className="flex min-h-11 w-full items-center justify-center rounded border border-secondary-300 bg-transparent py-3 font-mono text-[11px] font-bold tracking-widest text-secondary-600 uppercase transition-colors hover:bg-secondary-50"
+                onClick={closeAndRestoreFocus}
               >
                 Login
               </Link>
               <Link
                 href="/register"
-                className="flex w-full items-center justify-center rounded bg-primary-900 py-3 font-mono text-[11px] font-bold uppercase tracking-widest text-white transition-colors hover:bg-primary-800"
-                onClick={() => setMobileMenuOpen(false)}
+                className="flex min-h-11 w-full items-center justify-center rounded bg-primary-900 py-3 font-mono text-[11px] font-bold tracking-widest text-white uppercase transition-colors hover:bg-primary-800"
+                onClick={closeAndRestoreFocus}
               >
                 Daftar
               </Link>
@@ -110,6 +128,6 @@ export function MobileMenuOverlay({
           )}
         </div>
       </div>
-    </div>
+    </nav>
   );
 }

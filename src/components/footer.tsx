@@ -1,12 +1,12 @@
 export function Footer() {
   return (
-    <footer className="relative z-20 border-t border-border bg-surface py-12">
+    <footer className="bg-surface relative z-20 border-t border-border py-12">
       <div className="container mx-auto px-4">
         <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
           <div className="font-display text-2xl font-bold text-primary-600">
             RentSafe
           </div>
-          <div className="flex gap-8 text-sm text-foreground-muted">
+          <div className="text-foreground-muted flex gap-8 text-sm">
             <a
               href="https://www.instagram.com/torikh_abdullah/"
               target="_blank"
@@ -24,7 +24,7 @@ export function Footer() {
               LinkedIn
             </a>
           </div>
-          <div className="text-sm text-foreground-muted">
+          <div className="text-foreground-muted text-sm">
             © 2026 RentSafe AI. Crafting trust in rentals.
           </div>
         </div>

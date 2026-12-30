@@ -34,37 +34,37 @@ const NAV_ITEMS: NavItem[] = [
   {
     label: 'Dashboard',
     href: '/dashboard',
-    icon: <LayoutDashboard className="w-4 h-4" />,
+    icon: <LayoutDashboard className="h-4 w-4" />,
     roles: ['landlord', 'tenant', 'admin'],
   },
   {
     label: 'Bookings',
     href: '/landlord/bookings',
-    icon: <Calendar className="w-4 h-4" />,
+    icon: <Calendar className="h-4 w-4" />,
     roles: ['landlord'],
   },
   {
     label: 'Properties',
     href: '/landlord/properties',
-    icon: <Building2 className="w-4 h-4" />,
+    icon: <Building2 className="h-4 w-4" />,
     roles: ['landlord'],
   },
   {
     label: 'Contracts',
     href: '/contracts',
-    icon: <FileText className="w-4 h-4" />,
+    icon: <FileText className="h-4 w-4" />,
     roles: ['landlord', 'tenant', 'admin'],
   },
   {
     label: 'Payments',
     href: '/payments',
-    icon: <CreditCard className="w-4 h-4" />,
+    icon: <CreditCard className="h-4 w-4" />,
     roles: ['landlord', 'tenant', 'admin'],
   },
   {
     label: 'Disputes',
     href: '/disputes',
-    icon: <Scale className="w-4 h-4" />,
+    icon: <Scale className="h-4 w-4" />,
     roles: ['landlord', 'tenant', 'admin'],
   },
 ];
@@ -152,7 +152,7 @@ export default function DashboardGroupLayout({
     <div className="flex min-h-screen bg-background text-foreground selection:bg-primary-500 selection:text-white">
       <Suspense
         fallback={
-          <div className="hidden lg:flex w-72 bg-secondary-950 text-white fixed inset-y-0 left-0 z-30" />
+          <div className="fixed inset-y-0 left-0 z-30 hidden w-72 bg-secondary-950 text-white lg:flex" />
         }
       >
         <Sidebar
@@ -164,10 +164,10 @@ export default function DashboardGroupLayout({
         />
       </Suspense>
 
-      <div className="flex-1 lg:ml-72 flex flex-col min-h-screen">
+      <div className="flex min-h-screen flex-1 flex-col lg:ml-72">
         <Suspense
           fallback={
-            <div className="lg:hidden h-16 bg-white/80 border-b border-primary-100 sticky top-0 z-20" />
+            <div className="sticky top-0 z-20 h-16 border-b border-primary-100 bg-white/80 lg:hidden" />
           }
         >
           <MobileTopbar
@@ -179,7 +179,7 @@ export default function DashboardGroupLayout({
 
         <main
           key={pathname}
-          className="flex-1 p-6 lg:p-12 animate-in fade-in duration-200 motion-reduce:animate-none"
+          className="flex-1 animate-in p-6 duration-200 fade-in motion-reduce:animate-none lg:p-12"
         >
           {children}
         </main>

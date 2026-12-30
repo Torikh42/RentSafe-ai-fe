@@ -72,10 +72,10 @@ export default async function PropertyDetailPage({
     : [];
 
   return (
-    <div className="flex min-h-screen flex-col bg-secondary-50 font-sans text-primary-900 selection:bg-primary-500 selection:text-white antialiased">
+    <div className="flex min-h-screen flex-col bg-secondary-50 font-sans text-primary-900 antialiased selection:bg-primary-500 selection:text-white">
       <Navbar />
 
-      <main className="mx-auto w-full max-w-7xl flex-grow px-4 pb-32 pt-12 md:px-12 xl:px-16">
+      <main className="mx-auto w-full max-w-7xl flex-grow px-4 pt-12 pb-32 md:px-12 xl:px-16">
         <div className="mb-12 flex items-center justify-between border-b border-secondary-300 pb-4">
           <Link
             href="/properties"
@@ -88,7 +88,7 @@ export default async function PropertyDetailPage({
           </div>
         </div>
 
-        <div className="mb-24 grid grid-cols-1 gap-8 animate-fade-in motion-reduce:animate-none md:grid-cols-12 md:gap-12">
+        <div className="mb-24 grid animate-fade-in grid-cols-1 gap-8 motion-reduce:animate-none md:grid-cols-12 md:gap-12">
           <div className="space-y-8 md:col-span-7">
             <div className="relative aspect-[4/3] w-full overflow-hidden border border-secondary-300 bg-secondary-100">
               {property.image ? (
@@ -111,7 +111,7 @@ export default async function PropertyDetailPage({
               <h1 className="mb-4 font-display text-4xl font-semibold tracking-tight text-primary-900 lg:text-5xl">
                 {property.name}
               </h1>
-              <p className="mb-8 border-l-2 border-primary-500 pl-4 font-mono text-[13px] uppercase tracking-widest text-secondary-600">
+              <p className="mb-8 border-l-2 border-primary-500 pl-4 font-mono text-[13px] tracking-widest text-secondary-600 uppercase">
                 {property.address}
               </p>
 

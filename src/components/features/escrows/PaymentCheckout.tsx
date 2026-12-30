@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { CreditCard } from 'lucide-react';
 import { env } from '@/env';
 import { useInitiateEscrowPayment } from '@/hooks/queries/use-payments';
 import { getApiErrorMessage } from '@/lib/api-error';
@@ -75,7 +76,7 @@ export function PaymentCheckout({
   };
 
   return (
-    <div className="max-w-6xl mx-auto py-8 px-4 sm:px-6">
+    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
       {/* Load Snap.js */}
       <Script
         src={
@@ -87,32 +88,32 @@ export function PaymentCheckout({
         strategy="lazyOnload"
       />
 
-      <div className="text-center mb-12">
-        <h1 className="font-display text-4xl font-bold text-primary-900 mb-4">
+      <div className="mb-12 text-center">
+        <h1 className="mb-4 font-display text-4xl font-bold text-primary-900">
           Selesaikan Pembayaran Anda
         </h1>
-        <p className="text-secondary-600 max-w-2xl mx-auto">
+        <p className="mx-auto max-w-2xl text-secondary-600">
           Dana Anda akan disimpan dengan aman di escrow kami hingga Anda
           mengonfirmasi check-in di properti.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+      <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-3">
         {/* Left Column: Details */}
-        <div className="lg:col-span-2 space-y-6">
-          <div className="bg-white rounded-xl shadow-sm border border-secondary-200 p-6">
-            <h2 className="text-lg font-bold text-primary-900 mb-4 border-b border-secondary-100 pb-2">
+        <div className="space-y-6 lg:col-span-2">
+          <div className="rounded-xl border border-secondary-200 bg-white p-6 shadow-sm">
+            <h2 className="mb-4 border-b border-secondary-100 pb-2 text-lg font-bold text-primary-900">
               Informasi Penyewa
             </h2>
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <p className="text-xs text-secondary-500 uppercase tracking-wide font-semibold mb-1">
+                <p className="mb-1 text-xs font-semibold tracking-wide text-secondary-500 uppercase">
                   Nama
                 </p>
                 <p className="text-secondary-900">{tenantName}</p>
               </div>
               <div>
-                <p className="text-xs text-secondary-500 uppercase tracking-wide font-semibold mb-1">
+                <p className="mb-1 text-xs font-semibold tracking-wide text-secondary-500 uppercase">
                   Email
                 </p>
                 <p className="text-secondary-900">{tenantEmail}</p>
@@ -120,77 +121,81 @@ export function PaymentCheckout({
             </div>
           </div>
 
-          <div className="bg-white rounded-xl shadow-sm border border-secondary-200 p-6">
-            <h2 className="text-lg font-bold text-primary-900 mb-4 border-b border-secondary-100 pb-2">
+          <div className="rounded-xl border border-secondary-200 bg-white p-6 shadow-sm">
+            <h2 className="mb-4 border-b border-secondary-100 pb-2 text-lg font-bold text-primary-900">
               Detail Properti
             </h2>
             <div>
-              <p className="text-xs text-secondary-500 uppercase tracking-wide font-semibold mb-1">
+              <p className="mb-1 text-xs font-semibold tracking-wide text-secondary-500 uppercase">
                 Properti
               </p>
-              <p className="text-secondary-900 font-medium mb-1">
+              <p className="mb-1 font-medium text-secondary-900">
                 {property.name}
               </p>
-              <p className="text-secondary-600 text-sm">{property.address}</p>
+              <p className="text-sm text-secondary-600">{property.address}</p>
             </div>
           </div>
         </div>
 
         {/* Right Column: Payment Summary */}
-        <div className="bg-white rounded-xl shadow-sm border border-secondary-200 p-6 sticky top-24">
-          <h2 className="text-lg font-bold text-primary-900 mb-6 border-b border-secondary-100 pb-2">
+        <div className="sticky top-24 rounded-xl border border-secondary-200 bg-white p-6 shadow-sm">
+          <h2 className="mb-6 border-b border-secondary-100 pb-2 text-lg font-bold text-primary-900">
             Ringkasan Pembayaran
           </h2>
 
-          <div className="space-y-4 mb-6 text-sm">
-            <div className="flex justify-between items-center text-secondary-700">
+          <div className="mb-6 space-y-4 text-sm">
+            <div className="flex items-center justify-between text-secondary-700">
               <span>Deposit Keamanan</span>
               <span className="font-mono">
                 Rp {contract.depositAmount.toLocaleString('id-ID')}
               </span>
             </div>
-            <div className="flex justify-between items-center text-secondary-700">
+            <div className="flex items-center justify-between text-secondary-700">
               <span>Sewa Bulan Pertama</span>
               <span className="font-mono">
                 Rp {contract.monthlyRent.toLocaleString('id-ID')}
               </span>
             </div>
-            <div className="flex justify-between items-center text-secondary-700">
+            <div className="flex items-center justify-between text-secondary-700">
               <span>Biaya Admin</span>
               <span className="font-mono">Rp 0</span>
             </div>
           </div>
 
-          <div className="border-t border-secondary-200 pt-4 mb-8">
-            <div className="flex justify-between items-center">
+          <div className="mb-8 border-t border-secondary-200 pt-4">
+            <div className="flex items-center justify-between">
               <span className="font-bold text-primary-900">
                 Total Pembayaran
               </span>
-              <span className="font-mono font-bold text-lg text-primary-900">
+              <span className="font-mono text-lg font-bold text-primary-900">
                 Rp {totalAmount.toLocaleString('id-ID')}
               </span>
             </div>
           </div>
 
           {error && (
-            <div className="mb-4 p-3 bg-red-50 text-red-700 text-sm rounded-lg border border-red-200">
+            <div className="mb-4 rounded-lg border border-error-200 bg-error-50 p-3 text-sm text-error-700">
               {error}
             </div>
           )}
 
           <button
+            type="button"
             onClick={handlePayment}
             disabled={loading}
-            className="w-full bg-accent-500 hover:bg-accent-600 text-white font-bold py-4 px-6 rounded-xl shadow-md transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+            className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-accent-500 px-6 py-4 font-bold text-primary-900 shadow-md transition-colors hover:bg-accent-400 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {loading ? (
-              <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
+              <div className="h-5 w-5 animate-spin rounded-full border-2 border-primary-900 border-t-transparent motion-reduce:animate-none" />
             ) : (
-              <>💳 Bayar dengan Midtrans</>
+              <>
+                <CreditCard className="h-4 w-4" aria-hidden="true" />
+                Bayar dengan Midtrans
+              </>
             )}
           </button>
 
-          <p className="text-xs text-center text-secondary-500 mt-4">
+          <p className="mt-4 text-center text-xs text-secondary-500">
             Pembayaran diproses dengan aman oleh Midtrans
           </p>
         </div>

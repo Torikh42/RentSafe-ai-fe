@@ -1,4 +1,4 @@
-# AGENTS.MD — Architecture Rules & Golden Rules
+# AGENTS.MD: Architecture Rules & Golden Rules
 
 > **PENTING:** Dokumen ini adalah panduan arsitektur WAJIB untuk semua AI agents yang bekerja di frontend RentSafe AI.
 
@@ -6,7 +6,7 @@
 
 ## 📋 Overview
 
-RentSafe AI Frontend adalah aplikasi **Next.js 15** dengan **App Router**, menggunakan **React Server Components** secara default dan **Client Components** hanya untuk interactivity.
+RentSafe AI Frontend adalah aplikasi **Next.js 16** dengan **App Router**, menggunakan **React Server Components** secara default dan **Client Components** hanya untuk interactivity.
 
 ---
 
@@ -105,7 +105,7 @@ import Image from 'next/image';
   alt="Property"
   width={800}
   height={600}
-  priority
+  preload
 />
 
 // ❌ WRONG: Native img tag
@@ -126,29 +126,16 @@ import Link from 'next/link';
 
 ### Rule 6: Tailwind Class Ordering
 
-```
-Layout & Display
-  ↓
-Sizing (w-, h-)
-  ↓
-Spacing (p-, m-, gap-)
-  ↓
-Typography (text-, font-)
-  ↓
-Colors (bg-, text-, border-)
-  ↓
-Effects (shadow-, rounded-, opacity-)
-  ↓
-Modifiers (hover:, focus:, dark:)
-```
+Oxfmt (`sortTailwindcss` di `.oxfmtrc.json`) mengurutkan kelas Tailwind secara otomatis saat `bun run format`.
 
-```tsx
-// ✅ CORRECT: Ordered classes
-<div className="flex h-full w-full flex-col gap-4 bg-white p-6 text-gray-900 shadow-md hover:shadow-lg">
+### Design System SSOT
 
-// ❌ WRONG: Random order
-<div className="bg-white p-6 shadow-md hover:shadow-lg text-gray-900 flex flex-col gap-4 h-full w-full">
-```
+Single source of truth untuk warna, tipografi, kontras, dan motion berada di:
+- `DESIGN.md` (arah visual, dial `ENERGY 2 / RHYTHM 2 / MOTION 1`, aturan kontras WCAG AA)
+- `src/app/globals.css` (`@theme` Tailwind v4 variables)
+- `src/lib/colors.ts` (token TypeScript yang diverifikasi sinkron via `tests/design-tokens.test.ts`)
+
+Palet inti: **Corporate Navy** (`primary-500: #0B2147`), **Safety Amber** (`accent-500: #E38B29`), dan **Secondary Slate** (`secondary-500: #64748B`). Gunakan token semantik (`primary-*`, `secondary-*`, `accent-*`, `success-*`, `warning-*`, `error-*`, `info-*`), bukan kelas warna mentah Tailwind (`red-*`, `green-*`, `emerald-*`, `amber-*`, `gray-*`).
 
 ### Rule 7: Props Interface
 

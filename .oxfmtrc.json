@@ -10,6 +10,10 @@
   "bracketSameLine": false,
   "arrowParens": "always",
   "endOfLine": "lf",
+  "sortTailwindcss": {
+    "stylesheet": "./src/app/globals.css",
+    "functions": ["cn", "clsx", "cva"]
+  },
   "ignorePatterns": [
     "node_modules/**",
     ".next/**",

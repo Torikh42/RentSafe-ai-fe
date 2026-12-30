@@ -1,26 +1,27 @@
 /**
- * RentSafe AI — Design Token Colors
+ * RentSafe AI: Design Token Colors
  *
- * Single source of truth untuk semua warna di aplikasi.
+ * Single source of truth for application color tokens.
+ * Synchronized with src/app/globals.css (@theme) and documented in DESIGN.md.
  * Color Philosophy:
- * - Primary (Deep Navy): Trust, authority, security (Core Brand)
- * - Accent (Warm Amber/Gold): Premium feel, CTA highlights
- * - Secondary (Slate/Grayish Blue): Professionalism
+ * - Primary (Corporate Navy): Trust, legal authority, security
+ * - Secondary (Slate Tech): Structural neutral depth
+ * - Accent (Safety Amber): High-visibility focal actions
  */
 
 export const colors = {
   primary: {
-    50: '#F0F4F8',
-    100: '#D9E2EC',
-    200: '#BCCCDC',
-    300: '#9FB3C8',
-    400: '#829AB1',
-    500: '#627D98',
-    600: '#486581',
-    700: '#334E68',
-    800: '#243B53',
-    900: '#0B2147',
-    950: '#061426',
+    50: '#F0F4F9',
+    100: '#DCE4F1',
+    200: '#BDCDE5',
+    300: '#8FABD3',
+    400: '#5C84BE',
+    500: '#0B2147',
+    600: '#091A39',
+    700: '#07142B',
+    800: '#050D1D',
+    900: '#030811',
+    950: '#010408',
   },
 
   secondary: {
@@ -38,17 +39,17 @@ export const colors = {
   },
 
   accent: {
-    50: '#FFF8EB',
-    100: '#FFECD1',
-    200: '#FDD6A3',
-    300: '#FBBB70',
-    400: '#F99C3D',
+    50: '#FFFBEB',
+    100: '#FEF3C7',
+    200: '#FDE68A',
+    300: '#FCD34D',
+    400: '#FBBF24',
     500: '#E38B29',
     600: '#D97706',
-    700: '#BD520F',
-    800: '#974112',
-    900: '#7B3612',
-    950: '#421805',
+    700: '#B45309',
+    800: '#92400E',
+    900: '#78350F',
+    950: '#451A03',
   },
 
   success: {
@@ -62,6 +63,7 @@ export const colors = {
     700: '#15803D',
     800: '#166534',
     900: '#14532D',
+    950: '#052E16',
   },
 
   warning: {
@@ -75,6 +77,7 @@ export const colors = {
     700: '#B45309',
     800: '#92400E',
     900: '#78350F',
+    950: '#451A03',
   },
 
   error: {
@@ -88,6 +91,7 @@ export const colors = {
     700: '#BE123C',
     800: '#9F1239',
     900: '#881337',
+    950: '#4C0519',
   },
 
   info: {
@@ -101,6 +105,7 @@ export const colors = {
     700: '#1D4ED8',
     800: '#1E40AF',
     900: '#1E3A8A',
+    950: '#172554',
   },
 
   neutral: {
@@ -121,31 +126,31 @@ export const colors = {
 export const lightTheme = {
   background: '#F8FAFC',
   surface: '#FFFFFF',
-  surfaceHover: '#F0F4F8',
-  foreground: '#102A43',
-  foregroundMuted: '#627D98',
+  surfaceHover: '#F0F4F9',
+  foreground: '#0B2147',
+  foregroundMuted: '#475569',
   border: colors.neutral[200],
   borderHover: colors.neutral[300],
   ring: colors.accent[500],
 } as const;
 
 export const darkTheme = {
-  background: '#091321',
-  surface: '#102A43',
-  surfaceHover: '#243B53',
-  foreground: '#F0F4F8',
-  foregroundMuted: '#9FB3C8',
-  border: 'rgba(255, 255, 255, 0.1)',
-  borderHover: 'rgba(255, 255, 255, 0.2)',
+  background: '#050D1D',
+  surface: '#0B2147',
+  surfaceHover: '#091A39',
+  foreground: '#F0F4F9',
+  foregroundMuted: '#CBD5E1',
+  border: '#1E293B',
+  borderHover: '#334155',
   ring: colors.accent[500],
 } as const;
 
 export const gradients = {
-  hero: 'linear-gradient(to bottom, #F0F4F8, #FFFFFF)',
-  heroDark: 'linear-gradient(to bottom, #091321, #102A43)',
-  primaryCta: 'linear-gradient(135deg, #102A43, #243B53)',
-  accentGlow: 'linear-gradient(135deg, #F57F17, #F99C3D)',
-  statsDark: 'linear-gradient(135deg, #102A43, #091321)',
+  hero: 'linear-gradient(to bottom, #F0F4F9, #FFFFFF)',
+  heroDark: 'linear-gradient(to bottom, #050D1D, #0B2147)',
+  primaryCta: 'linear-gradient(135deg, #0B2147, #091A39)',
+  accentGlow: 'linear-gradient(135deg, #E38B29, #D97706)',
+  statsDark: 'linear-gradient(135deg, #0B2147, #050D1D)',
 } as const;
 
 export type ColorScale = typeof colors.primary;

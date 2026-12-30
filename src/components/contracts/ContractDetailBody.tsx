@@ -68,14 +68,14 @@ export function ContractDetailBody({
     <div className="space-y-6 pb-32">
       <div className="flex items-center justify-between border-b border-secondary-200 pb-4">
         <div>
-          <div className="flex items-center gap-1 font-mono text-[11px] font-semibold text-secondary-500 uppercase tracking-wide">
+          <div className="flex items-center gap-1.5 font-mono text-[11px] font-semibold tracking-wide text-secondary-600 uppercase">
             <Link href="/dashboard" className="hover:text-primary-700">
               Dashboard
             </Link>
-            <span>➔</span>
+            <span aria-hidden="true">/</span>
             <span>Kontrak</span>
           </div>
-          <h1 className="font-display text-2xl font-bold text-primary-900 mt-1">
+          <h1 className="mt-1 font-display text-2xl font-bold text-primary-900">
             Kontrak Sewa #{contract.id.substring(9, 14).toUpperCase()}
           </h1>
         </div>
@@ -84,8 +84,8 @@ export function ContractDetailBody({
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <div className="lg:col-span-4 space-y-6">
+      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
+        <div className="space-y-6 lg:col-span-4">
           <AIAnalysisSummary
             score={view.score}
             strokeDashoffset={view.strokeDashoffset}

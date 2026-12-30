@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { MessageSquare, Shield } from 'lucide-react';
+import { Shield } from 'lucide-react';
 
 interface LandlordCardProps {
   name: string;
@@ -12,7 +12,7 @@ interface LandlordCardProps {
 export function LandlordCard({ name, image, verified }: LandlordCardProps) {
   return (
     <div className="rounded-2xl border border-primary-100 bg-white p-8 shadow-premium">
-      <h3 className="font-bold text-primary-900 mb-6 text-lg font-display">
+      <h3 className="mb-6 font-display text-lg font-bold text-primary-900">
         Landlord Information
       </h3>
 
@@ -25,33 +25,28 @@ export function LandlordCard({ name, image, verified }: LandlordCardProps) {
               alt={name}
               width={80}
               height={80}
-              className="w-20 h-20 rounded-2xl object-cover border border-primary-100 shadow-sm"
+              className="h-20 w-20 rounded-2xl border border-primary-100 object-cover shadow-sm"
             />
           ) : (
-            <div className="w-20 h-20 rounded-2xl bg-linear-to-br from-accent-500 to-accent-600 flex items-center justify-center text-white font-bold text-lg">
+            <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-linear-to-br from-accent-500 to-accent-600 text-lg font-bold text-white">
               {name.charAt(0).toUpperCase()}
             </div>
           )}
         </div>
 
         {/* Info */}
-        <div className="flex-1 min-w-0">
-          <div className="flex items-center gap-2 mb-2">
-            <h4 className="font-bold text-primary-900 text-lg truncate font-display">
+        <div className="min-w-0 flex-1">
+          <div className="mb-2 flex items-center gap-2">
+            <h4 className="truncate font-display text-lg font-bold text-primary-900">
               {name}
             </h4>
             {verified && (
-              <Shield className="w-5 h-5 text-accent-500 shrink-0" />
+              <Shield className="h-5 w-5 shrink-0 text-accent-500" />
             )}
           </div>
-          <p className="text-sm text-secondary-500 mb-6">
-            Active landlord with proven track record
+          <p className="text-sm text-secondary-600">
+            Pemilik properti terdaftar
           </p>
-
-          <button className="flex items-center gap-2 px-6 py-3 rounded-xl border border-primary-100 bg-primary-50 text-primary-900 font-bold hover:bg-primary-100 transition-all shadow-sm">
-            <MessageSquare className="w-4 h-4 text-accent-500" />
-            Contact Landlord
-          </button>
         </div>
       </div>
     </div>

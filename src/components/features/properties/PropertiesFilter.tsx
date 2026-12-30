@@ -27,7 +27,7 @@ export function PropertiesFilter({
           <button
             key={opt.label}
             onClick={() => setFilterAvailable(opt.value)}
-            className={`pb-2 font-mono text-xs font-semibold uppercase tracking-widest transition-all ${
+            className={`pb-2 font-mono text-xs font-semibold tracking-widest uppercase transition-all ${
               filterAvailable === opt.value
                 ? 'border-b-2 border-primary text-primary'
                 : 'border-b-2 border-transparent text-muted-foreground hover:text-primary'
@@ -39,7 +39,7 @@ export function PropertiesFilter({
       </div>
 
       <div className="relative w-full max-w-sm">
-        <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+        <Search className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
         <Input
           type="text"
           placeholder="Filter by name or address..."

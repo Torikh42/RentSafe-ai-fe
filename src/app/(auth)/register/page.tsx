@@ -36,12 +36,12 @@ export default function RegisterPage() {
 
   return (
     <div className="w-full">
-      <div className="text-center mb-10">
-        <h1 className="font-display text-3xl font-bold tracking-tight text-charcoal-ink mb-2">
+      <div className="mb-10 text-center">
+        <h1 className="mb-2 font-display text-3xl font-bold tracking-tight text-primary-900">
           Create Account
         </h1>
-        <p className="text-slate-tech text-base">
-          Join the future of secure property rental
+        <p className="text-base text-secondary-600">
+          Kelola Contract, Inspection, dan Escrow sewa Anda dari satu akun.
         </p>
       </div>
 
@@ -61,7 +61,7 @@ export default function RegisterPage() {
           type="button"
           onClick={() => handleSocialAuth('google')}
           disabled={isLoading}
-          className="h-14 w-full cursor-pointer bg-pure-surface border border-outline-variant hover:bg-surface-container-low text-charcoal-ink font-medium text-lg rounded-xl shadow-sm transition-all hover:-translate-y-[1px]"
+          className="h-14 w-full cursor-pointer rounded-xl border border-secondary-300 bg-white text-lg font-medium text-primary-900 shadow-sm transition-all hover:-translate-y-[1px] hover:bg-secondary-50"
         >
           {isLoading ? (
             <Loader2 className="mr-2 h-5 w-5 animate-spin" />
@@ -78,12 +78,12 @@ export default function RegisterPage() {
         </Button>
       </div>
 
-      <div className="mt-12 text-center text-sm text-slate-tech">
+      <div className="mt-12 text-center text-sm text-secondary-600">
         <p>
           Already have an account?{' '}
           <Link
             href="/login"
-            className="font-medium text-accent-500 hover:text-info-500 transition-colors"
+            className="font-medium text-accent-700 transition-colors hover:text-accent-800"
           >
             Sign in instead
           </Link>

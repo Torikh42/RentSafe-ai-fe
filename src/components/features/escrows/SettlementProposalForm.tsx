@@ -69,7 +69,7 @@ export function SettlementProposalForm({
         <div>
           <label
             htmlFor="deduction-amount"
-            className="block text-sm font-semibold text-secondary-700 mb-1"
+            className="mb-1 block text-sm font-semibold text-secondary-700"
           >
             Deduction Amount (IDR)
           </label>
@@ -80,11 +80,11 @@ export function SettlementProposalForm({
             max={depositAmount}
             value={deductionInput}
             onChange={(e) => setDeductionInput(e.target.value)}
-            className="w-full rounded-xl border border-secondary-200 px-3 py-2 text-sm text-secondary-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+            className="w-full rounded-xl border border-secondary-200 px-3 py-2 text-sm text-secondary-900 focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:outline-none"
             required
           />
         </div>
-        <div className="rounded-xl bg-primary-50 px-4 py-2.5 flex flex-col justify-center">
+        <div className="flex flex-col justify-center rounded-xl bg-primary-50 px-4 py-2.5">
           <span className="text-xs font-medium text-primary-700">
             Tenant Refund Preview
           </span>
@@ -98,7 +98,7 @@ export function SettlementProposalForm({
         <div>
           <label
             htmlFor="checkout-inspection"
-            className="block text-sm font-semibold text-secondary-700 mb-1"
+            className="mb-1 block text-sm font-semibold text-secondary-700"
           >
             Check-out Inspection (Optional)
           </label>
@@ -106,7 +106,7 @@ export function SettlementProposalForm({
             id="checkout-inspection"
             value={inspectionId}
             onChange={(e) => setInspectionId(e.target.value)}
-            className="w-full rounded-xl border border-secondary-200 px-3 py-2 text-sm text-secondary-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+            className="w-full rounded-xl border border-secondary-200 px-3 py-2 text-sm text-secondary-900 focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:outline-none"
           >
             <option value="">None selected</option>
             {postInspections.map((insp) => (
@@ -122,7 +122,7 @@ export function SettlementProposalForm({
       <div>
         <label
           htmlFor="proposal-reason"
-          className="block text-sm font-semibold text-secondary-700 mb-1"
+          className="mb-1 block text-sm font-semibold text-secondary-700"
         >
           Reason & Breakdown
         </label>
@@ -132,7 +132,7 @@ export function SettlementProposalForm({
           value={reason}
           onChange={(e) => setReason(e.target.value)}
           placeholder="Describe room condition, repair costs, or confirm full deposit refund."
-          className="w-full rounded-xl border border-secondary-200 px-3 py-2 text-sm text-secondary-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+          className="w-full rounded-xl border border-secondary-200 px-3 py-2 text-sm text-secondary-900 focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:outline-none"
           required
         />
       </div>
@@ -140,7 +140,7 @@ export function SettlementProposalForm({
       <button
         type="submit"
         disabled={submitting}
-        className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-primary-500 px-5 py-2.5 text-sm font-semibold text-white hover:bg-primary-600 disabled:opacity-60 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+        className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-primary-500 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-600 focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:outline-none disabled:opacity-60"
       >
         {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
         Send Settlement Proposal

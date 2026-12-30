@@ -8,7 +8,7 @@ export default function NotFound() {
         <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-primary-50 text-primary-600">
           <Building2 className="h-6 w-6" />
         </div>
-        <p className="text-xs font-bold uppercase tracking-wider text-primary-600">
+        <p className="text-xs font-bold tracking-wider text-primary-600 uppercase">
           404 Not Found
         </p>
         <h1 className="mt-1 text-2xl font-bold text-secondary-900">

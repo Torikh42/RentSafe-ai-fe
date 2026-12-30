@@ -50,11 +50,12 @@ export default function PaymentsPage() {
 
   if (error) {
     return (
-      <div className="rounded-xl border border-red-200 bg-red-50 p-6 text-center text-red-600 max-w-3xl mx-auto mt-8">
+      <div className="mx-auto mt-8 max-w-3xl rounded-xl border border-error-200 bg-error-50 p-6 text-center text-error-700">
         <p className="font-semibold">{getApiErrorMessage(error)}</p>
         <button
+          type="button"
           onClick={() => void refetch()}
-          className="mt-4 rounded-lg bg-red-100 px-4 py-2 text-sm font-medium hover:bg-red-200 transition-colors"
+          className="mt-4 rounded-lg bg-error-100 px-4 py-2 text-sm font-medium transition-colors hover:bg-error-200"
         >
           Try Again
         </button>
@@ -63,12 +64,12 @@ export default function PaymentsPage() {
   }
 
   return (
-    <div className="space-y-6 max-w-5xl mx-auto py-8 px-4">
+    <div className="mx-auto max-w-5xl space-y-6 px-4 py-8">
       <div>
         <h1 className="text-2xl font-bold text-secondary-900">
           Payment History
         </h1>
-        <p className="text-secondary-500 text-sm mt-1">
+        <p className="mt-1 text-sm text-secondary-500">
           View all your transactions and their status
         </p>
       </div>
@@ -91,34 +92,34 @@ export default function PaymentsPage() {
           {payments.map((payment) => (
             <div
               key={payment.id}
-              className="group rounded-2xl border border-secondary-100 bg-white p-6 shadow-sm transition-all hover:shadow-md hover:border-primary-100"
+              className="group rounded-2xl border border-secondary-100 bg-white p-6 shadow-sm transition-all hover:border-primary-100 hover:shadow-md"
             >
-              <div className="flex flex-col md:flex-row gap-6 justify-between items-start md:items-center">
+              <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
                 <div className="flex items-start gap-4">
                   <div
-                    className={`p-3 rounded-xl ${payment.status === 'success' ? 'bg-success-50 text-success-600' : payment.status === 'pending' ? 'bg-warning-50 text-warning-600' : 'bg-red-50 text-red-600'}`}
+                    className={`rounded-xl p-3 ${payment.status === 'success' ? 'bg-success-50 text-success-700' : payment.status === 'pending' ? 'bg-warning-50 text-warning-700' : 'bg-error-50 text-error-700'}`}
                   >
                     {payment.status === 'success' ? (
-                      <CheckCircle2 className="w-6 h-6" />
+                      <CheckCircle2 className="h-6 w-6" />
                     ) : payment.status === 'pending' ? (
-                      <Clock className="w-6 h-6" />
+                      <Clock className="h-6 w-6" />
                     ) : (
-                      <AlertCircle className="w-6 h-6" />
+                      <AlertCircle className="h-6 w-6" />
                     )}
                   </div>
                   <div>
-                    <h3 className="text-base font-bold text-secondary-900 flex items-center gap-2 capitalize">
+                    <h3 className="flex items-center gap-2 text-base font-bold text-secondary-900 capitalize">
                       {payment.type} Payment
                     </h3>
-                    <p className="text-sm text-secondary-500 mt-0.5 flex items-center gap-2">
-                      <CreditCard className="w-3.5 h-3.5" />
+                    <p className="mt-0.5 flex items-center gap-2 text-sm text-secondary-500">
+                      <CreditCard className="h-3.5 w-3.5" />
                       {payment.paymentMethod || 'Midtrans'} •{' '}
                       {formatDate(payment.createdAt)}
                     </p>
                   </div>
                 </div>
 
-                <div className="flex flex-col items-start md:items-end w-full md:w-auto gap-2 border-t md:border-t-0 border-secondary-100 pt-4 md:pt-0">
+                <div className="flex w-full flex-col items-start gap-2 border-t border-secondary-100 pt-4 md:w-auto md:items-end md:border-t-0 md:pt-0">
                   <span
                     className={`text-lg font-bold ${payment.status === 'success' ? 'text-success-600' : 'text-secondary-900'}`}
                   >
@@ -128,10 +129,10 @@ export default function PaymentsPage() {
                   {payment.escrowId && (
                     <Link
                       href={`/payments/escrow/${payment.escrowId}`}
-                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary-600 hover:text-primary-700 transition-colors"
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary-600 transition-colors hover:text-primary-700"
                     >
                       View Escrow Detail{' '}
-                      <ExternalLink className="w-3.5 h-3.5" />
+                      <ExternalLink className="h-3.5 w-3.5" />
                     </Link>
                   )}
                 </div>

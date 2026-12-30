@@ -46,7 +46,7 @@ export function SettlementDisputeForm({
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-xl border border-secondary-200 bg-secondary-50 p-4 space-y-3"
+      className="space-y-3 rounded-xl border border-secondary-200 bg-secondary-50 p-4"
     >
       <label
         htmlFor="dispute-reason"
@@ -60,7 +60,7 @@ export function SettlementDisputeForm({
         value={reason}
         onChange={(e) => setReason(e.target.value)}
         placeholder="Describe the discrepancy or damage assessment you disagree with (min 10 characters)."
-        className="w-full rounded-xl border border-secondary-200 bg-white px-3 py-2 text-sm text-secondary-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+        className="w-full rounded-xl border border-secondary-200 bg-white px-3 py-2 text-sm text-secondary-900 focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:outline-none"
         required
       />
       <div className="flex gap-2">

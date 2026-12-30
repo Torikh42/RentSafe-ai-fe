@@ -53,33 +53,33 @@ export default function EscrowDetailPage() {
 
   if (error || !escrow) {
     return (
-      <div className="rounded-xl border border-red-200 bg-red-50 p-6 text-center text-red-600 max-w-3xl mx-auto mt-8">
+      <div className="mx-auto mt-8 max-w-3xl rounded-xl border border-error-200 bg-error-50 p-6 text-center text-error-700">
         <p className="font-semibold">
           {error ? getApiErrorMessage(error) : 'Escrow not found'}
         </p>
         <Link
           href="/payments"
-          className="mt-4 inline-flex items-center gap-2 text-sm font-medium hover:underline text-red-700"
+          className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-error-700 hover:underline"
         >
-          <ArrowLeft className="w-4 h-4" /> Back to Payments
+          <ArrowLeft className="h-4 w-4" /> Back to Payments
         </Link>
       </div>
     );
   }
 
   return (
-    <div className="space-y-6 max-w-5xl mx-auto py-8 px-4">
+    <div className="mx-auto max-w-5xl space-y-6 px-4 py-8">
       <div>
         <Link
           href="/payments"
-          className="inline-flex items-center gap-2 text-sm font-medium text-secondary-500 hover:text-secondary-900 mb-4 transition-colors"
+          className="mb-4 inline-flex items-center gap-2 text-sm font-medium text-secondary-500 transition-colors hover:text-secondary-900"
         >
-          <ArrowLeft className="w-4 h-4" /> Back to Payments
+          <ArrowLeft className="h-4 w-4" /> Back to Payments
         </Link>
         <h1 className="text-2xl font-bold text-secondary-900">
           Escrow Details
         </h1>
-        <p className="text-secondary-500 text-sm mt-1">ID: {escrow.id}</p>
+        <p className="mt-1 text-sm text-secondary-500">ID: {escrow.id}</p>
       </div>
 
       <EscrowStatusCard escrow={escrow} formatCurrency={formatCurrency} />
@@ -91,18 +91,18 @@ export default function EscrowDetailPage() {
         formatCurrency={formatCurrency}
       />
 
-      <div className="grid md:grid-cols-2 gap-6 mt-6">
+      <div className="mt-6 grid gap-6 md:grid-cols-2">
         <EscrowTimeline escrow={escrow} formatDate={formatDate} />
 
         {/* Contract Info Summary */}
-        <div className="rounded-2xl border border-secondary-100 bg-white p-6 shadow-sm mt-6">
-          <h3 className="text-lg font-bold text-secondary-900 mb-4">
+        <div className="mt-6 rounded-2xl border border-secondary-100 bg-white p-6 shadow-sm">
+          <h3 className="mb-4 text-lg font-bold text-secondary-900">
             Related Contract
           </h3>
           <div className="space-y-4">
             <div className="flex items-center justify-between border-b border-secondary-100 pb-3">
               <div className="flex items-center gap-2 text-secondary-600">
-                <FileText className="w-4 h-4" />
+                <FileText className="h-4 w-4" />
                 <span className="text-sm font-semibold">Contract Status</span>
               </div>
               <span className="text-sm font-bold text-secondary-900 capitalize">
@@ -112,7 +112,7 @@ export default function EscrowDetailPage() {
 
             <div className="flex items-center justify-between border-b border-secondary-100 pb-3">
               <div className="flex items-center gap-2 text-secondary-600">
-                <Home className="w-4 h-4" />
+                <Home className="h-4 w-4" />
                 <span className="text-sm font-semibold">Monthly Rent</span>
               </div>
               <span className="text-sm font-bold text-secondary-900">
@@ -122,7 +122,7 @@ export default function EscrowDetailPage() {
 
             <div className="flex items-center justify-between pb-1">
               <div className="flex items-center gap-2 text-secondary-600">
-                <User className="w-4 h-4" />
+                <User className="h-4 w-4" />
                 <span className="text-sm font-semibold">Deposit Amount</span>
               </div>
               <span className="text-sm font-bold text-secondary-900">
@@ -133,7 +133,7 @@ export default function EscrowDetailPage() {
 
           <Link
             href={`/contracts/${escrow.contractId}`}
-            className="mt-6 w-full inline-flex justify-center items-center gap-2 rounded-xl bg-secondary-50 px-4 py-2.5 text-sm font-semibold text-secondary-700 transition-all hover:bg-secondary-100"
+            className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-secondary-50 px-4 py-2.5 text-sm font-semibold text-secondary-700 transition-all hover:bg-secondary-100"
           >
             View Full Contract <FileText className="h-4 w-4" />
           </Link>

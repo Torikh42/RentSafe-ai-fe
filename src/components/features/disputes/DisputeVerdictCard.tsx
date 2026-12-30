@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Scale, ShieldAlert, Sparkles } from 'lucide-react';
+import { Scale, ShieldAlert } from 'lucide-react';
 import { useDisputeActions } from '@/hooks/queries/use-disputes';
 import { getApiErrorMessage } from '@/lib/api-error';
 import { DisputeDetail } from '@/types/dispute';
@@ -78,14 +78,20 @@ export function DisputeVerdictCard({
         return (
           <div
             key={verdict.id}
-            className="rounded-2xl border border-secondary-100 bg-white p-6 shadow-sm space-y-4"
+            className="space-y-4 rounded-2xl border border-secondary-100 bg-white p-6 shadow-sm"
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 {verdict.issuedBy === 'admin' ? (
-                  <ShieldAlert className="h-5 w-5 text-error-600" />
+                  <ShieldAlert
+                    className="h-5 w-5 text-error-600"
+                    aria-hidden="true"
+                  />
                 ) : (
-                  <Sparkles className="h-5 w-5 text-accent-600" />
+                  <Scale
+                    className="h-5 w-5 text-accent-700"
+                    aria-hidden="true"
+                  />
                 )}
                 <h3 className="text-lg font-bold text-secondary-900">
                   {verdict.issuedBy === 'admin'
@@ -98,7 +104,7 @@ export function DisputeVerdictCard({
               </span>
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-2 rounded-xl bg-secondary-50 p-4">
+            <div className="grid gap-4 rounded-xl bg-secondary-50 p-4 sm:grid-cols-2">
               <div>
                 <p className="text-xs font-medium text-secondary-500">
                   Landlord Deduction
@@ -123,7 +129,7 @@ export function DisputeVerdictCard({
             </div>
 
             <div>
-              <div className="flex items-center justify-between text-xs text-secondary-600 mb-1">
+              <div className="mb-1 flex items-center justify-between text-xs text-secondary-600">
                 <span>Decision Confidence</span>
                 <span className="font-semibold tabular-nums">
                   {confidencePct}%
@@ -133,7 +139,7 @@ export function DisputeVerdictCard({
                 value={confidencePct}
                 max={100}
                 aria-label="Decision confidence percentage"
-                className="h-2 w-full overflow-hidden rounded-full [&::-webkit-progress-bar]:bg-secondary-100 [&::-webkit-progress-value]:bg-primary-500 [&::-moz-progress-bar]:bg-primary-500"
+                className="h-2 w-full overflow-hidden rounded-full [&::-moz-progress-bar]:bg-primary-500 [&::-webkit-progress-bar]:bg-secondary-100 [&::-webkit-progress-value]:bg-primary-500"
               />
             </div>
 

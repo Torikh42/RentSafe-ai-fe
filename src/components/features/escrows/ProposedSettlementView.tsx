@@ -44,7 +44,7 @@ export function ProposedSettlementView({
 
   return (
     <div className="space-y-4">
-      <div className="grid gap-4 sm:grid-cols-2 rounded-xl bg-secondary-50 p-4 text-sm">
+      <div className="grid gap-4 rounded-xl bg-secondary-50 p-4 text-sm sm:grid-cols-2">
         <div>
           <p className="text-secondary-500">Proposed Deduction</p>
           <p className="text-lg font-bold text-secondary-900 tabular-nums">
@@ -58,7 +58,7 @@ export function ProposedSettlementView({
           </p>
         </div>
         <div className="sm:col-span-2">
-          <p className="text-secondary-500 mb-1">Landlord Reason</p>
+          <p className="mb-1 text-secondary-500">Landlord Reason</p>
           <p className="text-secondary-800">{escrow.proposedReason}</p>
         </div>
       </div>
@@ -75,7 +75,7 @@ export function ProposedSettlementView({
             type="button"
             onClick={() => setConfirmAccept(true)}
             disabled={submitting}
-            className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-primary-500 px-5 py-2.5 text-sm font-semibold text-white hover:bg-primary-600 disabled:opacity-60 transition-colors"
+            className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-primary-500 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-600 disabled:opacity-60"
           >
             <CheckCircle2 className="h-4 w-4" /> Accept Settlement
           </button>
@@ -83,7 +83,7 @@ export function ProposedSettlementView({
             type="button"
             onClick={onToggleDispute}
             disabled={submitting}
-            className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-secondary-200 bg-white px-5 py-2.5 text-sm font-semibold text-secondary-700 hover:bg-secondary-50 transition-colors"
+            className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-secondary-200 bg-white px-5 py-2.5 text-sm font-semibold text-secondary-700 transition-colors hover:bg-secondary-50"
           >
             <Scale className="h-4 w-4" /> Open Dispute
           </button>
@@ -91,11 +91,11 @@ export function ProposedSettlementView({
       )}
 
       {isTenant && confirmAccept && (
-        <div className="rounded-xl border border-primary-200 bg-primary-50 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div className="flex flex-col gap-3 rounded-xl border border-primary-200 bg-primary-50 p-4 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm font-medium text-secondary-900">
             Confirm releasing the escrow deposit according to this proposal?
           </p>
-          <div className="flex gap-2 shrink-0">
+          <div className="flex shrink-0 gap-2">
             <button
               type="button"
               onClick={handleAccept}

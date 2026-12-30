@@ -40,11 +40,11 @@ export function Sidebar({
   };
 
   return (
-    <aside className="hidden lg:flex flex-col w-72 border-r border-white/5 bg-secondary-950 text-white fixed inset-y-0 left-0 z-30">
+    <aside className="fixed inset-y-0 left-0 z-30 hidden w-72 flex-col border-r border-white/5 bg-secondary-950 text-white lg:flex">
       {/* Brand */}
-      <div className="h-20 flex items-center px-8 border-b border-white/5">
-        <Link href="/" className="flex items-center gap-3 group">
-          <div className="relative w-9 h-9 rounded-xl bg-white overflow-hidden shadow-lg shadow-black/20 group-hover:scale-105 transition-transform duration-300">
+      <div className="flex h-20 items-center border-b border-white/5 px-8">
+        <Link href="/" className="group flex items-center gap-3">
+          <div className="relative h-9 w-9 overflow-hidden rounded-xl bg-white shadow-lg shadow-black/20 transition-transform duration-300 group-hover:scale-105">
             <Image
               src="/images/logo.jpg"
               alt="RentSafe AI Logo"
@@ -54,11 +54,11 @@ export function Sidebar({
             />
           </div>
           <div className="flex flex-col">
-            <span className="font-bold text-lg leading-tight tracking-tight text-white group-hover:text-accent-500 transition-colors">
+            <span className="text-lg leading-tight font-bold tracking-tight text-white transition-colors group-hover:text-accent-500">
               RentSafe <span className="text-accent-500">AI</span>
             </span>
-            <span className="text-[10px] uppercase tracking-[0.2em] text-gray-500 font-semibold">
-              Enterprise Portal
+            <span className="text-[10px] font-semibold tracking-[0.2em] text-secondary-400 uppercase">
+              Portal Sewa
             </span>
           </div>
         </Link>
@@ -66,20 +66,23 @@ export function Sidebar({
 
       {/* User profile card */}
       <div className="px-6 py-6">
-        <div className="flex items-center gap-4 p-4 rounded-2xl bg-white/5 border border-white/5 hover:bg-white/10 transition-colors duration-300 cursor-pointer group">
+        <div className="flex items-center gap-4 rounded-2xl border border-white/5 bg-white/5 p-4">
           <div className="relative">
-            <div className="w-11 h-11 rounded-full bg-gradient-to-tr from-primary-600 to-accent-500 flex items-center justify-center p-[2px]">
-              <div className="w-full h-full rounded-full bg-secondary-950 flex items-center justify-center overflow-hidden">
-                <User className="w-5 h-5 text-gray-400 group-hover:text-white transition-colors" />
+            <div className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-tr from-primary-600 to-accent-500 p-[2px]">
+              <div className="flex h-full w-full items-center justify-center overflow-hidden rounded-full bg-secondary-950">
+                <User
+                  className="h-5 w-5 text-secondary-300"
+                  aria-hidden="true"
+                />
               </div>
             </div>
-            <div className="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-success-500 border-2 border-secondary-950 shadow-sm" />
+            <div className="absolute -right-0.5 -bottom-0.5 h-3.5 w-3.5 rounded-full border-2 border-secondary-950 bg-success-500 shadow-sm" />
           </div>
           <div className="min-w-0">
-            <p className="text-sm font-bold text-white truncate leading-none mb-1">
+            <p className="mb-1 truncate text-sm leading-none font-bold text-white">
               {firstName}
             </p>
-            <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-accent-500/10 text-accent-400 border border-accent-500/20">
+            <span className="inline-flex items-center rounded-full border border-accent-500/20 bg-accent-500/10 px-2 py-0.5 text-[10px] font-bold tracking-wider text-accent-400 uppercase">
               {roleLabel}
             </span>
           </div>
@@ -87,8 +90,8 @@ export function Sidebar({
       </div>
 
       {/* Nav links */}
-      <nav className="flex-1 px-4 py-2 space-y-1 overflow-y-auto">
-        <p className="px-4 text-[10px] font-bold uppercase tracking-[0.2em] text-gray-500 mb-4">
+      <nav className="flex-1 space-y-1 overflow-y-auto px-4 py-2">
+        <p className="mb-4 px-4 text-[10px] font-bold tracking-[0.2em] text-secondary-400 uppercase">
           Management
         </p>
         {visibleNav.map((item) => {
@@ -97,30 +100,31 @@ export function Sidebar({
             <Link
               key={item.href}
               href={item.href}
-              className={`flex items-center gap-3.5 px-4 py-3 rounded-xl text-sm font-semibold transition-all duration-300 group relative ${
+              aria-current={isActive ? 'page' : undefined}
+              className={`group relative flex items-center gap-3.5 rounded-xl px-4 py-3 text-sm font-semibold transition-all duration-300 ${
                 isActive
                   ? 'bg-white/10 text-white shadow-sm'
-                  : 'text-gray-400 hover:text-white hover:bg-white/5'
+                  : 'text-secondary-300 hover:bg-white/5 hover:text-white'
               }`}
             >
               {isActive && (
                 <span
                   aria-hidden="true"
-                  className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-6 bg-accent-500 rounded-r-full transition-all duration-200 motion-reduce:transition-none"
+                  className="absolute top-1/2 left-0 h-6 w-1 -translate-y-1/2 rounded-r-full bg-accent-500 transition-all duration-200 motion-reduce:transition-none"
                 />
               )}
               <span
                 className={
                   isActive
                     ? 'text-accent-500'
-                    : 'text-gray-400 group-hover:text-white transition-colors'
+                    : 'text-secondary-300 transition-colors group-hover:text-white'
                 }
               >
                 {item.icon}
               </span>
               {item.label}
               {isActive && (
-                <ChevronRight className="w-4 h-4 ml-auto text-accent-500/50" />
+                <ChevronRight className="ml-auto h-4 w-4 text-accent-500/50" />
               )}
             </Link>
           );
@@ -128,20 +132,20 @@ export function Sidebar({
       </nav>
 
       {/* Footer actions */}
-      <div className="p-6 border-t border-white/5 space-y-2">
+      <div className="space-y-2 border-t border-white/5 p-6">
         <Link
           href="/"
-          className="flex items-center gap-3.5 px-4 py-2.5 rounded-xl text-sm font-semibold text-gray-400 hover:text-white hover:bg-white/5 transition-all duration-200"
+          className="flex items-center gap-3.5 rounded-xl px-4 py-2.5 text-sm font-semibold text-secondary-300 transition-all duration-200 hover:bg-white/5 hover:text-white"
         >
-          <Home className="w-4 h-4" />
+          <Home className="h-4 w-4" />
           Back to Home
         </Link>
         <button
           type="button"
           onClick={onSignOut}
-          className="w-full flex cursor-pointer items-center gap-3.5 px-4 py-2.5 rounded-xl text-sm font-semibold text-gray-400 hover:text-error-400 hover:bg-error-500/10 transition-all duration-200"
+          className="flex w-full cursor-pointer items-center gap-3.5 rounded-xl px-4 py-2.5 text-sm font-semibold text-secondary-300 transition-all duration-200 hover:bg-error-500/10 hover:text-error-400"
         >
-          <LogOut className="w-4 h-4" />
+          <LogOut className="h-4 w-4" />
           Sign Out
         </button>
       </div>

@@ -8,10 +8,10 @@ const PropertyInspectionForm = dynamic(
   {
     loading: () => (
       <output aria-live="polite" className="mx-auto block max-w-6xl space-y-6">
-        <div className="h-24 w-full animate-pulse rounded-2xl border border-border bg-surface motion-reduce:animate-none" />
+        <div className="bg-surface h-24 w-full animate-pulse rounded-2xl border border-border motion-reduce:animate-none" />
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1fr_360px]">
-          <div className="h-56 animate-pulse rounded-2xl border border-border bg-surface motion-reduce:animate-none" />
-          <div className="h-72 animate-pulse rounded-2xl border border-border bg-surface motion-reduce:animate-none" />
+          <div className="bg-surface h-56 animate-pulse rounded-2xl border border-border motion-reduce:animate-none" />
+          <div className="bg-surface h-72 animate-pulse rounded-2xl border border-border motion-reduce:animate-none" />
         </div>
         <span className="sr-only">Loading inspection form...</span>
       </output>

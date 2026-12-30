@@ -11,7 +11,7 @@ export default function AuthLayout({
   return (
     <div className="flex h-screen w-full overflow-hidden bg-background selection:bg-accent-500/30">
       {/* Left Panel - Immersive Hero Illustration */}
-      <div className="hidden lg:block lg:w-1/2 relative bg-primary-950">
+      <div className="relative hidden bg-primary-950 lg:block lg:w-1/2">
         {/* Full Bleed Background Image */}
         <div className="absolute inset-0 z-0">
           <Image
@@ -23,14 +23,14 @@ export default function AuthLayout({
             className="object-cover opacity-60"
           />
           {/* Gradients for text readability */}
-          <div className="absolute inset-0 bg-gradient-to-t from-primary-950 via-primary-950/20 to-primary-950/40 z-10" />
-          <div className="absolute inset-0 bg-gradient-to-r from-primary-950/40 to-transparent z-10" />
+          <div className="absolute inset-0 z-10 bg-gradient-to-t from-primary-950 via-primary-950/20 to-primary-950/40" />
+          <div className="absolute inset-0 z-10 bg-gradient-to-r from-primary-950/40 to-transparent" />
         </div>
 
         {/* Brand Overlay (Top Left) */}
-        <div className="absolute top-0 left-0 z-20 p-12 w-full">
-          <Link href="/" className="flex items-center gap-3 group w-fit">
-            <div className="relative w-10 h-10 rounded-xl bg-white overflow-hidden shadow-2xl group-hover:scale-110 transition-transform duration-500">
+        <div className="absolute top-0 left-0 z-20 w-full p-12">
+          <Link href="/" className="group flex w-fit items-center gap-3">
+            <div className="relative h-10 w-10 overflow-hidden rounded-xl bg-white shadow-2xl transition-transform duration-500 group-hover:scale-110">
               <Image
                 src="/images/logo.jpg"
                 alt="RentSafe AI Logo"
@@ -40,44 +40,44 @@ export default function AuthLayout({
               />
             </div>
             <div className="flex flex-col">
-              <span className="font-bold text-xl leading-tight tracking-tight text-white">
+              <span className="text-xl leading-tight font-bold tracking-tight text-white">
                 RentSafe <span className="text-accent-500">AI</span>
               </span>
-              <span className="text-[10px] uppercase tracking-[0.2em] text-primary-300 font-semibold">
-                Security Protocol
+              <span className="text-[10px] font-semibold tracking-[0.2em] text-primary-200 uppercase">
+                Platform Sewa Aman
               </span>
             </div>
           </Link>
         </div>
 
         {/* Marketing Overlay (Bottom Left) */}
-        <div className="absolute bottom-0 left-0 z-20 p-12 w-full">
+        <div className="absolute bottom-0 left-0 z-20 w-full p-12">
           <div className="max-w-md animate-slide-up motion-reduce:animate-none">
-            <div className="flex items-center gap-2 mb-4">
-              <span className="h-px w-8 bg-accent-500 shadow-[0_0_8px_var(--color-accent-500)]" />
-              <span className="text-[10px] font-bold uppercase tracking-widest text-accent-500">
-                AI Powered Assurance
+            <div className="mb-4 flex items-center gap-2">
+              <span className="h-px w-8 bg-accent-500" aria-hidden="true" />
+              <span className="text-[11px] font-bold tracking-widest text-accent-400 uppercase">
+                Perlindungan Deposit
               </span>
             </div>
-            <h2 className="text-4xl font-display font-medium text-white leading-tight mb-4 drop-shadow-lg">
-              Protecting your assets with <br />
-              <span className="italic text-accent-500">AI Intelligence.</span>
+            <h2 className="mb-4 font-display text-4xl leading-tight font-medium text-white">
+              Sewa properti dengan <br />
+              <span className="text-accent-400 italic">bukti jelas.</span>
             </h2>
-            <p className="text-primary-100 text-sm leading-relaxed font-medium max-w-sm drop-shadow">
-              Join thousands of landlords and tenants using our Smart Escrow and
-              Gemini Vision technology to eliminate rental disputes.
+            <p className="max-w-sm text-sm leading-relaxed font-medium text-primary-100">
+              Kelola Contract KUHPerdata, dokumentasi Inspection visual, Escrow
+              Midtrans, dan penyelesaian Dispute dalam satu alur transparan.
             </p>
           </div>
         </div>
       </div>
 
       {/* Right Panel - Auth Content */}
-      <div className="flex w-full lg:w-1/2 flex-col items-center justify-center relative bg-surface overflow-y-auto">
-        <div className="w-full max-w-md px-8 py-12 relative z-10 flex flex-col min-h-fit">
+      <div className="bg-surface relative flex w-full flex-col items-center justify-center overflow-y-auto lg:w-1/2">
+        <div className="relative z-10 flex min-h-fit w-full max-w-md flex-col px-8 py-12">
           {/* Mobile Logo Only */}
-          <div className="lg:hidden flex justify-center mb-12">
+          <div className="mb-12 flex justify-center lg:hidden">
             <Link href="/" className="flex items-center gap-3">
-              <div className="relative w-10 h-10 rounded-xl bg-white overflow-hidden shadow-lg">
+              <div className="relative h-10 w-10 overflow-hidden rounded-xl bg-white shadow-lg">
                 <Image
                   src="/images/logo.jpg"
                   alt="Logo"
@@ -86,8 +86,8 @@ export default function AuthLayout({
                   className="object-cover"
                 />
               </div>
-              <span className="font-bold text-xl text-foreground">
-                RentSafe <span className="text-accent-500">AI</span>
+              <span className="text-xl font-bold text-foreground">
+                RentSafe <span className="text-accent-700">AI</span>
               </span>
             </Link>
           </div>

@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { MapPin } from 'lucide-react';
 
 interface BookingDetailHeroProps {
   property: {
@@ -11,10 +12,10 @@ interface BookingDetailHeroProps {
 
 export function BookingDetailHero({ property }: BookingDetailHeroProps) {
   return (
-    <section className="relative w-full aspect-[4/3] max-h-[400px] bg-secondary-900 overflow-hidden">
+    <section className="relative aspect-[4/3] max-h-[400px] w-full overflow-hidden bg-secondary-900">
       {property.image ? (
         <Image
-          className="w-full h-full object-cover opacity-80"
+          className="h-full w-full object-cover opacity-80"
           src={property.image}
           alt={property.name}
           fill
@@ -27,20 +28,20 @@ export function BookingDetailHero({ property }: BookingDetailHeroProps) {
         </div>
       )}
       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent"></div>
-      <div className="absolute bottom-0 left-0 w-full p-6 max-w-5xl mx-auto">
-        <h2 className="font-display text-2xl md:text-3xl text-white font-bold mb-1">
+      <div className="absolute bottom-0 left-0 mx-auto w-full max-w-5xl p-6">
+        <h2 className="mb-1 font-display text-2xl font-bold text-white md:text-3xl">
           {property.name}
         </h2>
-        <div className="flex items-center gap-2 text-secondary-300 mb-2">
-          <span className="text-[18px]">📍</span>
-          <p className="font-mono text-xs uppercase tracking-wider">
+        <div className="mb-2 flex items-center gap-2 text-secondary-200">
+          <MapPin className="h-4 w-4 shrink-0" aria-hidden="true" />
+          <p className="font-mono text-xs tracking-wider uppercase">
             {property.address}
           </p>
         </div>
-        <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-lg px-3 py-1.5 inline-block">
-          <p className="font-mono text-sm text-accent-400 font-bold">
+        <div className="inline-block rounded-lg border border-white/20 bg-white/10 px-3 py-1.5 backdrop-blur-md">
+          <p className="font-mono text-sm font-bold text-accent-400">
             Rp {property.price.toLocaleString('id-ID')}{' '}
-            <span className="text-white/60 font-normal">/ bulan</span>
+            <span className="font-normal text-white/60">/ bulan</span>
           </p>
         </div>
       </div>

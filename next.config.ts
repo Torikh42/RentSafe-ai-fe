@@ -57,7 +57,8 @@ export default withSentryConfig(nextConfig, {
   authToken: process.env.SENTRY_AUTH_TOKEN,
   silent: !process.env.CI,
   widenClientFileUpload: true,
-  tunnelRoute: '/monitoring',
+  // Disable Sentry's auto-generated /sentry-tunnel route on Vercel; we serve /monitoring ourselves.
+  tunnelRoute: false,
   sourcemaps: {
     delete: true,
   },

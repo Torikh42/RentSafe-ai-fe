@@ -58,10 +58,15 @@ export const SENTRY_DATA_COLLECTION = {
   stackFrameVariables: false,
 };
 
+const BASELINE_SAMPLE_RATE = 0.05;
+
 const CRITICAL_ROUTE_PATTERNS: readonly RegExp[] = [
   /^\/login(?:\/|$)/,
   /^\/register(?:\/|$)/,
   /^\/api\/auth(?:\/|$)/,
+  /^\/api\/bookings(?:\/|$)/,
+  /^\/api\/escrows(?:\/|$)/,
+  /^\/api\/disputes(?:\/|$)/,
   /^\/properties\/[^/]+\/book(?:\/|$)/,
   /^\/landlord\/bookings(?:\/|$)/,
   /^\/contracts\/[^/]+\/pay(?:\/|$)/,
@@ -69,15 +74,10 @@ const CRITICAL_ROUTE_PATTERNS: readonly RegExp[] = [
   /^\/disputes(?:\/|$)/,
 ];
 
-const BLOCKED_HEADERS = new Set([
-  'authorization',
-  'cookie',
-  'set-cookie',
-  'x-api-key',
-  'proxy-authorization',
-]);
-
-const BEARER_RE = /Bearer\s+[A-Za-z0-9._~+/=-]+/gi;
+const ALLOWED_HEADERS = new Set(['content-type', 'x-request-id']);
+const AUTH_SCHEME_RE = /\b(Bearer|Basic)\s+[A-Za-z0-9._~+/=-]+/gi;
+const QUERY_SECRET_RE =
+  /([?&](?:token|access_token|refresh_token|code|session|key|secret)=)[^&#\s]+/gi;
 
 function escapeRegExp(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -94,8 +94,10 @@ function stripQueryAndHash(raw: string): string {
   }
 }
 
-function redactBearer(text: string): string {
-  return text.replace(BEARER_RE, 'Bearer [redacted]');
+function redactSecrets(text: string): string {
+  return text
+    .replace(AUTH_SCHEME_RE, '$1 [redacted]')
+    .replace(QUERY_SECRET_RE, '$1[redacted]');
 }
 
 function extractCandidatePath(raw: unknown): string | undefined {
@@ -135,7 +137,9 @@ export function sampleTraceRate(context: TraceSamplingContext): number {
       CRITICAL_ROUTE_PATTERNS.some((pattern) => pattern.test(path))
   );
   if (isCritical) return 1;
-  return context.inheritOrSampleWith ? context.inheritOrSampleWith(0.05) : 0.05;
+  return context.inheritOrSampleWith
+    ? context.inheritOrSampleWith(BASELINE_SAMPLE_RATE)
+    : BASELINE_SAMPLE_RATE;
 }
 
 function scrubRequest(request: ScrubbableRequest): void {
@@ -146,7 +150,7 @@ function scrubRequest(request: ScrubbableRequest): void {
   if (!request.headers) return;
   const safeHeaders: Record<string, string> = {};
   for (const [key, value] of Object.entries(request.headers)) {
-    if (!BLOCKED_HEADERS.has(key.toLowerCase())) safeHeaders[key] = value;
+    if (ALLOWED_HEADERS.has(key.toLowerCase())) safeHeaders[key] = value;
   }
   request.headers = safeHeaders;
 }
@@ -166,7 +170,7 @@ function scrubExceptions(
   values: NonNullable<ScrubbableEvent['exception']>['values']
 ): void {
   for (const ex of values ?? []) {
-    if (ex.value) ex.value = redactBearer(ex.value);
+    if (ex.value) ex.value = redactSecrets(ex.value);
     for (const frame of ex.stacktrace?.frames ?? []) {
       if (frame.filename) frame.filename = stripQueryAndHash(frame.filename);
       if (frame.abs_path) frame.abs_path = stripQueryAndHash(frame.abs_path);
@@ -177,11 +181,16 @@ function scrubExceptions(
 function scrubBreadcrumbs(breadcrumbs: ScrubbableEvent['breadcrumbs']): void {
   for (const crumb of breadcrumbs ?? []) {
     if (typeof crumb.message === 'string') {
-      crumb.message = redactBearer(crumb.message);
+      crumb.message = redactSecrets(crumb.message);
     }
-    if (crumb.data && typeof crumb.data.url === 'string') {
-      crumb.data = { ...crumb.data, url: stripQueryAndHash(crumb.data.url) };
+    if (!crumb.data) continue;
+    const next = { ...crumb.data };
+    for (const field of ['url', 'from', 'to']) {
+      if (typeof next[field] === 'string') {
+        next[field] = stripQueryAndHash(next[field]);
+      }
     }
+    crumb.data = next;
   }
 }
 
@@ -190,12 +199,10 @@ export function scrubSentryEvent<T extends ScrubbableEvent>(event: T): T {
   const safeUser = scrubUser(event.user);
   if (safeUser) event.user = safeUser;
   else delete event.user;
-
   if (typeof event.message === 'string') {
-    event.message = redactBearer(event.message);
+    event.message = redactSecrets(event.message);
   }
   scrubExceptions(event.exception?.values);
   scrubBreadcrumbs(event.breadcrumbs);
-
   return event;
 }

@@ -24,7 +24,7 @@ const GLOBAL_ERROR_STYLES = `
 .ge-btn-primary:hover{background:#163366}
 .ge-btn-secondary{background:#ffffff;color:#0b2147;border-color:#cbd5e1}
 .ge-btn-secondary:hover{background:#f1f5f9}
-.ge-btn:focus-visible{outline:3px solid #e38b29;outline-offset:2px}
+.ge-btn:focus-visible{outline:3px solid #0b2147;outline-offset:2px}
 `;
 
 export default function GlobalError({

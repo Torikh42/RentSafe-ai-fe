@@ -36,6 +36,9 @@ describe('sampleTraceRate', () => {
       '/login',
       '/register',
       '/api/auth/session',
+      '/api/bookings',
+      '/api/escrows/esc-1',
+      '/api/disputes/dsp-1',
       '/properties/123/book',
       '/landlord/bookings',
       '/contracts/1/pay',
@@ -85,6 +88,8 @@ describe('scrubSentryEvent', () => {
           cookie: 'session=abc',
           'set-cookie': 'session=xyz',
           'x-api-key': 'k123',
+          'x-auth-token': 'tok',
+          referer: 'https://app.rentsafe.example.com/?token=secret',
           'content-type': 'application/json',
           'x-request-id': 'req-42',
         },
@@ -126,27 +131,30 @@ describe('scrubSentryEvent', () => {
     expect(emptied.user).toBeUndefined();
   });
 
-  it('redacts bearer tokens in message and exception value', () => {
+  it('redacts bearer, basic, and query tokens in messages and exceptions', () => {
     const scrubbed = scrubSentryEvent({
-      message: 'Failed with Bearer eyJhbGciOiJIUzI1NiJ9.payload.sig header',
+      message:
+        'Failed with Bearer eyJhbGciOiJIUzI1NiJ9.payload.sig and ?token=abc123',
       exception: {
         values: [
           {
             type: 'Error',
-            value: 'Rejected Authorization: Bearer topsecret123',
+            value: 'Rejected Authorization: Basic dXNlcjpwYXNz',
           },
         ],
       },
     });
 
     expect(scrubbed.message).not.toContain('eyJhbGciOiJIUzI1NiJ9');
+    expect(scrubbed.message).not.toContain('abc123');
     expect(scrubbed.message).toContain('Bearer [redacted]');
+    expect(scrubbed.message).toContain('?token=[redacted]');
     const ex = scrubbed.exception?.values?.[0];
-    expect(ex?.value).not.toContain('topsecret123');
-    expect(ex?.value).toContain('Bearer [redacted]');
+    expect(ex?.value).not.toContain('dXNlcjpwYXNz');
+    expect(ex?.value).toContain('Basic [redacted]');
   });
 
-  it('strips query strings from stack frames and breadcrumbs', () => {
+  it('strips query strings from stack frames', () => {
     const scrubbed = scrubSentryEvent({
       exception: {
         values: [
@@ -163,19 +171,30 @@ describe('scrubSentryEvent', () => {
           },
         ],
       },
-      breadcrumbs: [
-        {
-          category: 'fetch',
-          data: { url: 'https://api.example.com/bookings?code=999#s' },
-        },
-      ],
     });
 
     const frame = scrubbed.exception?.values?.[0]?.stacktrace?.frames?.[0];
     expect(frame?.filename).toBe('https://app.example.com/chunk.js');
     expect(frame?.abs_path).toBe('https://app.example.com/chunk.js');
-    expect(scrubbed.breadcrumbs?.[0]?.data?.url).toBe(
-      'https://api.example.com/bookings'
-    );
+  });
+
+  it('strips query strings from breadcrumb url, from, and to', () => {
+    const scrubbed = scrubSentryEvent({
+      breadcrumbs: [
+        {
+          category: 'navigation',
+          data: {
+            url: 'https://api.example.com/bookings?code=999#s',
+            from: '/login?next=/dashboard&token=1',
+            to: '/contracts/1?secret=2',
+          },
+        },
+      ],
+    });
+
+    const data = scrubbed.breadcrumbs?.[0]?.data;
+    expect(data?.url).toBe('https://api.example.com/bookings');
+    expect(data?.from).toBe('/login');
+    expect(data?.to).toBe('/contracts/1');
   });
 });

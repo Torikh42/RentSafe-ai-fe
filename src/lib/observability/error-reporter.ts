@@ -1,5 +1,5 @@
 import * as Sentry from '@sentry/nextjs';
-import { ApiError } from '@/lib/errors';
+import { ApiError, isAbortError } from '@/lib/errors';
 
 export interface ReportContext {
   source: string;
@@ -35,10 +35,6 @@ function captureOnce(thrown: object | undefined, run: () => string): string {
 
 function isExpectedClientError(cause: unknown): cause is ApiError {
   return cause instanceof ApiError && cause.status >= 400 && cause.status < 500;
-}
-
-function isAbortError(cause: unknown): boolean {
-  return cause instanceof Error && cause.name === 'AbortError';
 }
 
 function buildTags(cause: unknown, ctx: ReportContext): Record<string, string> {

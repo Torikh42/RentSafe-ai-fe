@@ -83,5 +83,5 @@ function readStaticProcessEnv(): RawEnvInput {
 
 export const env: AppEnv = parseEnv(
   readStaticProcessEnv(),
-  process.env.SKIP_ENV_VALIDATION === '1' ? 'development' : process.env.NODE_ENV
+  process.env.NODE_ENV
 );

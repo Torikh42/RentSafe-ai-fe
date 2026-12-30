@@ -1,11 +1,9 @@
-import { ApiError, ApiTransportError } from '@/lib/errors';
+import { ApiError, ApiTransportError, isAbortError } from '@/lib/errors';
 
 const MAX_TRANSPORT_RETRIES = 1;
 const TRANSIENT_GATEWAY_STATUSES = new Set([502, 503, 504]);
-
-function isAbortError(error: unknown): boolean {
-  return error instanceof Error && error.name === 'AbortError';
-}
+const CF_ORIGIN_ERROR_MIN = 520;
+const CF_ORIGIN_ERROR_MAX = 526;
 
 export function isTransientTransportError(error: unknown): boolean {
   if (isAbortError(error)) return false;
@@ -15,7 +13,8 @@ export function isTransientTransportError(error: unknown): boolean {
   if (error instanceof ApiError) {
     return (
       TRANSIENT_GATEWAY_STATUSES.has(error.status) ||
-      (error.status >= 520 && error.status <= 526)
+      (error.status >= CF_ORIGIN_ERROR_MIN &&
+        error.status <= CF_ORIGIN_ERROR_MAX)
     );
   }
   return false;

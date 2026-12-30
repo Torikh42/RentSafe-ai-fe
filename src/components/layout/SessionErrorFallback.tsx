@@ -28,13 +28,13 @@ export function SessionErrorFallback({ onRetry }: SessionErrorFallbackProps) {
           <button
             type="button"
             onClick={onRetry}
-            className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl bg-primary-900 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-500"
+            className="inline-flex min-h-11 items-center gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-primary-900 rounded-xl transition-colors cursor-pointer hover:bg-primary-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-900"
           >
             <RotateCcw className="h-4 w-4" aria-hidden="true" /> Retry
           </button>
           <Link
             href="/login"
-            className="inline-flex min-h-11 items-center rounded-xl border border-secondary-200 bg-white px-4 py-2.5 text-sm font-semibold text-secondary-700 transition-colors hover:bg-secondary-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-500"
+            className="inline-flex min-h-11 items-center px-4 py-2.5 text-sm font-semibold text-secondary-700 bg-white border border-secondary-200 rounded-xl transition-colors hover:bg-secondary-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-900"
           >
             Sign in
           </Link>

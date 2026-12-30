@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import {
   decideDashboardAccess,
   isLandlordRoute,
+  isTransientSessionError,
 } from '../src/lib/auth/access-guard';
 
 describe('isLandlordRoute', () => {
@@ -139,5 +140,19 @@ describe('decideDashboardAccess', () => {
         })
       ).toEqual({ action: 'allow', role: 'tenant' });
     }
+  });
+});
+
+describe('isTransientSessionError', () => {
+  it('treats network errors and 5xx as transient while 4xx is deterministic', () => {
+    expect(isTransientSessionError(new TypeError('Failed to fetch'))).toBe(
+      true
+    );
+    expect(isTransientSessionError({ status: 0 })).toBe(true);
+    expect(isTransientSessionError({ status: 502 })).toBe(true);
+    expect(isTransientSessionError({ status: 500 })).toBe(true);
+    expect(isTransientSessionError({ status: 401 })).toBe(false);
+    expect(isTransientSessionError({ status: 403 })).toBe(false);
+    expect(isTransientSessionError(null)).toBe(false);
   });
 });

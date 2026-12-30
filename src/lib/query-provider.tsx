@@ -8,13 +8,14 @@ import {
 } from '@tanstack/react-query';
 import { configureApiClient } from '@/lib/api-config';
 import { useSession } from '@/lib/auth-client';
+import { isTransientSessionError } from '@/lib/auth/access-guard';
 import { setObservabilityUser } from '@/lib/observability/error-reporter';
 import { shouldRetryQuery } from '@/lib/query-retry';
 
 configureApiClient();
 
 function SessionCacheSync() {
-  const { data: session, isPending } = useSession();
+  const { data: session, isPending, error } = useSession();
   const queryClient = useQueryClient();
   const prevUserIdRef = useRef<string | null>(null);
 
@@ -22,9 +23,12 @@ function SessionCacheSync() {
   const userId = user?.id ?? null;
   const userEmail = user?.email ?? null;
   const userName = user?.name ?? null;
+  const transientSessionOutage = Boolean(
+    error && !session && isTransientSessionError(error)
+  );
 
   useEffect(() => {
-    if (isPending) return;
+    if (isPending || transientSessionOutage) return;
 
     const prevUserId = prevUserIdRef.current;
     if (prevUserId !== null && prevUserId !== userId) {
@@ -37,7 +41,14 @@ function SessionCacheSync() {
     } else {
       setObservabilityUser(null);
     }
-  }, [isPending, userId, userEmail, userName, queryClient]);
+  }, [
+    isPending,
+    transientSessionOutage,
+    userId,
+    userEmail,
+    userName,
+    queryClient,
+  ]);
 
   return null;
 }

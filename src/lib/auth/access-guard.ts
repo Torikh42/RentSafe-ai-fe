@@ -35,6 +35,15 @@ export function isLandlordRoute(pathname: string): boolean {
   return pathname === '/landlord' || pathname.startsWith('/landlord/');
 }
 
+export function isTransientSessionError(error: unknown): boolean {
+  if (!error || typeof error !== 'object') return false;
+  const status = (error as { status?: unknown }).status;
+  if (typeof status === 'number') {
+    return status >= 500 || status === 0;
+  }
+  return true;
+}
+
 export function decideDashboardAccess(input: AccessGuardInput): AccessDecision {
   if (input.isPending) {
     return { action: 'loading' };

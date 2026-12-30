@@ -4,7 +4,6 @@ import { useEffect, useRef, useState, Suspense } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
 import { useQueryClient } from '@tanstack/react-query';
 import {
-  Loader2,
   Building2,
   LayoutDashboard,
   Calendar,
@@ -14,11 +13,15 @@ import {
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { signOut, useSession } from '@/lib/auth-client';
-import { decideDashboardAccess } from '@/lib/auth/access-guard';
+import {
+  decideDashboardAccess,
+  isTransientSessionError,
+} from '@/lib/auth/access-guard';
 import { setObservabilityUser } from '@/lib/observability/error-reporter';
 import { useHydrated } from '@/hooks/use-hydrated';
 import { Sidebar } from '@/components/layout/Sidebar';
 import { MobileTopbar } from '@/components/layout/MobileTopbar';
+import { AuthLoadingShell } from '@/components/layout/AuthLoadingShell';
 import { SessionErrorFallback } from '@/components/layout/SessionErrorFallback';
 
 interface NavItem {
@@ -67,25 +70,6 @@ const NAV_ITEMS: NavItem[] = [
   },
 ];
 
-function AuthLoadingShell() {
-  return (
-    <div className="flex min-h-screen items-center justify-center bg-white">
-      <div className="flex flex-col items-center gap-4">
-        <div className="relative h-14 w-14 flex items-center justify-center">
-          <div className="absolute inset-0 rounded-full bg-accent-500/20 animate-ping" />
-          <Loader2
-            className="h-7 w-7 animate-spin text-accent-500"
-            aria-hidden="true"
-          />
-        </div>
-        <p className="text-sm text-primary-500 tracking-widest uppercase font-medium animate-pulse">
-          Authenticating
-        </p>
-      </div>
-    </div>
-  );
-}
-
 export default function DashboardGroupLayout({
   children,
 }: {
@@ -96,40 +80,49 @@ export default function DashboardGroupLayout({
   const router = useRouter();
   const pathname = usePathname();
   const mounted = useHydrated();
-  const [reverified, setReverified] = useState(false);
-  const reverifyStartedRef = useRef(false);
+  const [reverifiedError, setReverifiedError] = useState<unknown>(null);
+  const reverifyStartedForRef = useRef<unknown>(null);
 
+  const hasTransientError = Boolean(
+    error && !session && isTransientSessionError(error)
+  );
+  const reverified = hasTransientError && reverifiedError === error;
   const decision = decideDashboardAccess({
     isPending: !mounted || isPending,
     session,
     pathname,
-    hasTransientError: Boolean(error && !session),
+    hasTransientError,
     reverified,
   });
-
   const redirectTo = decision.action === 'redirect' ? decision.to : null;
 
   useEffect(() => {
     if (session) {
-      reverifyStartedRef.current = false;
+      reverifyStartedForRef.current = null;
       return;
     }
 
-    if (decision.action === 'reverify' && !reverifyStartedRef.current) {
-      reverifyStartedRef.current = true;
-      void Promise.resolve(refetch()).finally(() => setReverified(true));
+    if (
+      decision.action === 'reverify' &&
+      reverifyStartedForRef.current !== error
+    ) {
+      const currentError = error;
+      reverifyStartedForRef.current = currentError;
+      void Promise.resolve(refetch()).finally(() =>
+        setReverifiedError(currentError)
+      );
       return;
     }
 
     if (redirectTo) {
       router.replace(redirectTo);
     }
-  }, [decision.action, redirectTo, session, refetch, router]);
+  }, [decision.action, redirectTo, session, error, refetch, router]);
 
   const handleRetrySession = () => {
-    reverifyStartedRef.current = true;
-    setReverified(false);
-    void Promise.resolve(refetch()).finally(() => setReverified(true));
+    reverifyStartedForRef.current = null;
+    setReverifiedError(null);
+    void refetch();
   };
 
   const handleSignOut = async () => {

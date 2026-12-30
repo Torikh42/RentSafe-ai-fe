@@ -1,27 +1,34 @@
 # 🚀 RentSafe AI — Frontend Implementation Plan
 
-> **Stack:** Next.js 15 + React 19 + Tailwind CSS v4 + Better Auth
-> **Dokumen Referensi:** `Geost_RentSafeAI.md`
-> **Last Updated:** 18 April 2026
+> **Stack:** Next.js 16 + React 19 + Tailwind CSS v4 + Better Auth + TanStack Query + `@hey-api/openapi-ts` + Sentry
+> **Dokumen Referensi:** `Geost_RentSafeAI.md`, `DESIGN.md`, `../GLOSSARY.md`
+> **Last Updated:** 30 December 2026
 
 ---
 
-## 📋 Daftar Fitur (Berdasarkan Dokumen)
+## 📋 Daftar Fitur (Berdasarkan Kondisi Codebase Aktual)
 
-| #   | Fitur                                            | Status         | Priority |
-| --- | ------------------------------------------------ | -------------- | -------- |
-| 1   | **Landing Page & Marketing**                     | ✅ Ada         | P0       |
-| 2   | **Authentication UI** (Login, Register, OAuth)   | ✅ Selesai     | P0       |
-| 3   | **Property Discovery** (Search, Filter, Listing) | ✅ Selesai     | P0       |
-| 4   | **Property Detail View**                         | ✅ Selesai     | P0       |
-| 5   | **Booking System UI**                            | ✅ Selesai     | P0       |
-| 6   | **Smart Contract Interface**                     | ✅ Selesai     | P0       |
-| 7   | **AI Property Inspection Upload**                | ✅ Selesai     | P1       |
-| 8   | **Dashboard (Tenant & Landlord)**                | ✅ Selesai     | P1       |
-| 9   | **Escrow & Payment UI**                          | 🔄 In Progress | P1       |
-| 10  | **Dispute Resolution Interface**                 | ❌ Belum       | P2       |
-| 11  | **AI Chat Interface**                            | ❌ Belum       | P2       |
-| 11  | **Reputation & Reviews**                         | ❌ Belum       | P2       |
+| #   | Fitur                                            | Status     | Priority |
+| --- | ------------------------------------------------ | ---------- | -------- |
+| 1   | **Landing Page & Marketing**                     | ✅ Selesai | P0       |
+| 2   | **Authentication UI** (Login, Register, OAuth)   | ✅ Selesai | P0       |
+| 3   | **Property Discovery** (Search, Filter, Listing) | ✅ Selesai | P0       |
+| 4   | **Property Detail View** (SSR)                   | ✅ Selesai | P0       |
+| 5   | **Booking System UI**                            | ✅ Selesai | P0       |
+| 6   | **Smart Contract Interface**                     | ✅ Selesai | P0       |
+| 7   | **AI Property Inspection Upload**                | ✅ Selesai | P1       |
+| 8   | **Dashboard (Tenant & Landlord)**                | ✅ Selesai | P1       |
+| 9   | **Escrow & Payment UI**                          | ✅ Selesai | P1       |
+| 10  | **Dispute Resolution Interface**                 | ✅ Selesai | P1       |
+| 11  | **AI Chat Interface**                            | ❌ Belum   | P2       |
+| 12  | **Reputation & Reviews**                         | ❌ Belum   | P2       |
+| 13  | **Landlord Subscriptions**                       | ❌ Belum   | P2       |
+
+### Hardening Waves Completed (Wave 1-3)
+
+- **Wave 1 (Env, Sentry, RBAC, Cleanup):** Typed env validation (`src/env.ts`), Sentry tunnel/policy helpers (`src/lib/observability/`), role-based dashboard access guard (`src/lib/auth/access-guard.ts`), dead code cleanup.
+- **Wave 2 (SSR & Bundle Slimming):** SSR property detail loader (`src/lib/server/property-detail.ts`), lazy Midtrans Snap script loading, query retry policy (`src/lib/query-retry.ts`), bundle slimming.
+- **Wave 3 (`DESIGN.md` SSOT & A11y):** `DESIGN.md` token SSOT synced with `globals.css` and `src/lib/colors.ts`, raw Tailwind color migration, WCAG AA contrast & native `<dialog>`/keyboard fixes, `oxlint` `typeAware: true` + `jsx-a11y: error`, `oxfmt` `sortTailwindcss`.
 
 ---
 

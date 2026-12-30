@@ -146,10 +146,11 @@ export function PropertyInspectionForm({
             animate={{ opacity: 1, scale: 1 }}
             className="bg-surface flex min-h-[500px] flex-col items-center justify-center rounded-2xl border border-border p-12 text-center shadow-sm"
           >
-            <div className="relative mb-10 flex h-24 w-24 items-center justify-center">
-              <div className="absolute inset-0 animate-ping rounded-full border-2 border-accent-500/30 motion-reduce:animate-none" />
-              <div className="absolute inset-2 animate-pulse rounded-full bg-accent-500/20 motion-reduce:animate-none" />
-              <Loader2 className="relative h-10 w-10 animate-spin text-accent-500" />
+            <div className="relative mb-10 flex h-16 w-16 items-center justify-center">
+              <Loader2
+                className="h-10 w-10 animate-spin text-accent-700 motion-reduce:animate-none"
+                aria-hidden="true"
+              />
             </div>
             <h2 className="font-display text-3xl font-semibold text-foreground">
               Processing Vision Data

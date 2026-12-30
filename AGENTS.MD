@@ -1,4 +1,4 @@
-# AGENTS.MD — Architecture Rules & Golden Rules
+# AGENTS.MD: Architecture Rules & Golden Rules
 
 > **PENTING:** Dokumen ini adalah panduan arsitektur WAJIB untuk semua AI agents yang bekerja di frontend RentSafe AI.
 

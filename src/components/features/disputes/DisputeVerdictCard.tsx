@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Scale, ShieldAlert, Sparkles } from 'lucide-react';
+import { Scale, ShieldAlert } from 'lucide-react';
 import { useDisputeActions } from '@/hooks/queries/use-disputes';
 import { getApiErrorMessage } from '@/lib/api-error';
 import { DisputeDetail } from '@/types/dispute';
@@ -83,9 +83,15 @@ export function DisputeVerdictCard({
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 {verdict.issuedBy === 'admin' ? (
-                  <ShieldAlert className="h-5 w-5 text-error-600" />
+                  <ShieldAlert
+                    className="h-5 w-5 text-error-600"
+                    aria-hidden="true"
+                  />
                 ) : (
-                  <Sparkles className="h-5 w-5 text-accent-600" />
+                  <Scale
+                    className="h-5 w-5 text-accent-700"
+                    aria-hidden="true"
+                  />
                 )}
                 <h3 className="text-lg font-bold text-secondary-900">
                   {verdict.issuedBy === 'admin'

@@ -63,7 +63,9 @@ export function PropertySidebar({
                 className="flex items-center justify-between border-b border-secondary-200 pb-2"
               >
                 <span className="font-mono text-[13px] text-secondary-700">
-                  {insp.type === 'pre' ? 'Pre-Lease' : 'Post-Lease'}
+                  {insp.type === 'pre'
+                    ? 'Baseline Inspection'
+                    : 'Check-out Inspection'}
                 </span>
                 <span className="font-mono text-[13px] text-secondary-600">
                   {new Date(insp.createdAt).toLocaleDateString('id-ID')}

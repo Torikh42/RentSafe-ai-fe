@@ -70,7 +70,10 @@ export function Sidebar({
           <div className="relative">
             <div className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-tr from-primary-600 to-accent-500 p-[2px]">
               <div className="flex h-full w-full items-center justify-center overflow-hidden rounded-full bg-secondary-950">
-                <User className="h-5 w-5 text-secondary-300 transition-colors group-hover:text-white" />
+                <User
+                  className="h-5 w-5 text-secondary-300"
+                  aria-hidden="true"
+                />
               </div>
             </div>
             <div className="absolute -right-0.5 -bottom-0.5 h-3.5 w-3.5 rounded-full border-2 border-secondary-950 bg-success-500 shadow-sm" />

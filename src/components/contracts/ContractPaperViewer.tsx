@@ -1,3 +1,5 @@
+import { FileText } from 'lucide-react';
+
 interface ContractPaperViewerProps {
   statusLabel: string;
   contractText: string | null | undefined;
@@ -36,8 +38,8 @@ export function ContractPaperViewer({
             {contractText}
           </div>
         ) : (
-          <div className="flex h-64 flex-col items-center justify-center font-sans text-secondary-400">
-            <span>📝</span>
+          <div className="flex h-64 flex-col items-center justify-center font-sans text-secondary-600">
+            <FileText className="h-6 w-6" aria-hidden="true" />
             <span className="mt-2 text-sm">
               Dokumen kontrak sewa sedang diproses oleh AI...
             </span>

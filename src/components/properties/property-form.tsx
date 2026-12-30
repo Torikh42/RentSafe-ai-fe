@@ -76,12 +76,7 @@ function PropertyFormInner({
   };
 
   return (
-    <dialog
-      open
-      aria-modal="true"
-      aria-labelledby="property-form-modal-title"
-      className="fixed top-1/2 left-1/2 z-50 m-0 flex max-h-[90vh] w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 animate-in flex-col overflow-hidden rounded-2xl border border-primary-100 bg-white p-0 text-left shadow-premium duration-150 zoom-in-95 fade-in motion-reduce:animate-none"
-    >
+    <div className="flex max-h-[90vh] flex-col overflow-hidden bg-white">
       <div className="flex shrink-0 items-center justify-between border-b border-primary-50 bg-white p-6">
         <h2
           id="property-form-modal-title"
@@ -136,7 +131,7 @@ function PropertyFormInner({
           </div>
         </form>
       </div>
-    </dialog>
+    </div>
   );
 }
 
@@ -147,46 +142,66 @@ export function PropertyFormModal({
   initialData,
   isLoading,
 }: PropertyFormModalProps) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
+  const onCloseRef = useRef(onClose);
 
   useEffect(() => {
-    if (!isOpen) return;
+    onCloseRef.current = onClose;
+  }, [onClose]);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!isOpen || !dialog) return;
+
     previousFocusRef.current =
       document.activeElement instanceof HTMLElement
         ? document.activeElement
         : null;
 
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        onClose();
+    if (!dialog.open) {
+      dialog.showModal();
+    }
+
+    const handleCancel = (event: Event) => {
+      event.preventDefault();
+      onCloseRef.current();
+    };
+
+    const handleBackdropClick = (event: MouseEvent) => {
+      if (event.target === dialog) {
+        onCloseRef.current();
       }
     };
-    window.addEventListener('keydown', handleKeyDown);
+
+    dialog.addEventListener('cancel', handleCancel);
+    dialog.addEventListener('click', handleBackdropClick);
 
     return () => {
-      window.removeEventListener('keydown', handleKeyDown);
+      dialog.removeEventListener('cancel', handleCancel);
+      dialog.removeEventListener('click', handleBackdropClick);
+      if (dialog.open) {
+        dialog.close();
+      }
       previousFocusRef.current?.focus();
     };
-  }, [isOpen, onClose]);
+  }, [isOpen]);
 
   if (!isOpen) return null;
 
   return (
-    <>
-      <button
-        type="button"
-        tabIndex={-1}
-        aria-label="Close property form"
-        onClick={onClose}
-        className="fixed inset-0 z-50 bg-black/60"
-      />
+    <dialog
+      ref={dialogRef}
+      aria-labelledby="property-form-modal-title"
+      className="m-auto w-[calc(100%-2rem)] max-w-md overflow-hidden rounded-2xl border border-primary-100 bg-white p-0 text-left shadow-premium backdrop:bg-black/60"
+    >
       <PropertyFormInner
         key={initialData?.id ?? 'new'}
-        onClose={onClose}
+        onClose={() => onCloseRef.current()}
         onSubmit={onSubmit}
         initialData={initialData}
         isLoading={isLoading}
       />
-    </>
+    </dialog>
   );
 }

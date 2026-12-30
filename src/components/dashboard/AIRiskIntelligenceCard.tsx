@@ -15,7 +15,7 @@ export function AIRiskIntelligenceCard({
           className="h-4.5 w-4.5 text-accent-700"
           aria-hidden="true"
         />
-        AI Risk Intelligence
+        Contract Compliance
       </h3>
       <div className="space-y-4">
         <div className="relative overflow-hidden rounded-xl bg-primary-900 p-6 text-white">

@@ -15,7 +15,7 @@ export function LiveActivityLogCard({ activities }: LiveActivityLogCardProps) {
   return (
     <Card className="rounded-xl border border-secondary-200 bg-white p-6 shadow-sm">
       <h3 className="mb-6 flex items-center gap-2 text-base font-bold tracking-tight text-primary-900">
-        Live Activity Log
+        Recent Activity
       </h3>
       {activities.length === 0 ? (
         <p className="py-6 text-center text-xs text-secondary-600">

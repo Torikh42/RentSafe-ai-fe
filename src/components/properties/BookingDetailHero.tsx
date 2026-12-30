@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { MapPin } from 'lucide-react';
 
 interface BookingDetailHeroProps {
   property: {
@@ -31,8 +32,8 @@ export function BookingDetailHero({ property }: BookingDetailHeroProps) {
         <h2 className="mb-1 font-display text-2xl font-bold text-white md:text-3xl">
           {property.name}
         </h2>
-        <div className="mb-2 flex items-center gap-2 text-secondary-300">
-          <span className="text-[18px]">📍</span>
+        <div className="mb-2 flex items-center gap-2 text-secondary-200">
+          <MapPin className="h-4 w-4 shrink-0" aria-hidden="true" />
           <p className="font-mono text-xs tracking-wider uppercase">
             {property.address}
           </p>

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowLeft, Loader2, Sparkles } from 'lucide-react';
+import { ArrowLeft, Loader2, Scale } from 'lucide-react';
 import type { DisputeDetail } from '@/types/dispute';
 import {
   DISPUTE_STATUS_META,
@@ -83,9 +83,12 @@ export function DisputeMediationBanner({
         className="inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-xl bg-primary-500 px-5 py-2.5 text-sm font-semibold text-white hover:bg-primary-600 disabled:opacity-60"
       >
         {mediating ? (
-          <Loader2 className="h-4 w-4 animate-spin" />
+          <Loader2
+            className="h-4 w-4 animate-spin motion-reduce:animate-none"
+            aria-hidden="true"
+          />
         ) : (
-          <Sparkles className="h-4 w-4" />
+          <Scale className="h-4 w-4" aria-hidden="true" />
         )}
         Request AI Mediation
       </button>

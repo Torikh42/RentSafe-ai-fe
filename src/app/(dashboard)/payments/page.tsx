@@ -53,6 +53,7 @@ export default function PaymentsPage() {
       <div className="mx-auto mt-8 max-w-3xl rounded-xl border border-error-200 bg-error-50 p-6 text-center text-error-700">
         <p className="font-semibold">{getApiErrorMessage(error)}</p>
         <button
+          type="button"
           onClick={() => void refetch()}
           className="mt-4 rounded-lg bg-error-100 px-4 py-2 text-sm font-medium transition-colors hover:bg-error-200"
         >

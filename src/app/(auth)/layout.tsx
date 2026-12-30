@@ -87,7 +87,7 @@ export default function AuthLayout({
                 />
               </div>
               <span className="text-xl font-bold text-foreground">
-                RentSafe <span className="text-accent-500">AI</span>
+                RentSafe <span className="text-accent-700">AI</span>
               </span>
             </Link>
           </div>

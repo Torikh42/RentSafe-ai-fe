@@ -31,7 +31,7 @@ export function UploadZone({
         />
 
         <div className="pointer-events-none z-20 flex flex-col items-center p-4 text-center">
-          <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-xl border border-primary-100 bg-white text-primary-600 shadow-sm transition-all duration-500 group-hover:scale-110 group-hover:bg-accent-500 group-hover:text-white">
+          <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-xl border border-primary-100 bg-white text-primary-600 shadow-sm transition-colors duration-200 group-hover:bg-accent-500 group-hover:text-primary-900">
             <UploadCloud className="h-6 w-6" aria-hidden="true" />
           </div>
           <h3 className="text-sm font-bold text-primary-900">

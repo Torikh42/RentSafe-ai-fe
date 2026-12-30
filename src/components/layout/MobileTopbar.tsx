@@ -48,7 +48,7 @@ export function MobileTopbar({
           />
         </div>
         <span className="text-base font-bold tracking-tight text-primary-900">
-          RentSafe <span className="text-accent-500">AI</span>
+          RentSafe <span className="text-accent-700">AI</span>
         </span>
       </Link>
       <div className="flex items-center gap-1">

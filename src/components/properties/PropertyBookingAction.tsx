@@ -40,7 +40,7 @@ export function PropertyBookingAction({
       <button
         type="button"
         disabled
-        className="flex min-h-11 w-full cursor-not-allowed items-center justify-center bg-secondary-200 px-6 py-4 font-sans text-base font-bold text-secondary-500"
+        className="flex min-h-11 w-full cursor-not-allowed items-center justify-center bg-secondary-200 px-6 py-4 font-sans text-base font-bold text-secondary-700"
       >
         Tidak Tersedia
       </button>

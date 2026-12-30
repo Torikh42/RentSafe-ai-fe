@@ -16,6 +16,7 @@ import type {
   ListPropertiesResponse,
   SearchPropertiesResponse,
 } from '@/lib/api/types.gen';
+import { hasActiveDiscoveryFilters } from '@/lib/property-discovery-query';
 import { queryKeys } from '@/lib/query-keys';
 import type { InspectionResponse } from '@/types/inspection';
 
@@ -74,9 +75,12 @@ export function usePropertySearch(
   limit: number = 12,
   options?: InfiniteQueryHydrationOptions<SearchPropertiesResponse>
 ) {
-  const hasFilters =
-    Boolean(query) ||
-    Boolean(filters && Object.values(filters).some((v) => v !== undefined));
+  const hasFilters = hasActiveDiscoveryFilters({
+    query,
+    minPrice: filters?.minPrice,
+    maxPrice: filters?.maxPrice,
+    available: filters?.available,
+  });
 
   return useInfiniteQuery({
     queryKey: queryKeys.properties.search({

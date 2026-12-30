@@ -61,6 +61,7 @@ export default function Home() {
               alt="Meja kayu minimalis dengan smartphone"
               width={1000}
               height={800}
+              fetchPriority="high"
               sizes="(min-width: 1024px) 58vw, 1px"
               className="h-full w-full object-cover shadow-premium"
             />

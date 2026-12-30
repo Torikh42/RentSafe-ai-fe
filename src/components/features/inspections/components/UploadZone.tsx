@@ -44,7 +44,7 @@ export function UploadZone({
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
           {previews.map((entry, i) => (
             <div
-              key={entry.url}
+              key={entry.key}
               className="group relative aspect-square overflow-hidden rounded-xl border border-border bg-surface animate-in fade-in zoom-in-95 duration-200 motion-reduce:animate-none"
             >
               <Image
@@ -60,7 +60,7 @@ export function UploadZone({
                 type="button"
                 onClick={() => onRemoveFile(i)}
                 aria-label={`Remove ${entry.file.name}`}
-                className="absolute right-2 top-2 flex h-7 w-7 cursor-pointer items-center justify-center rounded-full bg-black/60 text-white opacity-0 transition-opacity hover:bg-error-500 focus-visible:opacity-100 group-hover:opacity-100"
+                className="absolute right-2 top-2 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-black/70 text-white opacity-100 transition-opacity hover:bg-error-500 focus-visible:opacity-100 md:opacity-0 md:group-hover:opacity-100"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>

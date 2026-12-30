@@ -20,8 +20,13 @@ export class ObjectUrlRegistry {
 
   sync(files: readonly File[]): FilePreviewEntry[] {
     const activeKeys = new Set<string>();
+    const seenCounts = new Map<string, number>();
+
     const entries: FilePreviewEntry[] = files.map((file) => {
-      const key = getFilePreviewKey(file);
+      const baseKey = getFilePreviewKey(file);
+      const occurrence = seenCounts.get(baseKey) ?? 0;
+      seenCounts.set(baseKey, occurrence + 1);
+      const key = occurrence === 0 ? baseKey : `${baseKey}#${occurrence}`;
       activeKeys.add(key);
 
       let url = this.urls.get(key);

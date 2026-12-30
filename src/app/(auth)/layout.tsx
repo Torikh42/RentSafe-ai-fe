@@ -18,6 +18,7 @@ export default function AuthLayout({
             src="/images/auth.png"
             alt="RentSafe AI Security Background"
             fill
+            fetchPriority="high"
             sizes="(min-width: 1024px) 50vw, 1px"
             className="object-cover opacity-60"
           />

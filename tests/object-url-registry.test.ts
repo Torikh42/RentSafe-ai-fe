@@ -77,6 +77,26 @@ describe('ObjectUrlRegistry', () => {
     expect(revoked).toEqual(['blob:mock/1']);
   });
 
+  it('assigns distinct keys and URLs when the same file is added twice', () => {
+    const { api, created, revoked } = createFakeUrlApi();
+    const registry = new ObjectUrlRegistry(api);
+    const a1 = makeFile('room-a.png', 4, 100);
+    const a2 = makeFile('room-a.png', 4, 100);
+
+    const both = registry.sync([a1, a2]);
+    expect(both).toEqual([
+      { file: a1, key: 'room-a.png:4:100', url: 'blob:mock/1' },
+      { file: a2, key: 'room-a.png:4:100#1', url: 'blob:mock/2' },
+    ]);
+    expect(created).toEqual(['blob:mock/1', 'blob:mock/2']);
+
+    const remaining = registry.sync([a1]);
+    expect(remaining).toEqual([
+      { file: a1, key: 'room-a.png:4:100', url: 'blob:mock/1' },
+    ]);
+    expect(revoked).toEqual(['blob:mock/2']);
+  });
+
   it('revokes all tracked URLs on revokeAll and supports clean remount', () => {
     const { api, created, revoked } = createFakeUrlApi();
     const registry = new ObjectUrlRegistry(api);

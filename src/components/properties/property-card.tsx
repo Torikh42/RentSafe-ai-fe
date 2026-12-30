@@ -81,32 +81,34 @@ export function PropertyCard({
               asChild
               variant="ghost"
               size="icon"
-              className="size-8 rounded-sm text-muted-foreground hover:text-primary hover:bg-muted/50"
+              className="size-11 rounded-sm text-secondary-600 hover:bg-muted/50 hover:text-primary sm:size-9"
             >
               <Link href={`/landlord/properties/${property.id}/inspect`}>
-                <Camera className="size-4" />
+                <Camera className="size-4" aria-hidden="true" />
                 <span className="sr-only">Inspect</span>
               </Link>
             </Button>
             {onEdit && (
               <Button
+                type="button"
                 onClick={() => onEdit(property)}
                 variant="ghost"
                 size="icon"
-                className="size-8 rounded-sm text-muted-foreground hover:text-primary hover:bg-muted/50"
+                className="size-11 rounded-sm text-secondary-600 hover:bg-muted/50 hover:text-primary sm:size-9"
               >
-                <Pencil className="size-4" />
+                <Pencil className="size-4" aria-hidden="true" />
                 <span className="sr-only">Edit</span>
               </Button>
             )}
             {onDelete && (
               <Button
+                type="button"
                 onClick={() => onDelete(property.id)}
                 variant="ghost"
                 size="icon"
-                className="size-8 rounded-sm text-muted-foreground hover:text-destructive hover:bg-destructive/10"
+                className="size-11 rounded-sm text-secondary-600 hover:bg-destructive/10 hover:text-destructive sm:size-9"
               >
-                <Trash2 className="size-4" />
+                <Trash2 className="size-4" aria-hidden="true" />
                 <span className="sr-only">Delete</span>
               </Button>
             )}

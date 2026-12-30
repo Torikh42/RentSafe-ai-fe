@@ -98,15 +98,16 @@ export function PropertyFormFields({
             setFormData({ ...formData, description: e.target.value })
           }
           placeholder="Tuliskan fasilitas kamar, luas, aturan kos, dan akses transportasi terdekat"
-          className="flex min-h-[100px] w-full rounded-xl border border-primary-100 bg-primary-50/30 px-3 py-2 text-sm text-primary-900 shadow-sm placeholder:text-secondary-400 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-500 disabled:cursor-not-allowed disabled:opacity-50"
+          className="flex min-h-[100px] w-full rounded-xl border border-primary-100 bg-primary-50/30 px-3 py-2 text-sm text-primary-900 shadow-sm placeholder:text-secondary-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 disabled:cursor-not-allowed disabled:opacity-50"
         />
       </div>
 
       <div className="flex items-center gap-2 mt-2">
         <button
+          id="property-available"
           type="button"
           role="switch"
-          aria-label="Available for rent"
+          aria-labelledby="property-available-label"
           aria-checked={formData.available}
           onClick={() =>
             setFormData({
@@ -114,31 +115,30 @@ export function PropertyFormFields({
               available: !formData.available,
             })
           }
-          className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white ${
-            formData.available ? 'bg-accent-500' : 'bg-secondary-200'
+          className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white ${
+            formData.available ? 'bg-accent-500' : 'bg-secondary-300'
           }`}
         >
           <span
-            className={`pointer-events-none block h-4 w-4 rounded-full bg-white shadow-lg ring-0 transition-transform ${
-              formData.available ? 'translate-x-4' : 'translate-x-0'
+            className={`pointer-events-none block h-4 w-4 rounded-full bg-white shadow-sm ring-0 transition-transform ${
+              formData.available ? 'translate-x-2.5' : '-translate-x-2.5'
             }`}
           />
         </button>
         <Label
+          id="property-available-label"
+          htmlFor="property-available"
           className="text-sm font-semibold cursor-pointer text-primary-900"
-          onClick={() =>
-            setFormData({
-              ...formData,
-              available: !formData.available,
-            })
-          }
         >
           Available for rent
         </Label>
       </div>
 
       <div className="grid gap-2 mt-2">
-        <Label className="text-sm font-bold text-primary-900 uppercase tracking-wider">
+        <Label
+          htmlFor="property-image-upload"
+          className="text-sm font-bold text-primary-900 uppercase tracking-wider"
+        >
           Property Image
         </Label>
         {previewUrl && selectedFiles.length === 0 && (
@@ -159,6 +159,7 @@ export function PropertyFormFields({
           </div>
         )}
         <UploadZone
+          inputId="property-image-upload"
           files={selectedFiles}
           onFileChange={handleFileChange}
           onRemoveFile={handleRemoveFile}

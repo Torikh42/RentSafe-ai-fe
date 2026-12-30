@@ -53,7 +53,7 @@ export function InspectionContextSidebar({
             value="pre"
             checked={type === 'pre'}
             onChange={(e) => setType(e.target.value as 'pre')}
-            className="hidden"
+            className="sr-only"
           />
         </label>
 
@@ -92,7 +92,7 @@ export function InspectionContextSidebar({
             disabled={!hasBaseline}
             checked={type === 'post'}
             onChange={(e) => setType(e.target.value as 'post')}
-            className="hidden"
+            className="sr-only"
           />
         </label>
       </div>
@@ -136,16 +136,16 @@ export function InspectionContextSidebar({
         <div className="flex items-center justify-between text-xs font-medium text-foreground-muted mb-4">
           <span>Images ready: {filesLength}</span>
           {filesLength > 0 && (
-            <span className="text-accent-500">Ready to scan</span>
+            <span className="font-semibold text-accent-700">Ready to scan</span>
           )}
         </div>
         <button
           type="submit"
           disabled={filesLength === 0}
-          className="relative w-full flex items-center justify-center overflow-hidden rounded-xl bg-accent-500 py-3.5 text-sm font-semibold text-white transition-all hover:bg-accent-600 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-accent-500 active:scale-[0.98]"
+          className="relative flex min-h-11 w-full items-center justify-center overflow-hidden rounded-xl bg-accent-500 py-3.5 text-sm font-semibold text-primary-900 transition-colors hover:bg-accent-400 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-accent-500"
         >
           <span className="relative z-10 flex items-center gap-2">
-            Execute AI Scan <ArrowRight className="h-4 w-4" />
+            Execute AI Scan <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </span>
         </button>
       </div>

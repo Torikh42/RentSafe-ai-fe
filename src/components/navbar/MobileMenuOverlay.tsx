@@ -27,9 +27,13 @@ export function MobileMenuOverlay({
 }: MobileMenuOverlayProps) {
   useEffect(() => {
     if (!isMobileMenuOpen) return;
+    const trigger = document.querySelector<HTMLElement>(
+      '[aria-controls="mobile-menu-overlay"]'
+    );
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         setMobileMenuOpen(false);
+        trigger?.focus();
       }
     };
     window.addEventListener('keydown', handleKeyDown);
@@ -39,9 +43,11 @@ export function MobileMenuOverlay({
   if (!isMobileMenuOpen) return null;
 
   return (
-    <div
+    <dialog
+      open
       id="mobile-menu-overlay"
-      className="fixed inset-x-4 top-20 z-40 border border-secondary-300 bg-white p-6 shadow-none animate-in fade-in slide-in-from-top-2 duration-150 motion-reduce:animate-none md:hidden"
+      aria-label="Mobile navigation"
+      className="fixed inset-x-4 top-20 z-40 m-0 w-[calc(100%-2rem)] border border-secondary-300 bg-white p-6 text-left shadow-none animate-in fade-in slide-in-from-top-2 duration-150 motion-reduce:animate-none md:hidden"
     >
       <div className="flex flex-col gap-6">
         {/* Mobile Links */}
@@ -110,6 +116,6 @@ export function MobileMenuOverlay({
           )}
         </div>
       </div>
-    </div>
+    </dialog>
   );
 }

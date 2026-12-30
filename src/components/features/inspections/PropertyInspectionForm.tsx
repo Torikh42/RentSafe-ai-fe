@@ -95,15 +95,15 @@ export function PropertyInspectionForm({
       <div className="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-border pb-8">
         <div>
           <div className="mb-3 flex items-center gap-2">
-            <span className="flex h-6 w-6 items-center justify-center rounded bg-accent-500/10 text-accent-500">
-              <Camera className="h-3.5 w-3.5" />
+            <span className="flex h-6 w-6 items-center justify-center rounded bg-accent-50 text-accent-700">
+              <Camera className="h-3.5 w-3.5" aria-hidden="true" />
             </span>
-            <span className="text-[11px] font-semibold tracking-widest text-accent-500 uppercase">
+            <span className="text-[11px] font-semibold tracking-widest text-accent-700 uppercase">
               AI Vision Analysis
             </span>
           </div>
           <h1 className="font-display text-4xl font-semibold tracking-tight text-foreground md:text-5xl">
-            Property <span className="text-accent-500 italic">Inspection</span>
+            Property <span className="text-accent-700 italic">Inspection</span>
           </h1>
         </div>
         <p className="max-w-md text-sm text-foreground-muted">

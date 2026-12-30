@@ -3,12 +3,14 @@ import { UploadCloud, X } from 'lucide-react';
 import { useObjectUrls } from '@/hooks/use-object-urls';
 
 interface UploadZoneProps {
+  inputId?: string;
   files: File[];
   onFileChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
   onRemoveFile: (index: number) => void;
 }
 
 export function UploadZone({
+  inputId,
   files,
   onFileChange,
   onRemoveFile,
@@ -19,6 +21,7 @@ export function UploadZone({
     <div className="flex flex-col gap-4">
       <div className="group relative flex min-h-[140px] w-full cursor-pointer flex-col items-center justify-center overflow-hidden rounded-2xl border-2 border-dashed border-primary-100 bg-primary-50/20 hover:border-accent-500/50 hover:bg-primary-50/50 transition-all duration-300">
         <input
+          id={inputId}
           type="file"
           multiple
           accept="image/*"
@@ -60,7 +63,7 @@ export function UploadZone({
                 type="button"
                 onClick={() => onRemoveFile(i)}
                 aria-label={`Remove ${entry.file.name}`}
-                className="absolute right-2 top-2 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-black/70 text-white opacity-100 transition-opacity hover:bg-error-500 focus-visible:opacity-100 md:opacity-0 md:group-hover:opacity-100"
+                className="absolute right-2 top-2 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-black/70 text-white opacity-100 transition-opacity hover:bg-error-600 focus-visible:opacity-100 md:h-9 md:w-9 md:opacity-0 md:group-hover:opacity-100"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>

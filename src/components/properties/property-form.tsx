@@ -1,7 +1,6 @@
 'use client';
 
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
 import { X, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { PropertyFormFields } from './PropertyFormFields';
@@ -51,6 +50,11 @@ function PropertyFormInner({
   const [previewUrl, setPreviewUrl] = useState<string | null>(
     () => initialData?.image || null
   );
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    closeButtonRef.current?.focus();
+  }, []);
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files.length > 0) {
@@ -72,21 +76,27 @@ function PropertyFormInner({
   };
 
   return (
-    <motion.div
-      initial={{ opacity: 0, scale: 0.95, y: 20 }}
-      animate={{ opacity: 1, scale: 1, y: 0 }}
-      exit={{ opacity: 0, scale: 0.95, y: 20 }}
-      className="fixed left-[50%] top-[50%] z-50 w-full max-w-md translate-x-[-50%] translate-y-[-50%] border border-primary-100 bg-white shadow-premium sm:rounded-3xl overflow-hidden flex flex-col max-h-[90vh]"
+    <dialog
+      open
+      aria-modal="true"
+      aria-labelledby="property-form-modal-title"
+      className="fixed left-1/2 top-1/2 z-50 m-0 flex max-h-[90vh] w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-2xl border border-primary-100 bg-white p-0 text-left shadow-premium animate-in fade-in zoom-in-95 duration-150 motion-reduce:animate-none"
     >
-      <div className="p-6 border-b border-primary-50 flex items-center justify-between bg-white shrink-0">
-        <h2 className="text-lg font-bold tracking-tight text-primary-900 font-display">
+      <div className="flex shrink-0 items-center justify-between border-b border-primary-50 bg-white p-6">
+        <h2
+          id="property-form-modal-title"
+          className="font-display text-lg font-bold tracking-tight text-primary-900"
+        >
           {initialData ? 'Edit Property' : 'Add New Property'}
         </h2>
         <button
+          ref={closeButtonRef}
+          type="button"
           onClick={onClose}
-          className="rounded-full p-2 text-secondary-400 hover:bg-primary-50 hover:text-primary-900 transition-colors"
+          aria-label="Close property form"
+          className="flex h-11 w-11 items-center justify-center rounded-full text-secondary-600 transition-colors hover:bg-primary-50 hover:text-primary-900"
         >
-          <X className="w-5 h-5" />
+          <X className="h-5 w-5" aria-hidden="true" />
         </button>
       </div>
 
@@ -101,27 +111,32 @@ function PropertyFormInner({
             handleRemoveFile={handleRemoveFile}
           />
 
-          <div className="flex justify-end gap-3 mt-6 pt-4 border-t border-primary-50 shrink-0">
+          <div className="mt-6 flex shrink-0 justify-end gap-3 border-t border-primary-50 pt-4">
             <Button
               type="button"
               variant="ghost"
               onClick={onClose}
-              className="text-secondary-500 hover:text-primary-900 hover:bg-primary-50 h-10 px-6"
+              className="h-11 px-6 text-secondary-600 hover:bg-primary-50 hover:text-primary-900"
             >
               Cancel
             </Button>
             <Button
               type="submit"
               disabled={isLoading}
-              className="bg-primary-900 hover:bg-primary-800 text-white border-transparent px-8 h-10 rounded-xl font-bold"
+              className="h-11 rounded-xl border-transparent bg-primary-500 px-8 font-bold text-white hover:bg-primary-600"
             >
-              {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+              {isLoading && (
+                <Loader2
+                  className="mr-2 h-4 w-4 animate-spin motion-reduce:animate-none"
+                  aria-hidden="true"
+                />
+              )}
               {initialData ? 'Save Changes' : 'Create Property'}
             </Button>
           </div>
         </form>
       </div>
-    </motion.div>
+    </dialog>
   );
 }
 
@@ -132,26 +147,46 @@ export function PropertyFormModal({
   initialData,
   isLoading,
 }: PropertyFormModalProps) {
+  const previousFocusRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    previousFocusRef.current =
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      previousFocusRef.current?.focus();
+    };
+  }, [isOpen, onClose]);
+
+  if (!isOpen) return null;
+
   return (
-    <AnimatePresence>
-      {isOpen && (
-        <>
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={onClose}
-            className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm"
-          />
-          <PropertyFormInner
-            key={initialData?.id ?? 'new'}
-            onClose={onClose}
-            onSubmit={onSubmit}
-            initialData={initialData}
-            isLoading={isLoading}
-          />
-        </>
-      )}
-    </AnimatePresence>
+    <>
+      <button
+        type="button"
+        tabIndex={-1}
+        aria-label="Close property form"
+        onClick={onClose}
+        className="fixed inset-0 z-50 bg-black/60"
+      />
+      <PropertyFormInner
+        key={initialData?.id ?? 'new'}
+        onClose={onClose}
+        onSubmit={onSubmit}
+        initialData={initialData}
+        isLoading={isLoading}
+      />
+    </>
   );
 }

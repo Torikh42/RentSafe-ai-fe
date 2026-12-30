@@ -63,6 +63,7 @@ export function DesktopNav({
               Dashboard
             </Link>
             <button
+              type="button"
               onClick={handleSignOut}
               className="rounded border border-secondary-300 bg-transparent px-5 py-2 font-mono text-[11px] font-bold uppercase tracking-widest text-secondary-600 transition-colors hover:bg-secondary-50"
             >

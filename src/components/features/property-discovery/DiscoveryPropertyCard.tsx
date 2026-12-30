@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
+import { MapPin } from 'lucide-react';
 
 interface PropertyItem {
   id: string;
@@ -29,7 +30,7 @@ export function DiscoveryPropertyCard({
             className="object-cover"
           />
         ) : (
-          <div className="flex h-full w-full items-center justify-center font-mono text-[10px] text-secondary-400">
+          <div className="flex h-full w-full items-center justify-center font-mono text-[10px] text-secondary-600">
             NO_IMAGE
           </div>
         )}
@@ -40,19 +41,22 @@ export function DiscoveryPropertyCard({
           <h3 className="font-display text-xl font-semibold text-primary-900 transition-colors group-hover:text-primary-700">
             {property.name}
           </h3>
-          <p className="flex items-center gap-1 font-sans text-base text-secondary-600">
-            <span className="text-[16px]">📍</span>
+          <p className="flex items-center gap-1.5 font-sans text-base text-secondary-600">
+            <MapPin
+              className="h-4 w-4 shrink-0 text-secondary-500"
+              aria-hidden="true"
+            />
             {property.address}
           </p>
         </div>
 
         <div className="flex flex-col gap-3 md:col-span-4">
           <div className="flex items-center gap-2">
-            <span className="font-mono text-[13px] font-semibold text-secondary-500 uppercase">
+            <span className="font-mono text-[13px] font-semibold uppercase text-secondary-600">
               ID:
             </span>
             <span
-              className="font-mono text-[13px] text-primary-900 truncate max-w-[150px]"
+              className="max-w-[150px] truncate font-mono text-[13px] text-primary-900"
               title={property.id}
             >
               {property.id.split('-')[0]}...
@@ -63,7 +67,7 @@ export function DiscoveryPropertyCard({
               className={`inline-flex items-center rounded border px-2 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider ${
                 property.available
                   ? 'border-primary-200 bg-primary-50 text-primary-700'
-                  : 'border-secondary-300 bg-secondary-100 text-secondary-500'
+                  : 'border-secondary-300 bg-secondary-100 text-secondary-600'
               }`}
             >
               {property.available ? 'Tersedia' : 'Disewa'}
@@ -74,11 +78,11 @@ export function DiscoveryPropertyCard({
         <div className="flex w-full flex-col gap-4 md:col-span-3 md:w-auto md:items-end">
           <div className="font-mono text-[13px] font-bold text-primary-900">
             Rp {property.price.toLocaleString('id-ID')}{' '}
-            <span className="font-normal text-secondary-500">/ bln</span>
+            <span className="font-normal text-secondary-600">/ bln</span>
           </div>
           <Link
             href={`/properties/${property.id}`}
-            className="w-full rounded border border-transparent bg-accent-500 px-6 py-2 text-center font-mono text-[11px] font-bold uppercase tracking-widest text-white transition-colors hover:bg-accent-600 md:w-auto"
+            className="inline-flex min-h-11 w-full items-center justify-center rounded border border-transparent bg-accent-500 px-6 py-2 text-center font-mono text-[11px] font-bold uppercase tracking-widest text-primary-900 transition-colors hover:bg-accent-400 md:w-auto"
           >
             Detail
           </Link>

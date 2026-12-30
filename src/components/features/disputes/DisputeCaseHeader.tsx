@@ -44,7 +44,7 @@ export function DisputeCaseHeader({ dispute }: { dispute: DisputeDetail }) {
             Deposit Dispute Case
           </h1>
           <p className="mt-2 text-sm text-secondary-700">{dispute.reason}</p>
-          <p className="mt-2 text-xs text-secondary-400">
+          <p className="mt-2 text-xs text-secondary-600">
             Opened {formatDateTime(dispute.createdAt)} · Deposit Held:{' '}
             <span className="font-semibold text-secondary-700 tabular-nums">
               {formatCurrency(dispute.contract.depositAmount)}

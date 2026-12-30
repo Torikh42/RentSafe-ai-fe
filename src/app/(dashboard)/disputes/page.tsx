@@ -159,7 +159,7 @@ export default function DisputesPage() {
                     <span className="rounded-full bg-secondary-100 px-2.5 py-1 text-xs font-semibold text-secondary-700">
                       Round {dispute.mediationRound}/2
                     </span>
-                    <span className="text-xs text-secondary-400">
+                    <span className="text-xs text-secondary-600">
                       {formatDateTime(dispute.updatedAt)}
                     </span>
                   </div>

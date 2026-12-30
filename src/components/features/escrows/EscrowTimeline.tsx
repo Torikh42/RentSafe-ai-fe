@@ -59,15 +59,15 @@ export function EscrowTimeline({ escrow, formatDate }: EscrowTimelineProps) {
               </div>
               <div className="flex flex-col">
                 <h4
-                  className={`text-sm font-bold ${step.completed ? 'text-secondary-900' : 'text-secondary-400'}`}
+                  className={`text-sm font-bold ${step.completed ? 'text-secondary-900' : 'text-secondary-600'}`}
                 >
                   {step.label}
                 </h4>
-                <p className="text-sm text-secondary-500 mt-1">
+                <p className="mt-1 text-sm text-secondary-600">
                   {step.description}
                 </p>
                 {step.date && (
-                  <p className="text-xs font-semibold text-secondary-400 mt-2">
+                  <p className="mt-2 text-xs font-semibold text-secondary-600">
                     {formatDate(step.date)}
                   </p>
                 )}

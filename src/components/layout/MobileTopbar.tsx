@@ -51,28 +51,35 @@ export function MobileTopbar({
           RentSafe <span className="text-accent-500">AI</span>
         </span>
       </Link>
-      <div className="flex items-center gap-2.5">
-        {visibleNav.map((item) => (
-          <Link
-            key={item.href}
-            href={item.href}
-            className={`p-2 rounded-xl text-sm transition-all duration-200 ${
-              checkActive(item.href)
-                ? 'bg-accent-500/10 text-accent-600 border border-accent-500/20'
-                : 'text-secondary-500 hover:text-primary-900 hover:bg-primary-50/50'
-            }`}
-            title={item.label}
-          >
-            {item.icon}
-          </Link>
-        ))}
-        <div className="w-px h-6 bg-primary-100 mx-1" />
+      <div className="flex items-center gap-1">
+        {visibleNav.map((item) => {
+          const isActive = checkActive(item.href);
+          return (
+            <Link
+              key={item.href}
+              href={item.href}
+              aria-label={item.label}
+              aria-current={isActive ? 'page' : undefined}
+              className={`flex h-11 w-11 items-center justify-center rounded-xl text-sm transition-colors duration-200 ${
+                isActive
+                  ? 'border border-accent-500/30 bg-accent-50 text-accent-700'
+                  : 'text-secondary-600 hover:bg-primary-50/50 hover:text-primary-900'
+              }`}
+              title={item.label}
+            >
+              {item.icon}
+            </Link>
+          );
+        })}
+        <div className="mx-1 h-6 w-px bg-primary-100" />
         <button
+          type="button"
           onClick={onSignOut}
-          className="p-2 rounded-xl text-secondary-500 hover:text-error-600 hover:bg-error-50 transition-all duration-200"
+          aria-label="Sign out"
+          className="flex h-11 w-11 items-center justify-center rounded-xl text-secondary-600 transition-colors duration-200 hover:bg-error-50 hover:text-error-700"
           title="Sign Out"
         >
-          <LogOut className="w-4 h-4" />
+          <LogOut className="h-4 w-4" aria-hidden="true" />
         </button>
       </div>
     </div>

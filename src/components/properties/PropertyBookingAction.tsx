@@ -50,7 +50,7 @@ export function PropertyBookingAction({
   return (
     <Link
       href={`/properties/${propertyId}/book`}
-      className="flex min-h-11 w-full items-center justify-center bg-accent-500 px-6 py-4 font-sans text-base font-bold text-white transition-colors hover:bg-accent-600"
+      className="flex min-h-11 w-full items-center justify-center bg-accent-500 px-6 py-4 font-sans text-base font-bold text-primary-900 transition-colors hover:bg-accent-400"
     >
       Ajukan Sewa
     </Link>

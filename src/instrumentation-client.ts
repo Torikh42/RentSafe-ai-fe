@@ -12,6 +12,7 @@ if (env.NEXT_PUBLIC_SENTRY_DSN) {
     dsn: env.NEXT_PUBLIC_SENTRY_DSN,
     environment: env.NEXT_PUBLIC_SENTRY_ENVIRONMENT ?? process.env.NODE_ENV,
     dataCollection: SENTRY_DATA_COLLECTION,
+    tunnel: '/monitoring',
     tracesSampler: sampleTraceRate,
     tracePropagationTargets: buildTracePropagationTargets(
       env.NEXT_PUBLIC_API_URL

@@ -1,41 +1,75 @@
-'use client';
-
-import { use } from 'react';
+import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
-import {
-  usePropertyDetail,
-  usePropertyInspections,
-} from '@/hooks/use-property-discovery';
+import { notFound } from 'next/navigation';
 import { Navbar } from '@/components/navbar';
 import { Footer } from '@/components/footer';
-import { PropertyDetailLoading } from '@/components/properties/PropertyDetailLoading';
-import { PropertyNotFound } from '@/components/properties/PropertyNotFound';
 import { PropertySidebar } from '@/components/properties/PropertySidebar';
 import { InspectionHistoryTable } from '@/components/properties/InspectionHistoryTable';
+import {
+  fetchPropertyDetailCached,
+  fetchPropertyInspectionsCached,
+} from '@/lib/server/property-detail';
 
 interface PropertyDetailPageProps {
   params: Promise<{ id: string }>;
 }
 
-export default function PropertyDetailPage({
+function toParagraphEntries(description: string) {
+  let offset = 0;
+  return description
+    .split('\n')
+    .filter((line) => line.trim().length > 0)
+    .map((text) => {
+      const key = `${offset}-${text.slice(0, 24)}`;
+      offset += text.length + 1;
+      return { key, text };
+    });
+}
+
+export async function generateMetadata({
+  params,
+}: PropertyDetailPageProps): Promise<Metadata> {
+  const { id } = await params;
+  const property = await fetchPropertyDetailCached(id);
+
+  if (!property) {
+    return {
+      title: 'Properti Tidak Ditemukan',
+    };
+  }
+
+  const description =
+    property.description?.trim().slice(0, 160) ||
+    `${property.name} di ${property.address} dengan harga Rp ${property.price.toLocaleString('id-ID')} per bulan.`;
+
+  return {
+    title: property.name,
+    description,
+    openGraph: {
+      title: property.name,
+      description,
+      images: property.image ? [{ url: property.image }] : undefined,
+    },
+  };
+}
+
+export default async function PropertyDetailPage({
   params,
 }: PropertyDetailPageProps) {
-  const { id } = use(params);
-  const { data, isLoading, error } = usePropertyDetail(id);
-  const property = data?.data;
+  const { id } = await params;
+  const [property, inspections] = await Promise.all([
+    fetchPropertyDetailCached(id),
+    fetchPropertyInspectionsCached(id),
+  ]);
 
-  const { data: inspectionsData } = usePropertyInspections(id);
-  const inspections = inspectionsData || [];
-
-  if (isLoading) {
-    return <PropertyDetailLoading />;
+  if (!property) {
+    notFound();
   }
 
-  if (error || !property) {
-    return <PropertyNotFound />;
-  }
+  const paragraphs = property.description
+    ? toParagraphEntries(property.description)
+    : [];
 
   return (
     <div className="flex min-h-screen flex-col bg-secondary-50 font-sans text-primary-900 selection:bg-primary-500 selection:text-white antialiased">
@@ -45,20 +79,16 @@ export default function PropertyDetailPage({
         <div className="mb-12 flex items-center justify-between border-b border-secondary-300 pb-4">
           <Link
             href="/properties"
-            className="font-mono text-[13px] font-semibold tracking-wide text-secondary-500 hover:text-primary-700 transition-colors"
+            className="font-mono text-[13px] font-semibold tracking-wide text-secondary-500 transition-colors hover:text-primary-700"
           >
-            ← Properti / Detail
+            Properti / Detail
           </Link>
           <div className="font-mono text-[13px] tracking-wider text-secondary-500">
             ID: {property.id}
           </div>
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="mb-24 grid grid-cols-1 gap-8 md:grid-cols-12 md:gap-12"
-        >
+        <div className="mb-24 grid grid-cols-1 gap-8 animate-fade-in motion-reduce:animate-none md:grid-cols-12 md:gap-12">
           <div className="space-y-8 md:col-span-7">
             <div className="relative aspect-[4/3] w-full overflow-hidden border border-secondary-300 bg-secondary-100">
               {property.image ? (
@@ -66,7 +96,8 @@ export default function PropertyDetailPage({
                   src={property.image}
                   alt={property.name}
                   fill
-                  unoptimized
+                  preload
+                  sizes="(min-width: 768px) 58vw, 100vw"
                   className="h-full w-full object-cover"
                 />
               ) : (
@@ -84,14 +115,14 @@ export default function PropertyDetailPage({
                 {property.address}
               </p>
 
-              {property.description ? (
-                <div className="space-y-6 font-sans text-lg text-secondary-700 leading-relaxed">
-                  {property.description.split('\n').map((paragraph) => (
-                    <p key={paragraph}>{paragraph}</p>
+              {paragraphs.length > 0 ? (
+                <div className="space-y-6 font-sans text-lg leading-relaxed text-secondary-700">
+                  {paragraphs.map((paragraph) => (
+                    <p key={paragraph.key}>{paragraph.text}</p>
                   ))}
                 </div>
               ) : (
-                <div className="font-sans text-lg text-secondary-700 leading-relaxed">
+                <div className="font-sans text-lg leading-relaxed text-secondary-700">
                   Tidak ada deskripsi tersedia untuk properti ini.
                 </div>
               )}
@@ -101,7 +132,7 @@ export default function PropertyDetailPage({
           <div className="md:col-span-5">
             <PropertySidebar property={property} inspections={inspections} />
           </div>
-        </motion.div>
+        </div>
 
         <InspectionHistoryTable inspections={inspections} />
       </main>

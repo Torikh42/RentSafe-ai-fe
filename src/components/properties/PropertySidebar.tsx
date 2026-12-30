@@ -1,5 +1,5 @@
-import Link from 'next/link';
 import type { InspectionResponse } from '@/types/inspection';
+import { PropertyBookingAction } from './PropertyBookingAction';
 
 interface PropertySidebarProps {
   property: {
@@ -101,22 +101,11 @@ export function PropertySidebar({
         </div>
       </div>
 
-      {property.available ? (
-        <Link
-          href={`/properties/${property.id}/book`}
-          className="flex w-full items-center justify-center bg-accent-500 px-6 py-4 font-sans text-base font-bold text-white transition-colors hover:bg-accent-600"
-        >
-          Ajukan Sewa
-          <span className="ml-2">→</span>
-        </Link>
-      ) : (
-        <button
-          disabled
-          className="flex w-full cursor-not-allowed items-center justify-center bg-secondary-200 px-6 py-4 font-sans text-base font-bold text-secondary-500"
-        >
-          Tidak Tersedia
-        </button>
-      )}
+      <PropertyBookingAction
+        propertyId={property.id}
+        available={property.available}
+        landlordId={property.landlordId}
+      />
     </div>
   );
 }

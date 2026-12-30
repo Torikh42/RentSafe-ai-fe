@@ -37,9 +37,8 @@ export default async function PropertiesListingPage({
     query || minPrice !== undefined || maxPrice !== undefined || availableStr
   );
 
-  let initialData: ListPropertiesResponse | SearchPropertiesResponse;
-  try {
-    initialData = hasFilters
+  const initialData: ListPropertiesResponse | SearchPropertiesResponse =
+    hasFilters
       ? (
           await searchProperties({
             query: {
@@ -52,13 +51,6 @@ export default async function PropertiesListingPage({
           })
         ).data
       : (await listProperties({ query: { limit: 12 } })).data;
-  } catch {
-    initialData = {
-      message: 'Error',
-      data: [],
-      pagination: { limit: 12, hasNext: false },
-    };
-  }
 
   return (
     <PropertyDiscoveryClient

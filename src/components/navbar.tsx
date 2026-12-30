@@ -6,7 +6,6 @@ import { useSession, signOut } from '@/lib/auth-client';
 import { setObservabilityUser } from '@/lib/observability/error-reporter';
 import { useRouter } from 'next/navigation';
 import { Menu, X } from 'lucide-react';
-import { AnimatePresence } from 'framer-motion';
 import { useUiStore } from '@/store/ui-store';
 import { DesktopNav } from './navbar/DesktopNav';
 import { MobileMenuOverlay } from './navbar/MobileMenuOverlay';
@@ -62,9 +61,12 @@ export function Navbar() {
               </Link>
             )}
             <button
+              type="button"
               onClick={() => setMobileMenuOpen(!isMobileMenuOpen)}
-              className="flex h-10 w-10 items-center justify-center rounded border border-secondary-200 bg-secondary-50 text-primary-900 transition-colors hover:bg-secondary-100"
+              className="flex h-11 w-11 cursor-pointer items-center justify-center rounded border border-secondary-200 bg-secondary-50 text-primary-900 transition-colors hover:bg-secondary-100"
               aria-label="Toggle menu"
+              aria-expanded={isMobileMenuOpen}
+              aria-controls="mobile-menu-overlay"
             >
               {isMobileMenuOpen ? (
                 <X className="h-5 w-5" />
@@ -77,17 +79,15 @@ export function Navbar() {
       </nav>
 
       {/* Mobile Menu Overlay */}
-      <AnimatePresence>
-        <MobileMenuOverlay
-          isMobileMenuOpen={isMobileMenuOpen}
-          navLinks={navLinks}
-          session={session}
-          firstName={firstName}
-          userRole={userRole}
-          setMobileMenuOpen={setMobileMenuOpen}
-          handleSignOut={handleSignOut}
-        />
-      </AnimatePresence>
+      <MobileMenuOverlay
+        isMobileMenuOpen={isMobileMenuOpen}
+        navLinks={navLinks}
+        session={session}
+        firstName={firstName}
+        userRole={userRole}
+        setMobileMenuOpen={setMobileMenuOpen}
+        handleSignOut={handleSignOut}
+      />
     </>
   );
 }

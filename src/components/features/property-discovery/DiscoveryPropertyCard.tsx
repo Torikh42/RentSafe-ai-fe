@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion';
 import Link from 'next/link';
 import Image from 'next/image';
 
@@ -19,11 +18,7 @@ export function DiscoveryPropertyCard({
   property,
 }: DiscoveryPropertyCardProps) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
-      className="group flex flex-col items-start gap-6 border-t border-secondary-300 py-8 transition-colors duration-200 hover:bg-white md:flex-row md:items-center"
-    >
+    <div className="group flex flex-col items-start gap-6 border-t border-secondary-300 py-8 transition-colors duration-200 hover:bg-white animate-in fade-in motion-reduce:animate-none md:flex-row md:items-center">
       <div className="relative h-32 w-full shrink-0 overflow-hidden rounded bg-secondary-200 md:w-48">
         {property.image ? (
           <Image
@@ -88,6 +83,6 @@ export function DiscoveryPropertyCard({
           </Link>
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 }

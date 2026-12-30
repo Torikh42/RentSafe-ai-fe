@@ -1,5 +1,5 @@
+import { useEffect } from 'react';
 import Link from 'next/link';
-import { MotionDiv } from '@/types/framer-motion';
 
 interface NavLink {
   name: string;
@@ -25,15 +25,23 @@ export function MobileMenuOverlay({
   setMobileMenuOpen,
   handleSignOut,
 }: MobileMenuOverlayProps) {
+  useEffect(() => {
+    if (!isMobileMenuOpen) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setMobileMenuOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isMobileMenuOpen, setMobileMenuOpen]);
+
   if (!isMobileMenuOpen) return null;
 
   return (
-    <MotionDiv
-      initial={{ opacity: 0, y: -10 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -10 }}
-      transition={{ duration: 0.15, ease: 'easeOut' }}
-      className="fixed inset-x-4 top-20 z-40 border border-secondary-300 bg-white p-6 shadow-none md:hidden"
+    <div
+      id="mobile-menu-overlay"
+      className="fixed inset-x-4 top-20 z-40 border border-secondary-300 bg-white p-6 shadow-none animate-in fade-in slide-in-from-top-2 duration-150 motion-reduce:animate-none md:hidden"
     >
       <div className="flex flex-col gap-6">
         {/* Mobile Links */}
@@ -75,8 +83,9 @@ export function MobileMenuOverlay({
                 Go to Dashboard
               </Link>
               <button
+                type="button"
                 onClick={handleSignOut}
-                className="flex w-full items-center justify-center rounded border border-secondary-300 bg-transparent py-3 font-mono text-[11px] font-bold uppercase tracking-widest text-secondary-600 transition-colors hover:bg-secondary-50"
+                className="flex w-full cursor-pointer items-center justify-center rounded border border-secondary-300 bg-transparent py-3 font-mono text-[11px] font-bold uppercase tracking-widest text-secondary-600 transition-colors hover:bg-secondary-50"
               >
                 Sign Out
               </button>
@@ -101,6 +110,6 @@ export function MobileMenuOverlay({
           )}
         </div>
       </div>
-    </MotionDiv>
+    </div>
   );
 }

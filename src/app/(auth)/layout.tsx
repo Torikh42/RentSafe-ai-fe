@@ -1,8 +1,5 @@
-'use client';
-
 import Image from 'next/image';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
 
 /**
  * Shared auth layout for /login and /register pages.
@@ -53,12 +50,7 @@ export default function AuthLayout({
 
         {/* Marketing Overlay (Bottom Left) */}
         <div className="absolute bottom-0 left-0 z-20 p-12 w-full">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
-            className="max-w-md"
-          >
+          <div className="max-w-md animate-slide-up motion-reduce:animate-none">
             <div className="flex items-center gap-2 mb-4">
               <span className="h-px w-8 bg-accent-500 shadow-[0_0_8px_var(--color-accent-500)]" />
               <span className="text-[10px] font-bold uppercase tracking-widest text-accent-500">
@@ -73,7 +65,7 @@ export default function AuthLayout({
               Join thousands of landlords and tenants using our Smart Escrow and
               Gemini Vision technology to eliminate rental disputes.
             </p>
-          </motion.div>
+          </div>
         </div>
       </div>
 
@@ -97,13 +89,9 @@ export default function AuthLayout({
             </Link>
           </div>
 
-          <motion.div
-            initial={{ opacity: 0, scale: 0.98 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.4 }}
-          >
+          <div className="animate-fade-in motion-reduce:animate-none">
             {children}
-          </motion.div>
+          </div>
         </div>
       </div>
     </div>

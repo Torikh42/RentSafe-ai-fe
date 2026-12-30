@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { env } from '@/env';
 import { useInitiateEscrowPayment } from '@/hooks/queries/use-payments';
 import { getApiErrorMessage } from '@/lib/api-error';
 import { useRouter } from 'next/navigation';
@@ -78,11 +79,11 @@ export function PaymentCheckout({
       {/* Load Snap.js */}
       <Script
         src={
-          process.env.NEXT_PUBLIC_MIDTRANS_IS_PRODUCTION === 'true'
+          env.NEXT_PUBLIC_MIDTRANS_IS_PRODUCTION
             ? 'https://app.midtrans.com/snap/snap.js'
             : 'https://app.sandbox.midtrans.com/snap/snap.js'
         }
-        data-client-key={process.env.NEXT_PUBLIC_MIDTRANS_CLIENT_KEY}
+        data-client-key={env.NEXT_PUBLIC_MIDTRANS_CLIENT_KEY}
         strategy="lazyOnload"
       />
 

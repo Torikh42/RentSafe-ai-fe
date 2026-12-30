@@ -1,7 +1,6 @@
+import { env } from '@/env';
 import { client } from '@/lib/api/client.gen';
 import { ApiError, ApiTransportError } from '@/lib/errors';
-
-const DEFAULT_API_URL = 'http://localhost:8787';
 
 let configured = false;
 
@@ -36,8 +35,7 @@ export function configureApiClient(): void {
   if (configured) return;
   configured = true;
 
-  const baseUrl =
-    process.env.NEXT_PUBLIC_API_URL?.replace(/\/$/, '') || DEFAULT_API_URL;
+  const baseUrl = env.NEXT_PUBLIC_API_URL;
 
   client.setConfig({
     baseUrl,

@@ -3,12 +3,31 @@ import Image from 'next/image';
 import { Footer } from '@/components/footer';
 import { Navbar } from '@/components/navbar';
 
-const TICKER_ITEMS = [
-  'MIDTRANS_ESCROW_ACTIVE',
-  'KUHPERDATA_COMPLIANT',
-  'GEMINI_VISION_v1.5',
-  'AUTO_DISPUTE_RES: 98%',
-  'ZERO_TRUST_SECURITY',
+const PROTECTION_STAGES = [
+  {
+    step: '01',
+    label: 'CONTRACT',
+    description:
+      'Perjanjian sewa berbasis KUHPerdata lengkap dengan Fairness Score sebelum tanda tangan.',
+  },
+  {
+    step: '02',
+    label: 'INSPECTION',
+    description:
+      'Dokumentasi visual Baseline Inspection dan Check-out Inspection untuk membedakan kerusakan baru dari pemakaian wajar.',
+  },
+  {
+    step: '03',
+    label: 'ESCROW',
+    description:
+      'Deposit ditahan terpisah melalui Midtrans hingga masa sewa selesai atau Settlement disetujui.',
+  },
+  {
+    step: '04',
+    label: 'DISPUTE',
+    description:
+      'Mediasi terstruktur hingga 2 Mediation Round dengan Verdict tertulis sebelum eskalasi Admin.',
+  },
 ];
 
 export default function Home() {
@@ -18,16 +37,8 @@ export default function Home() {
 
       <main className="flex-grow">
         {/* Section 1: Hero */}
-        <section className="grid grid-cols-1 items-start gap-8 border-b border-secondary-200 px-4 py-16 md:px-12 lg:grid-cols-12 lg:pt-24 lg:pb-16 xl:px-16">
+        <section className="grid grid-cols-1 items-center gap-8 border-b border-secondary-200 px-4 py-16 md:px-12 lg:grid-cols-12 lg:py-24 xl:px-16">
           <div className="lg:col-span-5 lg:pr-12">
-            <div className="mb-6 inline-flex items-center gap-2 border border-secondary-200 bg-white px-2 py-0.5 font-mono text-[10px] font-semibold text-primary-700 uppercase tracking-widest">
-              <span className="flex h-2 w-2 relative">
-                <span className="animate-ping motion-reduce:animate-none absolute inline-flex h-full w-full rounded-full bg-accent-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-accent-500"></span>
-              </span>
-              Standard Keamanan Institusional
-            </div>
-
             <h1 className="mb-6 font-display text-5xl font-semibold leading-[1.05] tracking-tight text-primary-900 lg:text-[42px] xl:text-6xl">
               Sewa Properti
               <br />
@@ -35,30 +46,31 @@ export default function Home() {
             </h1>
 
             <p className="mb-8 max-w-sm text-base leading-relaxed text-secondary-600">
-              Solusi cerdas berbasis AI untuk deposit dan kontrak sewa. Lindungi
-              aset Anda dengan Smart Escrow dan Gemini Vision Inspection.
+              Platform perlindungan sewa kos dan apartemen di Indonesia. Kelola
+              Contract KUHPerdata, Inspection visual, dan Escrow Deposit dalam
+              satu alur terdokumentasi.
             </p>
 
             <div className="flex flex-wrap items-center gap-4">
               <Link
                 href="/properties"
-                className="rounded border border-transparent bg-accent-500 px-6 py-3 font-mono text-xs font-bold uppercase tracking-widest text-white transition-colors hover:bg-accent-600"
+                className="inline-flex min-h-11 items-center rounded border border-transparent bg-accent-500 px-6 py-3 font-mono text-xs font-bold uppercase tracking-widest text-primary-900 transition-colors hover:bg-accent-400"
               >
                 Cari Properti
               </Link>
               <Link
                 href="/register"
-                className="rounded border border-primary-500 bg-transparent px-6 py-3 font-mono text-xs font-bold uppercase tracking-widest text-primary-500 transition-colors hover:bg-primary-50"
+                className="inline-flex min-h-11 items-center rounded border border-primary-500 bg-transparent px-6 py-3 font-mono text-xs font-bold uppercase tracking-widest text-primary-500 transition-colors hover:bg-primary-50"
               >
                 Daftar Tenant
               </Link>
             </div>
           </div>
 
-          <div className="relative mt-8 lg:col-span-7 lg:mt-0 hidden lg:block overflow-hidden rounded-xl border border-secondary-200 bg-secondary-100/50">
+          <div className="relative mt-8 hidden overflow-hidden rounded-xl border border-secondary-200 bg-secondary-100/50 lg:col-span-7 lg:mt-0 lg:block">
             <Image
               src="/images/hero_image.png"
-              alt="Meja kayu minimalis dengan smartphone"
+              alt="Meja kayu minimalis dengan smartphone menampilkan aplikasi RentSafe AI"
               width={1000}
               height={800}
               fetchPriority="high"
@@ -68,49 +80,27 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Dense Horizontal Ticker */}
-        <div className="relative w-full overflow-hidden border-b border-secondary-200 bg-secondary-100 py-2">
-          <div className="flex animate-ticker items-center gap-12 whitespace-nowrap hover:[animation-play-state:paused] motion-reduce:animate-none">
-            {[0, 1].map((copy) => (
-              <div
-                key={copy}
-                aria-hidden={copy === 1 ? 'true' : undefined}
-                className={`flex items-center gap-12 ${copy === 1 ? 'pl-12' : ''}`}
-              >
-                {TICKER_ITEMS.map((item) => (
-                  <span
-                    key={item}
-                    className="font-mono text-[10px] font-semibold text-secondary-500 uppercase tracking-widest"
-                  >
-                    {item}
-                  </span>
-                ))}
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Section 2: Features (Zig-Zag, Tightened) */}
+        {/* Section 2: Core Capabilities */}
         <section>
-          {/* Feature 1: Smart Contracts */}
           <div className="grid grid-cols-1 items-center gap-12 border-b border-secondary-200 px-4 py-16 md:px-12 lg:grid-cols-12 xl:px-16">
-            <div className="lg:col-span-6 lg:col-start-1 max-w-2xl">
-              <div className="mb-2 font-mono text-[10px] font-semibold text-secondary-500 uppercase tracking-widest">
-                Infrastruktur Legal
+            <div className="max-w-2xl lg:col-span-6 lg:col-start-1">
+              <div className="mb-2 font-mono text-[11px] font-semibold uppercase tracking-widest text-secondary-600">
+                Legal &amp; Kepatuhan
               </div>
               <h2 className="mb-4 font-display text-2xl font-semibold text-primary-900 lg:text-3xl">
-                AI Smart Contracts
+                Kontrak Sewa KUHPerdata
               </h2>
               <p className="mb-6 text-base leading-relaxed text-secondary-600">
-                Setiap sewa diamankan secara matematis. Kami menerjemahkan
-                bahasa hukum (KUHPerdata) menjadi kode yang dapat dieksekusi,
-                menghilangkan ambiguitas dan memastikan kepatuhan.
+                Setiap Booking yang disetujui menghasilkan draf Contract dengan
+                klausul standar KUHPerdata dan Fairness Score agar kedua pihak
+                memahami hak, kewajiban, serta ketentuan Deposit sebelum
+                menandatangani.
               </p>
             </div>
-            <div className="lg:col-span-6 overflow-hidden rounded-xl border border-secondary-200 shadow-sm relative aspect-[4/3]">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-secondary-200 shadow-sm lg:col-span-6">
               <Image
                 src="/images/smart_contract_image.png"
-                alt="Digital smart contract pada tablet"
+                alt="Dokumen kontrak sewa digital pada tablet"
                 fill
                 sizes="(min-width: 1024px) 50vw, 100vw"
                 className="object-cover"
@@ -118,80 +108,65 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Feature 2: AI Inspection */}
           <div className="grid grid-cols-1 items-center gap-12 border-b border-secondary-200 bg-white px-4 py-16 md:px-12 lg:grid-cols-12 xl:px-16">
-            <div className="order-2 lg:order-1 lg:col-span-6 overflow-hidden rounded-xl border border-secondary-200 shadow-sm relative aspect-[4/3]">
+            <div className="relative order-2 aspect-[4/3] overflow-hidden rounded-xl border border-secondary-200 shadow-sm lg:order-1 lg:col-span-6">
               <Image
                 src="/images/ai_inspection_image.png"
-                alt="Inspeksi properti menggunakan AI kamera"
+                alt="Dokumentasi kondisi properti menggunakan kamera smartphone"
                 fill
                 sizes="(min-width: 1024px) 50vw, 100vw"
                 className="object-cover"
               />
             </div>
-            <div className="order-1 lg:order-2 lg:col-span-6 max-w-2xl lg:pl-8">
-              <div className="mb-2 font-mono text-[10px] font-semibold text-secondary-500 uppercase tracking-widest">
-                Inspeksi_Otomatis
+            <div className="order-1 max-w-2xl lg:order-2 lg:col-span-6 lg:pl-8">
+              <div className="mb-2 font-mono text-[11px] font-semibold uppercase tracking-widest text-secondary-600">
+                Dokumentasi Kondisi
               </div>
               <h2 className="mb-4 font-display text-2xl font-semibold text-primary-900 lg:text-3xl">
-                Gemini Vision AI
+                Dokumentasi Kondisi Properti
               </h2>
               <p className="mb-6 text-base leading-relaxed text-secondary-600">
-                Gunakan kamera HP untuk dokumentasi Check-in dan Check-out.
-                Jaringan neural kami mendeteksi kerusakan dan keausan secara
-                real-time untuk mencegah klaim sepihak.
+                Rekam foto kamar saat serah terima awal (Baseline Inspection)
+                dan akhir masa sewa (Check-out Inspection) untuk membandingkan
+                kondisi fisik properti secara objektif dan mencegah klaim
+                sepihak.
               </p>
             </div>
           </div>
         </section>
 
-        {/* Section 3: Stats (Dense Editorial) */}
-        <section className="border-b border-secondary-200 px-4 py-16 md:px-12 xl:px-16 bg-white">
+        {/* Section 3: 4-Stage Protection Flow */}
+        <section className="border-b border-secondary-200 bg-white px-4 py-16 md:px-12 xl:px-16">
+          <div className="mb-8 max-w-xl">
+            <h2 className="font-display text-2xl font-semibold text-primary-900 lg:text-3xl">
+              Alur Perlindungan Sewa
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-secondary-600">
+              Empat tahap terdokumentasi dari penandatanganan hingga pengembalian
+              Deposit.
+            </p>
+          </div>
           <div className="grid grid-cols-1 border border-secondary-200 md:grid-cols-4">
-            <div className="border-b border-secondary-200 p-8 md:border-r md:border-b-0">
-              <div className="mb-4 font-mono text-[10px] font-semibold text-secondary-500 uppercase tracking-wider">
-                EFISIENSI_BIAYA
+            {PROTECTION_STAGES.map((stage, index) => (
+              <div
+                key={stage.step}
+                className={`p-8 ${
+                  index < PROTECTION_STAGES.length - 1
+                    ? 'border-b border-secondary-200 md:border-b-0 md:border-r'
+                    : ''
+                }`}
+              >
+                <div className="mb-4 font-mono text-[11px] font-semibold uppercase tracking-wider text-secondary-600">
+                  {stage.label}
+                </div>
+                <div className="mb-3 font-mono text-[32px] font-bold text-primary-900">
+                  {stage.step}
+                </div>
+                <p className="text-xs leading-relaxed text-secondary-600">
+                  {stage.description}
+                </p>
               </div>
-              <div className="mb-2 font-mono text-[32px] font-bold text-primary-900">
-                95%
-              </div>
-              <div className="font-mono text-[11px] leading-snug text-secondary-500">
-                Lebih murah dibandingkan menggunakan jasa hukum tradisional.
-              </div>
-            </div>
-            <div className="border-b border-secondary-200 p-8 md:border-r md:border-b-0">
-              <div className="mb-4 font-mono text-[10px] font-semibold text-secondary-500 uppercase tracking-wider">
-                SENGKETA_SELESAI
-              </div>
-              <div className="mb-2 font-mono text-[32px] font-bold text-primary-900">
-                98%
-              </div>
-              <div className="font-mono text-[11px] leading-snug text-secondary-500">
-                Selesai dalam hitungan jam berkat mediasi AI netral.
-              </div>
-            </div>
-            <div className="border-b border-secondary-200 p-8 md:border-r md:border-b-0">
-              <div className="mb-4 font-mono text-[10px] font-semibold text-secondary-500 uppercase tracking-wider">
-                RELIABILITAS_SISTEM
-              </div>
-              <div className="mb-2 font-mono text-[32px] font-bold text-primary-900">
-                24/7
-              </div>
-              <div className="font-mono text-[11px] leading-snug text-secondary-500">
-                Arbiter AI tersedia kapan saja untuk menyelesaikan masalah.
-              </div>
-            </div>
-            <div className="p-8">
-              <div className="mb-4 font-mono text-[10px] font-semibold text-secondary-500 uppercase tracking-wider">
-                PROPERTI_TERVERIFIKASI
-              </div>
-              <div className="mb-2 font-mono text-[32px] font-bold text-primary-900">
-                10k+
-              </div>
-              <div className="font-mono text-[11px] leading-snug text-secondary-500">
-                Aset disewakan dengan keamanan protokol tingkat tinggi.
-              </div>
-            </div>
+            ))}
           </div>
         </section>
       </main>

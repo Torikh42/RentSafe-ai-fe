@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { CreditCard } from 'lucide-react';
 import { env } from '@/env';
 import { useInitiateEscrowPayment } from '@/hooks/queries/use-payments';
 import { getApiErrorMessage } from '@/lib/api-error';
@@ -179,14 +180,18 @@ export function PaymentCheckout({
           )}
 
           <button
+            type="button"
             onClick={handlePayment}
             disabled={loading}
-            className="w-full bg-accent-500 hover:bg-accent-600 text-white font-bold py-4 px-6 rounded-xl shadow-md transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+            className="w-full min-h-11 bg-accent-500 hover:bg-accent-400 text-primary-900 font-bold py-4 px-6 rounded-xl shadow-md transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
           >
             {loading ? (
-              <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
+              <div className="w-5 h-5 border-2 border-primary-900 border-t-transparent rounded-full animate-spin motion-reduce:animate-none" />
             ) : (
-              <>💳 Bayar dengan Midtrans</>
+              <>
+                <CreditCard className="h-4 w-4" aria-hidden="true" />
+                Bayar dengan Midtrans
+              </>
             )}
           </button>
 

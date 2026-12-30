@@ -81,15 +81,15 @@ function PayCheckoutShell({
     <div className="pb-32">
       <div className="flex items-center justify-between border-b border-secondary-200 pb-4 mb-8">
         <div>
-          <div className="flex items-center gap-1 font-mono text-[11px] font-semibold text-secondary-500 uppercase tracking-wide">
+          <div className="flex items-center gap-1.5 font-mono text-[11px] font-semibold text-secondary-600 uppercase tracking-wide">
             <Link href="/dashboard" className="hover:text-primary-700">
               Dashboard
             </Link>
-            <span>➔</span>
+            <span aria-hidden="true">/</span>
             <Link href={`/contracts/${id}`} className="hover:text-primary-700">
               Kontrak
             </Link>
-            <span>➔</span>
+            <span aria-hidden="true">/</span>
             <span>Pembayaran</span>
           </div>
         </div>

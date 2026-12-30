@@ -1,3 +1,5 @@
+import { Banknote, Home, Scale } from 'lucide-react';
+
 interface PropertyItem {
   id: string;
   name: string;
@@ -20,9 +22,6 @@ export function AIAnalysisSummary({
 }: AIAnalysisSummaryProps) {
   return (
     <section className="bg-white border border-secondary-200 rounded-xl p-6 shadow-md relative overflow-hidden">
-      <div className="absolute top-0 right-0 p-4 opacity-5 pointer-events-none">
-        <span className="text-6xl">🧠</span>
-      </div>
       <div className="flex flex-col items-center text-center">
         {/* Fairness Score Gauge */}
         <div className="relative w-32 h-32">
@@ -53,19 +52,20 @@ export function AIAnalysisSummary({
             <span className="font-mono text-3xl font-extrabold text-primary-900">
               {score}
             </span>
-            <span className="font-mono text-[10px] text-secondary-400 -mt-1">
+            <span className="font-mono text-[10px] text-secondary-600 -mt-1">
               / 100
             </span>
           </div>
         </div>
-        <span className="mt-3 font-mono text-[11px] font-bold text-accent-600 uppercase tracking-widest">
+        <span className="mt-3 font-mono text-[11px] font-bold text-accent-700 uppercase tracking-widest">
           Fairness Score
         </span>
 
-        {/* AI Report Summary */}
+        {/* Report Summary */}
         <div className="mt-6 border-t border-secondary-200 pt-6 text-left w-full space-y-4">
           <h2 className="font-display text-lg font-bold text-primary-900 flex items-center gap-2">
-            <span>✨</span> AI Analysis
+            <Scale className="h-4 w-4 text-accent-700" aria-hidden="true" />
+            Evaluasi Kontrak
           </h2>
           <p className="text-sm text-secondary-600 leading-relaxed">
             {summary}
@@ -73,12 +73,13 @@ export function AIAnalysisSummary({
 
           <div className="space-y-2 pt-2">
             <div className="flex items-center gap-2 p-2 bg-secondary-50 rounded-lg text-xs font-semibold text-secondary-700">
-              <span>💵</span> Pembayaran Awal: Rp{' '}
-              {initialPayment.toLocaleString('id-ID')}
+              <Banknote className="h-4 w-4 text-primary-500" aria-hidden="true" />
+              Pembayaran Awal: Rp {initialPayment.toLocaleString('id-ID')}
             </div>
             {property && (
               <div className="flex items-center gap-2 p-2 bg-secondary-50 rounded-lg text-xs font-semibold text-secondary-700">
-                <span>🏠</span> Properti: {property.name}
+                <Home className="h-4 w-4 text-primary-500" aria-hidden="true" />
+                Properti: {property.name}
               </div>
             )}
           </div>

@@ -1,3 +1,4 @@
+import { Eye } from 'lucide-react';
 import type { InspectionResponse } from '@/types/inspection';
 import { PropertyBookingAction } from './PropertyBookingAction';
 
@@ -30,7 +31,7 @@ export function PropertySidebar({
               STATUS
             </div>
             <div
-              className={`font-mono text-[13px] font-bold ${property.available ? 'text-accent-600' : 'text-secondary-500'}`}
+              className={`font-mono text-[13px] font-bold ${property.available ? 'text-accent-700' : 'text-secondary-600'}`}
             >
               {property.available ? 'Tersedia' : 'Disewa'}
             </div>
@@ -50,9 +51,9 @@ export function PropertySidebar({
       </div>
 
       <div className="mb-12 flex-grow">
-        <h3 className="mb-6 flex items-center font-display text-xl font-medium text-primary-900">
-          <span className="mr-2 text-[20px]">👁️</span>
-          Riwayat Gemini Vision
+        <h3 className="mb-6 flex items-center gap-2 font-display text-xl font-medium text-primary-900">
+          <Eye className="h-5 w-5 text-primary-500" aria-hidden="true" />
+          Riwayat Inspeksi
         </h3>
         {inspections.length > 0 ? (
           <div className="mb-8 space-y-4">
@@ -64,14 +65,14 @@ export function PropertySidebar({
                 <span className="font-mono text-[13px] text-secondary-700">
                   {insp.type === 'pre' ? 'Pre-Lease' : 'Post-Lease'}
                 </span>
-                <span className="font-mono text-[13px] text-secondary-400">
+                <span className="font-mono text-[13px] text-secondary-600">
                   {new Date(insp.createdAt).toLocaleDateString('id-ID')}
                 </span>
               </div>
             ))}
           </div>
         ) : (
-          <div className="mb-8 text-sm text-secondary-500">
+          <div className="mb-8 text-sm text-secondary-600">
             Belum ada riwayat inspeksi.
           </div>
         )}

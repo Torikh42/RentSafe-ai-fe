@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { MessageSquare, Shield } from 'lucide-react';
+import { Shield } from 'lucide-react';
 
 interface LandlordCardProps {
   name: string;
@@ -44,14 +44,9 @@ export function LandlordCard({ name, image, verified }: LandlordCardProps) {
               <Shield className="w-5 h-5 text-accent-500 shrink-0" />
             )}
           </div>
-          <p className="text-sm text-secondary-500 mb-6">
-            Active landlord with proven track record
+          <p className="text-sm text-secondary-600">
+            Pemilik properti terdaftar
           </p>
-
-          <button className="flex items-center gap-2 px-6 py-3 rounded-xl border border-primary-100 bg-primary-50 text-primary-900 font-bold hover:bg-primary-100 transition-all shadow-sm">
-            <MessageSquare className="w-4 h-4 text-accent-500" />
-            Contact Landlord
-          </button>
         </div>
       </div>
     </div>

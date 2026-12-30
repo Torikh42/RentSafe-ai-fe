@@ -58,7 +58,7 @@ export function Sidebar({
               RentSafe <span className="text-accent-500">AI</span>
             </span>
             <span className="text-[10px] uppercase tracking-[0.2em] text-secondary-400 font-semibold">
-              Enterprise Portal
+              Portal Sewa
             </span>
           </div>
         </Link>
@@ -66,7 +66,7 @@ export function Sidebar({
 
       {/* User profile card */}
       <div className="px-6 py-6">
-        <div className="flex items-center gap-4 p-4 rounded-2xl bg-white/5 border border-white/5 hover:bg-white/10 transition-colors duration-300 cursor-pointer group">
+        <div className="flex items-center gap-4 p-4 rounded-2xl bg-white/5 border border-white/5">
           <div className="relative">
             <div className="w-11 h-11 rounded-full bg-gradient-to-tr from-primary-600 to-accent-500 flex items-center justify-center p-[2px]">
               <div className="w-full h-full rounded-full bg-secondary-950 flex items-center justify-center overflow-hidden">

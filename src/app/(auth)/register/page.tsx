@@ -41,7 +41,7 @@ export default function RegisterPage() {
           Create Account
         </h1>
         <p className="text-secondary-600 text-base">
-          Join the future of secure property rental
+          Kelola Contract, Inspection, dan Escrow sewa Anda dari satu akun.
         </p>
       </div>
 

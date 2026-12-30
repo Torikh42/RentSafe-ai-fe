@@ -126,7 +126,7 @@ export function OverviewContent({
           : b.status === 'approved'
             ? 'Booking Approved by Landlord'
             : `Booking ${b.status}`,
-      detail: `${b.property?.name || 'Property'} — ${b.tenant?.name || 'Tenant'} requested period ${new Date(b.startDate).toLocaleDateString()} - ${new Date(b.endDate).toLocaleDateString()}`,
+      detail: `${b.property?.name || 'Property'} | ${b.tenant?.name || 'Tenant'} requested period ${new Date(b.startDate).toLocaleDateString()} - ${new Date(b.endDate).toLocaleDateString()}`,
       time: new Date(b.createdAt),
       color:
         b.status === 'approved'
@@ -140,7 +140,7 @@ export function OverviewContent({
         c.status === 'active'
           ? 'AI Contract Signed & Active'
           : 'Contract Draft Generated',
-      detail: `${c.property?.name || 'Property'} — status: ${c.status.replace('_', ' ')}`,
+      detail: `${c.property?.name || 'Property'} | status: ${c.status.replace('_', ' ')}`,
       time: new Date(c.createdAt),
       color: c.status === 'active' ? 'bg-success-500' : 'bg-primary-500',
     })),

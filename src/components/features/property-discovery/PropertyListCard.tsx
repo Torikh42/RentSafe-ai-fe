@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { MapPin, BadgeDollarSign, Heart } from 'lucide-react';
+import { MapPin, BadgeDollarSign } from 'lucide-react';
 import type { Property } from '@/types/property';
 
 interface PropertyListCardProps {
@@ -32,14 +32,11 @@ export function PropertyListCard({
       />
 
       <div className="flex flex-col flex-1 p-5">
-        {/* Header with badge */}
-        <div className="flex items-start justify-between gap-3 mb-4">
+        {/* Header */}
+        <div className="mb-4">
           <h3 className="font-bold text-primary-900 text-lg leading-tight line-clamp-2 font-display">
             {property.name}
           </h3>
-          <button className="flex-shrink-0 p-2 rounded-lg hover:bg-primary-50 transition-colors text-secondary-400 hover:text-accent-500">
-            <Heart className="w-5 h-5" />
-          </button>
         </div>
 
         {/* Details */}
@@ -56,7 +53,7 @@ export function PropertyListCard({
             <span className="text-lg font-black text-primary-900 tracking-tight">
               Rp {property.price.toLocaleString('id-ID')}
             </span>
-            <span className="text-secondary-400 text-xs font-medium">
+            <span className="text-secondary-600 text-xs font-medium">
               / month
             </span>
           </div>
@@ -74,21 +71,19 @@ export function PropertyListCard({
           <div className="flex items-center gap-2">
             <div
               className={`h-2 w-2 rounded-full ${
-                property.available
-                  ? 'bg-success-500 animate-pulse motion-reduce:animate-none'
-                  : 'bg-secondary-300'
+                property.available ? 'bg-success-500' : 'bg-secondary-300'
               }`}
             />
-            <span className="text-xs font-medium text-secondary-500">
+            <span className="text-xs font-medium text-secondary-600">
               {property.available ? 'Available' : 'Occupied'}
             </span>
           </div>
 
           <Link
             href={`/properties/${property.id}`}
-            className="ml-auto px-4 py-2 rounded-lg text-xs font-bold text-accent-500 hover:text-white hover:bg-accent-500/10 transition-all duration-200"
+            className="ml-auto inline-flex min-h-11 items-center px-4 py-2 rounded-lg text-xs font-bold text-accent-700 hover:text-white hover:bg-accent-700 transition-colors duration-200"
           >
-            View Details →
+            View Details
           </Link>
         </div>
       </div>

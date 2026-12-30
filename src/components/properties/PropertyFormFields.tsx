@@ -36,7 +36,7 @@ export function PropertyFormFields({
           required
           value={formData.name}
           onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-          placeholder="e.g. Cyberpunk Loft 2077"
+          placeholder="Contoh: Kos Melati Kemang Tipe A"
           className="bg-primary-50/30 border-primary-100 text-primary-900 focus-visible:ring-primary-500 h-12 rounded-xl"
         />
       </div>
@@ -55,7 +55,7 @@ export function PropertyFormFields({
           onChange={(e) =>
             setFormData({ ...formData, address: e.target.value })
           }
-          placeholder="e.g. 123 Neon Ave, Sector 4"
+          placeholder="Contoh: Jl. Kemang Raya No. 12, Jakarta Selatan"
           className="bg-primary-50/30 border-primary-100 text-primary-900 focus-visible:ring-primary-500 h-12 rounded-xl"
         />
       </div>
@@ -79,7 +79,7 @@ export function PropertyFormFields({
               price: parseInt(e.target.value) || 0,
             })
           }
-          placeholder="5000000"
+          placeholder="2500000"
           className="bg-primary-50/30 border-primary-100 text-primary-900 focus-visible:ring-primary-500 h-12 rounded-xl"
         />
       </div>
@@ -97,7 +97,7 @@ export function PropertyFormFields({
           onChange={(e) =>
             setFormData({ ...formData, description: e.target.value })
           }
-          placeholder="Detailed description of the property..."
+          placeholder="Tuliskan fasilitas kamar, luas, aturan kos, dan akses transportasi terdekat"
           className="flex min-h-[100px] w-full rounded-xl border border-primary-100 bg-primary-50/30 px-3 py-2 text-sm text-primary-900 shadow-sm placeholder:text-secondary-400 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-500 disabled:cursor-not-allowed disabled:opacity-50"
         />
       </div>

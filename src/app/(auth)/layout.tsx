@@ -43,8 +43,8 @@ export default function AuthLayout({
               <span className="font-bold text-xl leading-tight tracking-tight text-white">
                 RentSafe <span className="text-accent-500">AI</span>
               </span>
-              <span className="text-[10px] uppercase tracking-[0.2em] text-primary-300 font-semibold">
-                Security Protocol
+              <span className="text-[10px] uppercase tracking-[0.2em] text-primary-200 font-semibold">
+                Platform Sewa Aman
               </span>
             </div>
           </Link>
@@ -54,18 +54,18 @@ export default function AuthLayout({
         <div className="absolute bottom-0 left-0 z-20 p-12 w-full">
           <div className="max-w-md animate-slide-up motion-reduce:animate-none">
             <div className="flex items-center gap-2 mb-4">
-              <span className="h-px w-8 bg-accent-500 shadow-[0_0_8px_var(--color-accent-500)]" />
-              <span className="text-[10px] font-bold uppercase tracking-widest text-accent-500">
-                AI Powered Assurance
+              <span className="h-px w-8 bg-accent-500" aria-hidden="true" />
+              <span className="text-[11px] font-bold uppercase tracking-widest text-accent-400">
+                Perlindungan Deposit
               </span>
             </div>
-            <h2 className="text-4xl font-display font-medium text-white leading-tight mb-4 drop-shadow-lg">
-              Protecting your assets with <br />
-              <span className="italic text-accent-500">AI Intelligence.</span>
+            <h2 className="text-4xl font-display font-medium text-white leading-tight mb-4">
+              Sewa properti dengan <br />
+              <span className="italic text-accent-400">bukti jelas.</span>
             </h2>
-            <p className="text-primary-100 text-sm leading-relaxed font-medium max-w-sm drop-shadow">
-              Join thousands of landlords and tenants using our Smart Escrow and
-              Gemini Vision technology to eliminate rental disputes.
+            <p className="text-primary-100 text-sm leading-relaxed font-medium max-w-sm">
+              Kelola Contract KUHPerdata, dokumentasi Inspection visual, Escrow
+              Midtrans, dan penyelesaian Dispute dalam satu alur transparan.
             </p>
           </div>
         </div>

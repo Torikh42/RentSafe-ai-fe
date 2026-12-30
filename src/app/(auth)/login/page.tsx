@@ -11,7 +11,7 @@ import { useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 
 /**
- * Login page — /login
+ * Login page: /login
  * Layout (split screen) is handled by src/app/(auth)/layout.tsx
  */
 export default function LoginPage() {

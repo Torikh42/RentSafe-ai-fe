@@ -1,4 +1,5 @@
 import { FormEvent } from 'react';
+import { ArrowRight, Scale, ShieldCheck } from 'lucide-react';
 
 interface BookingFormProps {
   startDate: string;
@@ -59,13 +60,13 @@ export function BookingForm({
             <div className="space-y-2">
               <label
                 htmlFor="startDate"
-                className="block font-mono text-[11px] font-semibold uppercase text-secondary-500"
+                className="block font-mono text-[11px] font-semibold uppercase text-secondary-600"
               >
                 Tanggal Mulai
               </label>
               <input
                 id="startDate"
-                className="w-full h-12 bg-secondary-50 border border-secondary-300 rounded-lg px-4 font-mono text-sm text-primary-900 focus:ring-2 focus:ring-accent-500 outline-none transition-all"
+                className="w-full h-12 bg-secondary-50 border border-secondary-300 rounded-lg px-4 font-mono text-sm text-primary-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-1 transition-colors"
                 type="date"
                 value={startDate}
                 onChange={(e) => setStartDate(e.target.value)}
@@ -75,13 +76,13 @@ export function BookingForm({
             <div className="space-y-2">
               <label
                 htmlFor="endDate"
-                className="block font-mono text-[11px] font-semibold uppercase text-secondary-500"
+                className="block font-mono text-[11px] font-semibold uppercase text-secondary-600"
               >
                 Tanggal Berakhir
               </label>
               <input
                 id="endDate"
-                className="w-full h-12 bg-secondary-50 border border-secondary-300 rounded-lg px-4 font-mono text-sm text-primary-900 focus:ring-2 focus:ring-accent-500 outline-none transition-all"
+                className="w-full h-12 bg-secondary-50 border border-secondary-300 rounded-lg px-4 font-mono text-sm text-primary-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-1 transition-colors"
                 type="date"
                 value={endDate}
                 onChange={(e) => setEndDate(e.target.value)}
@@ -112,7 +113,7 @@ export function BookingForm({
               <span className="font-sans text-sm font-bold text-primary-900">
                 Total Pembayaran Awal
               </span>
-              <span className="font-mono text-lg text-accent-500 font-extrabold">
+              <span className="font-mono text-lg text-accent-700 font-extrabold">
                 Rp {totalInitialPayment.toLocaleString('id-ID')}
               </span>
             </div>
@@ -121,33 +122,39 @@ export function BookingForm({
 
         {/* Policy Badges */}
         <div className="grid grid-cols-2 gap-3 mb-6">
-          <div className="flex items-center gap-2 p-3 bg-accent-50 rounded-lg border border-accent-100">
-            <span className="text-accent-600 text-[20px]">⚖️</span>
+          <div className="flex items-center gap-2 p-3 bg-accent-50 rounded-lg border border-accent-200">
+            <Scale
+              className="h-5 w-5 shrink-0 text-accent-700"
+              aria-hidden="true"
+            />
             <span className="text-[11px] font-bold text-accent-800 leading-tight">
-              AI-Generated Contract
+              Kontrak KUHPerdata
             </span>
           </div>
           <div className="flex items-center gap-2 p-3 bg-primary-50 rounded-lg border border-primary-100">
-            <span className="text-primary-600 text-[20px]">🛡️</span>
-            <span className="text-[11px] font-bold text-primary-800 leading-tight">
-              Smart Escrow Protection
+            <ShieldCheck
+              className="h-5 w-5 shrink-0 text-primary-500"
+              aria-hidden="true"
+            />
+            <span className="text-[11px] font-bold text-primary-700 leading-tight">
+              Escrow Midtrans
             </span>
           </div>
         </div>
 
-        <p className="text-center font-sans text-xs text-secondary-500 mb-6 px-2">
-          Dengan menekan tombol di bawah, Anda menyetujui pemeriksaan latar
-          belakang otomatis oleh RentSafe AI.
+        <p className="text-center font-sans text-xs text-secondary-600 mb-6 px-2">
+          Dengan menekan tombol di bawah, permohonan Booking Anda akan
+          diteruskan ke Landlord untuk ditinjau.
         </p>
 
         {/* Primary CTA */}
         <button
           type="submit"
           disabled={isSubmitting}
-          className="w-full h-14 bg-accent-500 disabled:bg-secondary-300 text-white font-bold text-base rounded-xl flex items-center justify-center gap-2 shadow-lg shadow-accent-500/20 transition-transform active:scale-[0.98]"
+          className="w-full h-14 bg-accent-500 hover:bg-accent-400 disabled:bg-secondary-300 text-primary-900 font-bold text-base rounded-xl flex items-center justify-center gap-2 shadow-sm transition-colors"
         >
           {isSubmitting ? 'Mengirim permohonan...' : 'Kirim Permohonan Sewa'}
-          <span>➔</span>
+          <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </button>
       </form>
     </section>

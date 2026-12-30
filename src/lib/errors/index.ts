@@ -89,6 +89,10 @@ export class ApiError extends Error {
   }
 }
 
+export function isAbortError(cause: unknown): boolean {
+  return cause instanceof Error && cause.name === 'AbortError';
+}
+
 export class ApiTransportError extends Error {
   constructor(
     message = 'Network request failed. Check your connection and try again.'

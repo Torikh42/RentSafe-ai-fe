@@ -13,6 +13,7 @@ import type { Property, CreatePropertyInput } from '@/types/property';
 import { PropertiesFilter } from '@/components/features/properties/PropertiesFilter';
 import { PropertiesGrid } from '@/components/features/properties/PropertiesGrid';
 import { PropertyFormModal } from '@/components/properties/property-form';
+import { getApiErrorMessage } from '@/lib/api-error';
 import { Button } from '@/components/ui/button';
 
 export default function LandlordPropertiesPage() {
@@ -65,9 +66,7 @@ export default function LandlordPropertiesPage() {
       await deleteMutation.mutateAsync(pendingDeleteId);
       setPendingDeleteId(null);
     } catch (err) {
-      setActionError(
-        err instanceof Error ? err.message : 'Failed to delete property'
-      );
+      setActionError(getApiErrorMessage(err));
     }
   };
 
@@ -81,9 +80,7 @@ export default function LandlordPropertiesPage() {
       }
       setIsModalOpen(false);
     } catch (error) {
-      setActionError(
-        error instanceof Error ? error.message : 'Failed to save property'
-      );
+      setActionError(getApiErrorMessage(error));
     }
   };
 

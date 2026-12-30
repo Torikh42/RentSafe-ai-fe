@@ -1,10 +1,9 @@
 'use client';
 
-import { useSession } from '@/lib/auth-client';
+import { useEffect, useRef, useState, Suspense } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
-import { useEffect, Suspense } from 'react';
+import { useQueryClient } from '@tanstack/react-query';
 import {
-  Loader2,
   Building2,
   LayoutDashboard,
   Calendar,
@@ -12,11 +11,18 @@ import {
   CreditCard,
   Scale,
 } from 'lucide-react';
-import { signOut } from '@/lib/auth-client';
 import { motion, AnimatePresence } from 'framer-motion';
+import { signOut, useSession } from '@/lib/auth-client';
+import {
+  decideDashboardAccess,
+  isTransientSessionError,
+} from '@/lib/auth/access-guard';
+import { setObservabilityUser } from '@/lib/observability/error-reporter';
 import { useHydrated } from '@/hooks/use-hydrated';
 import { Sidebar } from '@/components/layout/Sidebar';
 import { MobileTopbar } from '@/components/layout/MobileTopbar';
+import { AuthLoadingShell } from '@/components/layout/AuthLoadingShell';
+import { SessionErrorFallback } from '@/components/layout/SessionErrorFallback';
 
 interface NavItem {
   label: string;
@@ -69,41 +75,76 @@ export default function DashboardGroupLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const { data: session, isPending } = useSession();
+  const { data: session, isPending, error, refetch } = useSession();
+  const queryClient = useQueryClient();
   const router = useRouter();
   const pathname = usePathname();
   const mounted = useHydrated();
+  const [reverifiedError, setReverifiedError] = useState<unknown>(null);
+  const reverifyStartedForRef = useRef<unknown>(null);
+
+  const hasTransientError = Boolean(
+    error && !session && isTransientSessionError(error)
+  );
+  const reverified = hasTransientError && reverifiedError === error;
+  const decision = decideDashboardAccess({
+    isPending: !mounted || isPending,
+    session,
+    pathname,
+    hasTransientError,
+    reverified,
+  });
+  const redirectTo = decision.action === 'redirect' ? decision.to : null;
 
   useEffect(() => {
-    if (mounted && !isPending && !session) {
-      router.push('/login');
+    if (session) {
+      reverifyStartedForRef.current = null;
+      return;
     }
-  }, [session, isPending, mounted, router]);
+
+    if (
+      decision.action === 'reverify' &&
+      reverifyStartedForRef.current !== error
+    ) {
+      const currentError = error;
+      reverifyStartedForRef.current = currentError;
+      void Promise.resolve(refetch()).finally(() =>
+        setReverifiedError(currentError)
+      );
+      return;
+    }
+
+    if (redirectTo) {
+      router.replace(redirectTo);
+    }
+  }, [decision.action, redirectTo, session, error, refetch, router]);
+
+  const handleRetrySession = () => {
+    reverifyStartedForRef.current = null;
+    setReverifiedError(null);
+    void refetch();
+  };
 
   const handleSignOut = async () => {
     await signOut();
+    queryClient.clear();
+    setObservabilityUser(null);
     router.push('/');
   };
 
-  if (!mounted || isPending) {
-    return (
-      <div className="flex min-h-screen items-center justify-center bg-white">
-        <div className="flex flex-col items-center gap-4">
-          <div className="relative h-14 w-14 flex items-center justify-center">
-            <div className="absolute inset-0 rounded-full bg-accent-500/20 animate-ping" />
-            <Loader2 className="h-7 w-7 animate-spin text-accent-500" />
-          </div>
-          <p className="text-sm text-primary-500 tracking-widest uppercase font-medium animate-pulse">
-            Authenticating
-          </p>
-        </div>
-      </div>
-    );
+  if (decision.action === 'loading' || decision.action === 'reverify') {
+    return <AuthLoadingShell />;
   }
 
-  if (!session) return null;
+  if (decision.action === 'error') {
+    return <SessionErrorFallback onRetry={handleRetrySession} />;
+  }
 
-  const userRole = (session.user as { role?: string }).role ?? 'tenant';
+  if (decision.action === 'redirect' || !session) {
+    return null;
+  }
+
+  const userRole = decision.role;
   const visibleNav = NAV_ITEMS.filter((item) => item.roles.includes(userRole));
   const firstName = session.user.name?.split(' ')[0] ?? 'User';
   const roleLabel = userRole.charAt(0).toUpperCase() + userRole.slice(1);
@@ -137,7 +178,6 @@ export default function DashboardGroupLayout({
           />
         </Suspense>
 
-        {/* Page content */}
         <AnimatePresence mode="wait">
           <motion.main
             key={pathname}
@@ -147,7 +187,6 @@ export default function DashboardGroupLayout({
             transition={{ duration: 0.3, ease: [0.23, 1, 0.32, 1] }}
             className="flex-1 p-6 lg:p-12"
           >
-            {/* Background mesh for content area */}
             <div className="fixed inset-0 pointer-events-none z-[-1] overflow-hidden opacity-30">
               <div className="absolute top-[-10%] right-[-10%] w-[50%] h-[50%] rounded-full bg-accent-500/10 blur-[120px]" />
               <div className="absolute bottom-[-10%] left-[-10%] w-[50%] h-[50%] rounded-full bg-primary-500/10 blur-[120px]" />

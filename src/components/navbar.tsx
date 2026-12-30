@@ -1,7 +1,9 @@
 'use client';
 
 import Link from 'next/link';
+import { useQueryClient } from '@tanstack/react-query';
 import { useSession, signOut } from '@/lib/auth-client';
+import { setObservabilityUser } from '@/lib/observability/error-reporter';
 import { useRouter } from 'next/navigation';
 import { Menu, X } from 'lucide-react';
 import { AnimatePresence } from 'framer-motion';
@@ -11,12 +13,15 @@ import { MobileMenuOverlay } from './navbar/MobileMenuOverlay';
 
 export function Navbar() {
   const { data: session } = useSession();
+  const queryClient = useQueryClient();
   const router = useRouter();
   const isMobileMenuOpen = useUiStore((state) => state.isMobileMenuOpen);
   const setMobileMenuOpen = useUiStore((state) => state.setMobileMenuOpen);
 
   const handleSignOut = async () => {
     await signOut();
+    queryClient.clear();
+    setObservabilityUser(null);
     router.push('/');
     setMobileMenuOpen(false);
   };

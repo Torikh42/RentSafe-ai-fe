@@ -1,13 +1,24 @@
 'use client';
 
 import { use } from 'react';
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { useSession } from '@/lib/auth-client';
 import { useContractDetail } from '@/hooks/queries/use-contracts';
 import { usePropertyDetail } from '@/hooks/use-property-discovery';
 import { getApiErrorMessage } from '@/lib/api-error';
-import { PaymentCheckout } from '@/components/features/escrows/PaymentCheckout';
 import type { Contract } from '@/types/contract';
+
+const PaymentCheckout = dynamic(
+  () =>
+    import('@/components/features/escrows/PaymentCheckout').then(
+      (mod) => mod.PaymentCheckout
+    ),
+  {
+    ssr: false,
+    loading: () => <PayContractLoading />,
+  }
+);
 
 interface PayContractPageProps {
   params: Promise<{ id: string }>;

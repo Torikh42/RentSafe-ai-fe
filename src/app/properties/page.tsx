@@ -4,6 +4,7 @@ import type {
   ListPropertiesResponse,
   SearchPropertiesResponse,
 } from '@/lib/api/types.gen';
+import { hasActiveDiscoveryFilters } from '@/lib/property-discovery-query';
 import { PropertyDiscoveryClient } from '@/components/features/property-discovery/PropertyDiscoveryClient';
 
 interface PropertiesListingPageProps {
@@ -21,7 +22,9 @@ function parseNumberParam(
 function parseBoolParam(
   value: string | string[] | undefined
 ): boolean | undefined {
-  return typeof value === 'string' ? value === 'true' : undefined;
+  if (value === 'true') return true;
+  if (value === 'false') return false;
+  return undefined;
 }
 
 export default async function PropertiesListingPage({
@@ -31,42 +34,40 @@ export default async function PropertiesListingPage({
   const query = typeof params.q === 'string' ? params.q : '';
   const minPrice = parseNumberParam(params.minPrice);
   const maxPrice = parseNumberParam(params.maxPrice);
-  const availableStr =
-    typeof params.available === 'string' ? params.available : undefined;
-  const hasFilters = Boolean(
-    query || minPrice !== undefined || maxPrice !== undefined || availableStr
-  );
+  const available = parseBoolParam(params.available);
+  const hasFilters = hasActiveDiscoveryFilters({
+    query,
+    minPrice,
+    maxPrice,
+    available,
+  });
 
-  let initialData: ListPropertiesResponse | SearchPropertiesResponse;
-  try {
-    initialData = hasFilters
+  const initialData: ListPropertiesResponse | SearchPropertiesResponse =
+    hasFilters
       ? (
           await searchProperties({
             query: {
               q: query || undefined,
               minPrice,
               maxPrice,
-              available: availableStr,
+              available:
+                available !== undefined ? String(available) : undefined,
               limit: 12,
             },
           })
         ).data
       : (await listProperties({ query: { limit: 12 } })).data;
-  } catch {
-    initialData = {
-      message: 'Error',
-      data: [],
-      pagination: { limit: 12, hasNext: false },
-    };
-  }
+
+  const filterKey = `${query}|${minPrice ?? ''}|${maxPrice ?? ''}|${available ?? ''}`;
 
   return (
     <PropertyDiscoveryClient
+      key={filterKey}
       initialData={initialData}
       initialSearch={query}
       initialMinPrice={minPrice}
       initialMaxPrice={maxPrice}
-      initialAvailable={parseBoolParam(params.available)}
+      initialAvailable={available}
     />
   );
 }

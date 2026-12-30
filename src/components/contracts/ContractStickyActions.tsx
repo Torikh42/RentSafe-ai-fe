@@ -1,3 +1,5 @@
+import Link from 'next/link';
+
 interface ContractStickyActionsProps {
   status: string;
   signedByTenant: boolean;
@@ -26,11 +28,11 @@ export function ContractStickyActions({
   onSign,
 }: ContractStickyActionsProps) {
   return (
-    <footer className="fixed bottom-0 left-0 right-0 lg:left-72 z-40 bg-white/95 backdrop-blur-md border-t border-secondary-200 px-6 py-4 shadow-lg">
+    <footer className="fixed bottom-0 left-0 right-0 lg:left-72 z-40 bg-white border-t border-secondary-200 px-6 py-4 shadow-lg">
       <div className="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <div
-            className={`w-3 h-3 rounded-full ${status === 'active' ? 'bg-green-500' : 'bg-accent-500 animate-pulse'}`}
+            className={`w-3 h-3 rounded-full ${status === 'active' ? 'bg-green-500' : 'bg-accent-500 animate-pulse motion-reduce:animate-none'}`}
           />
           <div className="text-sm">
             {status === 'active' ? (
@@ -83,12 +85,12 @@ export function ContractStickyActions({
               )}
             </button>
           ) : status === 'pending_payment' && !isUserLandlord ? (
-            <a
+            <Link
               href={`/contracts/${contractId}/pay`}
               className="w-full sm:w-auto px-8 py-3.5 bg-primary-600 text-white rounded-xl font-bold text-sm shadow-md hover:bg-primary-700 transition-colors flex items-center justify-center gap-2"
             >
               <span>💳</span> Bayar Sekarang
-            </a>
+            </Link>
           ) : hasUserSigned ? (
             <div className="px-6 py-3 bg-secondary-100 text-secondary-600 font-bold text-sm rounded-xl">
               Telah Anda Tandatangani ✓

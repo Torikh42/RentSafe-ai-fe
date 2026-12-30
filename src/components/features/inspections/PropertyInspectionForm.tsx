@@ -147,8 +147,8 @@ export function PropertyInspectionForm({
             className="flex min-h-[500px] flex-col items-center justify-center rounded-2xl border border-border bg-surface p-12 text-center shadow-sm"
           >
             <div className="relative mb-10 flex h-24 w-24 items-center justify-center">
-              <div className="absolute inset-0 animate-ping rounded-full border-2 border-accent-500/30" />
-              <div className="absolute inset-2 animate-pulse rounded-full bg-accent-500/20" />
+              <div className="absolute inset-0 animate-ping motion-reduce:animate-none rounded-full border-2 border-accent-500/30" />
+              <div className="absolute inset-2 animate-pulse motion-reduce:animate-none rounded-full bg-accent-500/20" />
               <Loader2 className="relative h-10 w-10 animate-spin text-accent-500" />
             </div>
             <h2 className="font-display text-3xl font-semibold text-foreground">

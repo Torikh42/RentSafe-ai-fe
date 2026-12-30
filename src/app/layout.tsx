@@ -23,8 +23,18 @@ const spaceGrotesk = Space_Grotesk({
   variable: '--font-mono',
 });
 
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_URL
+    ? `https://${process.env.VERCEL_URL}`
+    : 'https://rentsafe.ai');
+
 export const metadata: Metadata = {
-  title: 'RentSafe AI — Safe Property Rental Platform',
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: 'RentSafe AI | Safe Property Rental Platform',
+    template: '%s | RentSafe AI',
+  },
   description:
     'AI-powered platform untuk menyelesaikan sengketa sewa kos-kosan & apartemen di Indonesia. Smart contracts, AI inspection, dan escrow system.',
   keywords: [

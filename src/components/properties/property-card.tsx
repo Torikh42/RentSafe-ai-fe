@@ -34,7 +34,7 @@ export function PropertyCard({
               src={property.image}
               alt={property.name}
               fill
-              unoptimized
+              sizes="64px"
               className="size-full object-cover grayscale transition-all duration-300 group-hover:grayscale-0"
             />
           ) : (

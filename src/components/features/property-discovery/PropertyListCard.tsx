@@ -75,7 +75,7 @@ export function PropertyListCard({
             <div
               className={`h-2 w-2 rounded-full ${
                 property.available
-                  ? 'bg-success-500 animate-pulse'
+                  ? 'bg-success-500 animate-pulse motion-reduce:animate-none'
                   : 'bg-secondary-300'
               }`}
             />

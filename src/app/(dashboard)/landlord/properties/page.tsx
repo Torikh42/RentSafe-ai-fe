@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import dynamic from 'next/dynamic';
 import { useSearchParams } from 'next/navigation';
 import { Plus } from 'lucide-react';
 import {
@@ -12,9 +13,28 @@ import {
 import type { Property, CreatePropertyInput } from '@/types/property';
 import { PropertiesFilter } from '@/components/features/properties/PropertiesFilter';
 import { PropertiesGrid } from '@/components/features/properties/PropertiesGrid';
-import { PropertyFormModal } from '@/components/properties/property-form';
 import { getApiErrorMessage } from '@/lib/api-error';
 import { Button } from '@/components/ui/button';
+
+const PropertyFormModal = dynamic(
+  () =>
+    import('@/components/properties/property-form').then(
+      (mod) => mod.PropertyFormModal
+    ),
+  {
+    ssr: false,
+    loading: () => (
+      <output
+        aria-live="polite"
+        className="fixed inset-0 z-50 flex items-center justify-center bg-black/40"
+      >
+        <div className="rounded-xl border border-primary-100 bg-white px-6 py-4 font-mono text-xs font-semibold uppercase tracking-widest text-primary-900 shadow-sm">
+          Loading property form...
+        </div>
+      </output>
+    ),
+  }
+);
 
 export default function LandlordPropertiesPage() {
   const searchParams = useSearchParams();
@@ -169,13 +189,15 @@ export default function LandlordPropertiesPage() {
       </div>
 
       {/* Property Create/Edit Modal */}
-      <PropertyFormModal
-        isOpen={isModalOpen}
-        onClose={() => setIsModalOpen(false)}
-        onSubmit={handleSubmit}
-        initialData={editingProperty}
-        isLoading={isMutating}
-      />
+      {isModalOpen && (
+        <PropertyFormModal
+          isOpen={isModalOpen}
+          onClose={() => setIsModalOpen(false)}
+          onSubmit={handleSubmit}
+          initialData={editingProperty}
+          isLoading={isMutating}
+        />
+      )}
     </div>
   );
 }

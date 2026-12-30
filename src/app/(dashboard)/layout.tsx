@@ -11,7 +11,6 @@ import {
   CreditCard,
   Scale,
 } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { signOut, useSession } from '@/lib/auth-client';
 import {
   decideDashboardAccess,
@@ -178,23 +177,12 @@ export default function DashboardGroupLayout({
           />
         </Suspense>
 
-        <AnimatePresence mode="wait">
-          <motion.main
-            key={pathname}
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.3, ease: [0.23, 1, 0.32, 1] }}
-            className="flex-1 p-6 lg:p-12"
-          >
-            <div className="fixed inset-0 pointer-events-none z-[-1] overflow-hidden opacity-30">
-              <div className="absolute top-[-10%] right-[-10%] w-[50%] h-[50%] rounded-full bg-accent-500/10 blur-[120px]" />
-              <div className="absolute bottom-[-10%] left-[-10%] w-[50%] h-[50%] rounded-full bg-primary-500/10 blur-[120px]" />
-            </div>
-
-            {children}
-          </motion.main>
-        </AnimatePresence>
+        <main
+          key={pathname}
+          className="flex-1 p-6 lg:p-12 animate-in fade-in duration-200 motion-reduce:animate-none"
+        >
+          {children}
+        </main>
       </div>
     </div>
   );

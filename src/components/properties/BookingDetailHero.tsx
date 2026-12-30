@@ -18,7 +18,8 @@ export function BookingDetailHero({ property }: BookingDetailHeroProps) {
           src={property.image}
           alt={property.name}
           fill
-          unoptimized
+          preload
+          sizes="100vw"
         />
       ) : (
         <div className="flex h-full w-full items-center justify-center font-mono text-xs text-secondary-400">

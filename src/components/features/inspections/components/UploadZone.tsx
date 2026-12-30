@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import { UploadCloud, X } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { useObjectUrls } from '@/hooks/use-object-urls';
 
 interface UploadZoneProps {
   files: File[];
@@ -13,6 +13,8 @@ export function UploadZone({
   onFileChange,
   onRemoveFile,
 }: UploadZoneProps) {
+  const previews = useObjectUrls(files);
+
   return (
     <div className="flex flex-col gap-4">
       <div className="group relative flex min-h-[140px] w-full cursor-pointer flex-col items-center justify-center overflow-hidden rounded-2xl border-2 border-dashed border-primary-100 bg-primary-50/20 hover:border-accent-500/50 hover:bg-primary-50/50 transition-all duration-300">
@@ -21,12 +23,13 @@ export function UploadZone({
           multiple
           accept="image/*"
           onChange={onFileChange}
+          aria-label="Upload property photos"
           className="absolute inset-0 z-10 cursor-pointer opacity-0"
         />
 
         <div className="pointer-events-none flex flex-col items-center text-center z-20 p-4">
           <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-white text-primary-600 group-hover:scale-110 group-hover:bg-accent-500 group-hover:text-white transition-all duration-500 shadow-sm border border-primary-100">
-            <UploadCloud className="h-6 w-6" />
+            <UploadCloud className="h-6 w-6" aria-hidden="true" />
           </div>
           <h3 className="text-sm font-bold text-primary-900">
             Upload Property Photos
@@ -37,31 +40,31 @@ export function UploadZone({
         </div>
       </div>
 
-      {files.length > 0 && (
+      {previews.length > 0 && (
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-          {files.map((file, i) => (
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              key={`${file.name}-${file.size}-${file.lastModified}`}
-              className="group relative aspect-square overflow-hidden rounded-xl border border-border bg-surface"
+          {previews.map((entry, i) => (
+            <div
+              key={entry.key}
+              className="group relative aspect-square overflow-hidden rounded-xl border border-border bg-surface animate-in fade-in zoom-in-95 duration-200 motion-reduce:animate-none"
             >
               <Image
-                src={URL.createObjectURL(file)}
-                alt={`preview ${i}`}
+                src={entry.url}
+                alt={`Preview of ${entry.file.name}`}
                 fill
                 unoptimized
+                sizes="(min-width: 640px) 25vw, 50vw"
                 className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-black/40 opacity-0 transition-opacity group-hover:opacity-100" />
               <button
                 type="button"
                 onClick={() => onRemoveFile(i)}
-                className="absolute right-2 top-2 flex h-7 w-7 items-center justify-center rounded-full bg-white/20 text-white backdrop-blur-md opacity-0 transition-all hover:bg-error-500 group-hover:opacity-100"
+                aria-label={`Remove ${entry.file.name}`}
+                className="absolute right-2 top-2 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-black/70 text-white opacity-100 transition-opacity hover:bg-error-500 focus-visible:opacity-100 md:opacity-0 md:group-hover:opacity-100"
               >
-                <X className="h-4 w-4" />
+                <X className="h-4 w-4" aria-hidden="true" />
               </button>
-            </motion.div>
+            </div>
           ))}
         </div>
       )}

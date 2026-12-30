@@ -1,17 +1,35 @@
 'use client';
 
 import '@/lib/api-config';
-import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
+import {
+  useInfiniteQuery,
+  useQuery,
+  type InfiniteData,
+} from '@tanstack/react-query';
 import {
   getPropertyDetail,
   getPropertyInspections,
   listProperties,
   searchProperties,
 } from '@/lib/api/sdk.gen';
+import type {
+  ListPropertiesResponse,
+  SearchPropertiesResponse,
+} from '@/lib/api/types.gen';
+import { hasActiveDiscoveryFilters } from '@/lib/property-discovery-query';
 import { queryKeys } from '@/lib/query-keys';
 import type { InspectionResponse } from '@/types/inspection';
 
-export function usePropertiesList(limit: number = 12) {
+interface InfiniteQueryHydrationOptions<TPage> {
+  enabled?: boolean;
+  initialData?: InfiniteData<TPage, string | undefined>;
+  initialDataUpdatedAt?: number;
+}
+
+export function usePropertiesList(
+  limit: number = 12,
+  options?: InfiniteQueryHydrationOptions<ListPropertiesResponse>
+) {
   return useInfiniteQuery({
     queryKey: queryKeys.properties.list(limit),
     queryFn: async ({ pageParam }) => {
@@ -25,6 +43,9 @@ export function usePropertiesList(limit: number = 12) {
     },
     getNextPageParam: (lastPage) => lastPage.pagination.nextCursor ?? undefined,
     initialPageParam: undefined as string | undefined,
+    enabled: options?.enabled ?? true,
+    initialData: options?.initialData,
+    initialDataUpdatedAt: options?.initialDataUpdatedAt,
     staleTime: 5 * 60 * 1000,
   });
 }
@@ -51,8 +72,16 @@ export function usePropertyDetail(id: string | null) {
 export function usePropertySearch(
   query: string,
   filters?: { minPrice?: number; maxPrice?: number; available?: boolean },
-  limit: number = 12
+  limit: number = 12,
+  options?: InfiniteQueryHydrationOptions<SearchPropertiesResponse>
 ) {
+  const hasFilters = hasActiveDiscoveryFilters({
+    query,
+    minPrice: filters?.minPrice,
+    maxPrice: filters?.maxPrice,
+    available: filters?.available,
+  });
+
   return useInfiniteQuery({
     queryKey: queryKeys.properties.search({
       query,
@@ -79,9 +108,9 @@ export function usePropertySearch(
     },
     getNextPageParam: (lastPage) => lastPage.pagination.nextCursor ?? undefined,
     initialPageParam: undefined as string | undefined,
-    enabled:
-      Boolean(query) ||
-      Boolean(filters && Object.values(filters).some((v) => v !== undefined)),
+    enabled: options?.enabled ?? hasFilters,
+    initialData: options?.initialData,
+    initialDataUpdatedAt: options?.initialDataUpdatedAt,
     staleTime: 5 * 60 * 1000,
   });
 }

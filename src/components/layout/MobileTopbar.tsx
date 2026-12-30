@@ -36,13 +36,14 @@ export function MobileTopbar({
   };
 
   return (
-    <div className="lg:hidden h-16 flex items-center justify-between px-6 border-b border-primary-100 bg-white/80 backdrop-blur-xl sticky top-0 z-20">
+    <div className="lg:hidden h-16 flex items-center justify-between px-6 border-b border-primary-100 bg-white/95 sticky top-0 z-20">
       <Link href="/" className="flex items-center gap-2.5">
         <div className="relative w-7 h-7 rounded-lg bg-white overflow-hidden shadow-md">
           <Image
             src="/images/logo.jpg"
             alt="RentSafe AI"
             fill
+            sizes="28px"
             className="object-cover"
           />
         </div>

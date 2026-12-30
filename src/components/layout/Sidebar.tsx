@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { motion } from 'framer-motion';
 import { User, ChevronRight, Home, LogOut } from 'lucide-react';
 import { useSearchParams } from 'next/navigation';
 
@@ -50,6 +49,7 @@ export function Sidebar({
               src="/images/logo.jpg"
               alt="RentSafe AI Logo"
               fill
+              sizes="36px"
               className="object-cover"
             />
           </div>
@@ -104,9 +104,9 @@ export function Sidebar({
               }`}
             >
               {isActive && (
-                <motion.div
-                  layoutId="activeNavIndicator"
-                  className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-6 bg-accent-500 rounded-r-full shadow-[0_0_12px_rgba(227,139,41,0.5)]"
+                <span
+                  aria-hidden="true"
+                  className="absolute left-0 top-1/2 -translate-y-1/2 w-1 h-6 bg-accent-500 rounded-r-full transition-all duration-200 motion-reduce:transition-none"
                 />
               )}
               <span
@@ -137,8 +137,9 @@ export function Sidebar({
           Back to Home
         </Link>
         <button
+          type="button"
           onClick={onSignOut}
-          className="w-full flex items-center gap-3.5 px-4 py-2.5 rounded-xl text-sm font-semibold text-gray-400 hover:text-error-400 hover:bg-error-500/10 transition-all duration-200"
+          className="w-full flex cursor-pointer items-center gap-3.5 px-4 py-2.5 rounded-xl text-sm font-semibold text-gray-400 hover:text-error-400 hover:bg-error-500/10 transition-all duration-200"
         >
           <LogOut className="w-4 h-4" />
           Sign Out

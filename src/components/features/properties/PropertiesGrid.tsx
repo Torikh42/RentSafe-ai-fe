@@ -37,10 +37,10 @@ export function PropertiesGrid({
     return (
       <div className="flex flex-col items-center justify-center gap-6 py-32">
         <div className="relative">
-          <div className="size-16 animate-pulse rounded-full border-2 border-accent-500/20" />
+          <div className="size-16 animate-pulse motion-reduce:animate-none rounded-full border-2 border-accent-500/20" />
           <div className="absolute inset-0 size-16 animate-spin rounded-full border-t-2 border-accent-500" />
         </div>
-        <p className="animate-pulse font-mono text-[10px] font-medium uppercase tracking-wide text-muted-foreground">
+        <p className="animate-pulse motion-reduce:animate-none font-mono text-[10px] font-medium uppercase tracking-wide text-muted-foreground">
           Synchronizing your assets...
         </p>
       </div>

@@ -49,6 +49,7 @@ export function Sidebar({
               src="/images/logo.jpg"
               alt="RentSafe AI Logo"
               fill
+              sizes="36px"
               className="object-cover"
             />
           </div>

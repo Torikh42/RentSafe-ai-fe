@@ -25,6 +25,7 @@ export function DiscoveryPropertyCard({
             src={property.image}
             alt={property.name}
             fill
+            sizes="(min-width: 768px) 192px, 100vw"
             className="object-cover"
           />
         ) : (

@@ -43,6 +43,7 @@ export function MobileTopbar({
             src="/images/logo.jpg"
             alt="RentSafe AI"
             fill
+            sizes="28px"
             className="object-cover"
           />
         </div>

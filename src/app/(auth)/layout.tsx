@@ -18,8 +18,8 @@ export default function AuthLayout({
             src="/images/auth.png"
             alt="RentSafe AI Security Background"
             fill
+            sizes="(min-width: 1024px) 50vw, 1px"
             className="object-cover opacity-60"
-            priority
           />
           {/* Gradients for text readability */}
           <div className="absolute inset-0 bg-gradient-to-t from-primary-950 via-primary-950/20 to-primary-950/40 z-10" />
@@ -34,6 +34,7 @@ export default function AuthLayout({
                 src="/images/logo.jpg"
                 alt="RentSafe AI Logo"
                 fill
+                sizes="40px"
                 className="object-cover"
               />
             </div>
@@ -80,6 +81,7 @@ export default function AuthLayout({
                   src="/images/logo.jpg"
                   alt="Logo"
                   fill
+                  sizes="40px"
                   className="object-cover"
                 />
               </div>

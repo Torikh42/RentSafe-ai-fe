@@ -3,6 +3,14 @@ import Image from 'next/image';
 import { Footer } from '@/components/footer';
 import { Navbar } from '@/components/navbar';
 
+const TICKER_ITEMS = [
+  'MIDTRANS_ESCROW_ACTIVE',
+  'KUHPERDATA_COMPLIANT',
+  'GEMINI_VISION_v1.5',
+  'AUTO_DISPUTE_RES: 98%',
+  'ZERO_TRUST_SECURITY',
+];
+
 export default function Home() {
   return (
     <div className="flex min-h-screen flex-col bg-secondary-50 font-sans text-primary-900 selection:bg-primary-500 selection:text-white antialiased">
@@ -53,50 +61,31 @@ export default function Home() {
               alt="Meja kayu minimalis dengan smartphone"
               width={1000}
               height={800}
+              sizes="(min-width: 1024px) 58vw, 1px"
               className="h-full w-full object-cover shadow-premium"
-              priority
             />
           </div>
         </section>
 
         {/* Dense Horizontal Ticker */}
         <div className="relative w-full overflow-hidden border-b border-secondary-200 bg-secondary-100 py-2">
-          <div className="flex animate-ticker items-center gap-12 whitespace-nowrap hover:[animation-play-state:paused]">
-            <div className="flex items-center gap-12">
-              <span className="font-mono text-[10px] font-semibold text-secondary-500 uppercase tracking-widest">
-                MIDTRANS_ESCROW_ACTIVE
-              </span>
-              <span className="font-mono text-[10px] font-semibold text-secondary-500 uppercase tracking-widest">
-                KUHPERDATA_COMPLIANT
-              </span>
-              <span className="font-mono text-[10px] font-semibold text-secondary-500 uppercase tracking-widest">
-                GEMINI_VISION_v1.5
-              </span>
-              <span className="font-mono text-[10px] font-semibold text-secondary-500 uppercase tracking-widest">
-                AUTO_DISPUTE_RES: 98%
-              </span>
-              <span className="font-mono text-[10px] font-semibold text-secondary-500 uppercase tracking-widest">
-                ZERO_TRUST_SECURITY
-              </span>
-            </div>
-            {/* Duplicated for seamless loop */}
-            <div className="flex items-center gap-12 pl-12">
-              <span className="font-mono text-[10px] font-semibold text-secondary-500 uppercase tracking-widest">
-                MIDTRANS_ESCROW_ACTIVE
-              </span>
-              <span className="font-mono text-[10px] font-semibold text-secondary-500 uppercase tracking-widest">
-                KUHPERDATA_COMPLIANT
-              </span>
-              <span className="font-mono text-[10px] font-semibold text-secondary-500 uppercase tracking-widest">
-                GEMINI_VISION_v1.5
-              </span>
-              <span className="font-mono text-[10px] font-semibold text-secondary-500 uppercase tracking-widest">
-                AUTO_DISPUTE_RES: 98%
-              </span>
-              <span className="font-mono text-[10px] font-semibold text-secondary-500 uppercase tracking-widest">
-                ZERO_TRUST_SECURITY
-              </span>
-            </div>
+          <div className="flex animate-ticker items-center gap-12 whitespace-nowrap hover:[animation-play-state:paused] motion-reduce:animate-none">
+            {[0, 1].map((copy) => (
+              <div
+                key={copy}
+                aria-hidden={copy === 1 ? 'true' : undefined}
+                className={`flex items-center gap-12 ${copy === 1 ? 'pl-12' : ''}`}
+              >
+                {TICKER_ITEMS.map((item) => (
+                  <span
+                    key={item}
+                    className="font-mono text-[10px] font-semibold text-secondary-500 uppercase tracking-widest"
+                  >
+                    {item}
+                  </span>
+                ))}
+              </div>
+            ))}
           </div>
         </div>
 
@@ -122,6 +111,7 @@ export default function Home() {
                 src="/images/smart_contract_image.png"
                 alt="Digital smart contract pada tablet"
                 fill
+                sizes="(min-width: 1024px) 50vw, 100vw"
                 className="object-cover"
               />
             </div>
@@ -134,6 +124,7 @@ export default function Home() {
                 src="/images/ai_inspection_image.png"
                 alt="Inspeksi properti menggunakan AI kamera"
                 fill
+                sizes="(min-width: 1024px) 50vw, 100vw"
                 className="object-cover"
               />
             </div>

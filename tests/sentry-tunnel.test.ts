@@ -79,7 +79,12 @@ describe('handleSentryTunnelRequest', () => {
     let capturedInit: RequestInit | undefined;
     const mockFetch: typeof fetch = Object.assign(
       async (input: RequestInfo | URL, init?: RequestInit) => {
-        capturedUrl = String(input);
+        capturedUrl =
+          typeof input === 'string'
+            ? input
+            : input instanceof URL
+              ? input.toString()
+              : input.url;
         capturedInit = init;
         return new Response('{"id":"evt-1"}', {
           status: 200,

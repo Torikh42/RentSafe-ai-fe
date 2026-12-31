@@ -10,6 +10,7 @@ const nextConfig: NextConfig = {
 
   // Image configuration
   images: {
+    unoptimized: process.env.NODE_ENV === 'development',
     formats: ['image/webp', 'image/avif'],
     remotePatterns: [
       {

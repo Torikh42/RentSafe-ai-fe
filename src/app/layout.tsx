@@ -8,20 +8,20 @@ import { QueryProvider } from '@/lib/query-provider';
 const inter = Inter({
   subsets: ['latin'],
   display: 'swap',
-  variable: '--font-sans',
+  variable: '--font-inter',
 });
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ['latin'],
   display: 'swap',
-  variable: '--font-heading',
+  variable: '--font-plus-jakarta-sans',
 });
 
 const ibmPlexMono = IBM_Plex_Mono({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700'],
   display: 'swap',
-  variable: '--font-mono',
+  variable: '--font-ibm-plex-mono',
 });
 
 const siteUrl =

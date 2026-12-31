@@ -43,8 +43,9 @@ export function deriveDashboardOverviewState({
     };
   }
 
+  const properties = stats.properties ?? [];
   const hasData =
-    stats.properties.length > 0 ||
+    properties.length > 0 ||
     stats.bookings.length > 0 ||
     stats.contracts.length > 0;
 

@@ -105,4 +105,57 @@ describe('deriveDashboardOverviewState', () => {
       stats: populatedStats,
     });
   });
+
+  it('handles omitted properties safely for empty tenant payloads', () => {
+    const tenantEmptyStats: OverviewStatsData = {
+      bookings: [],
+      contracts: [],
+    };
+
+    expect(
+      deriveDashboardOverviewState({
+        userRole: 'tenant',
+        isSessionPending: false,
+        isStatsLoading: false,
+        isStatsError: false,
+        stats: tenantEmptyStats,
+      })
+    ).toEqual({
+      status: 'empty',
+      title: 'Belum Ada Sewa Aktif',
+      description:
+        'Jelajahi Property yang tersedia untuk mengajukan Booking dan membuat Contract dengan perlindungan Escrow.',
+      actionLabel: 'Cari Properti',
+      actionHref: '/properties',
+    });
+  });
+
+  it('returns ready state for tenant payload without properties when a booking exists', () => {
+    const tenantStats: OverviewStatsData = {
+      bookings: [
+        {
+          id: 'bk-1',
+          status: 'pending',
+          startDate: '2026-01-01T00:00:00.000Z',
+          endDate: '2026-06-01T00:00:00.000Z',
+          createdAt: '2026-12-30T08:00:00.000Z',
+          property: { name: 'Kos Melati', price: 1500000 },
+        },
+      ],
+      contracts: [],
+    };
+
+    expect(
+      deriveDashboardOverviewState({
+        userRole: 'tenant',
+        isSessionPending: false,
+        isStatsLoading: false,
+        isStatsError: false,
+        stats: tenantStats,
+      })
+    ).toEqual({
+      status: 'ready',
+      stats: tenantStats,
+    });
+  });
 });

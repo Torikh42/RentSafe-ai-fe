@@ -116,7 +116,7 @@ function DashboardContent() {
       {viewState.status === 'ready' && (
         <OverviewContent
           userRole={userRole}
-          properties={viewState.stats.properties}
+          properties={viewState.stats.properties ?? []}
           bookings={viewState.stats.bookings}
           contracts={viewState.stats.contracts}
           onAddPropertyClick={handleAddPropertyRedirect}

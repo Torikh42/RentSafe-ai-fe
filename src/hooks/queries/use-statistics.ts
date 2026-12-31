@@ -3,28 +3,40 @@ import { useQuery } from '@tanstack/react-query';
 import { getStatistics } from '@/lib/api/sdk.gen';
 import { queryKeys } from '@/lib/query-keys';
 
+export interface OverviewPropertyItem {
+  id?: string;
+  available: boolean;
+  price: number;
+  name?: string;
+  address?: string;
+}
+
+export interface OverviewBookingItem {
+  id?: string;
+  status: string;
+  startDate: string;
+  endDate: string;
+  createdAt: string;
+  property?: { name: string; price: number };
+  tenant?: { name: string };
+  landlord?: { name: string };
+}
+
+export interface OverviewContractItem {
+  id?: string;
+  status: string;
+  signedByTenant: boolean;
+  signedByLandlord?: boolean;
+  monthlyRent?: number;
+  depositAmount?: number;
+  createdAt: string;
+  property?: { name: string };
+}
+
 export interface OverviewStatsData {
-  properties: Array<{
-    available: boolean;
-    price: number;
-    name?: string;
-    address?: string;
-  }>;
-  bookings: Array<{
-    status: string;
-    startDate: string;
-    endDate: string;
-    createdAt: string;
-    property?: { name: string; price: number };
-    tenant?: { name: string };
-    landlord?: { name: string };
-  }>;
-  contracts: Array<{
-    status: string;
-    signedByTenant: boolean;
-    createdAt: string;
-    property?: { name: string };
-  }>;
+  properties?: OverviewPropertyItem[];
+  bookings: OverviewBookingItem[];
+  contracts: OverviewContractItem[];
 }
 
 export function useOverviewStatistics(enabled = true) {

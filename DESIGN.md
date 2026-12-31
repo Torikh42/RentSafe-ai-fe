@@ -36,18 +36,18 @@ Core palette is capped at 2 brand colors + 1 structural neutral scale + semantic
 - Normal text (`< 18px`): minimum contrast ratio `4.5:1`.
 - Large text (`>= 18px` bold or `>= 24px`): minimum contrast ratio `3:1`.
 - **On `bg-accent-500` (`#E38B29`):** use `text-primary-900` (`#030811`) or `text-primary-500` (`#0B2147`). Never use white text on `bg-accent-500`.
-- **On white / `secondary-50`:** use `text-secondary-600` (`#475569`) or darker for readable body/caption copy, and `text-accent-700` (`#B45309`) or darker for amber text. Reserve `secondary-400` for decorative icons or borders.
-- **On `bg-secondary-950` (`#020617`):** use `text-secondary-300` (`#CBD5E1`) or `text-secondary-400` (`#94A3B8`) for muted nav items.
+- **On white / `secondary-50` (including the Light Rail dashboard sidebar):** use `text-secondary-600` (`#475569`) or darker for readable body/nav/caption copy, and `text-accent-700` (`#B45309`) or darker for amber text. Reserve `secondary-400` for decorative icons or borders.
+- **On dark surfaces (`bg-secondary-950` / `bg-primary-900`):** use `text-secondary-300` (`#CBD5E1`) or `text-secondary-400` (`#94A3B8`) for muted text.
 
 ## Typography
 
-Loaded via `next/font/google` in `src/app/layout.tsx` with `display: 'swap'`:
+Loaded via `next/font/google` in `src/app/layout.tsx` with `display: 'swap'`. To avoid cyclic CSS variable references in Tailwind v4, `next/font` variables use distinct names (`--font-inter`, `--font-plus-jakarta-sans`, `--font-ibm-plex-mono`) and are mapped once in `@theme inline` inside `src/app/globals.css`:
 
-| CSS Variable                        | Typeface            | Rationale (R-06 / R-31)                                                                             |
-| ----------------------------------- | ------------------- | --------------------------------------------------------------------------------------------------- |
-| `--font-heading` / `--font-display` | `Plus Jakarta Sans` | Crisp geometric sans with strong Indonesian glyph coverage for editorial headings and legal clarity |
-| `--font-sans`                       | `Inter`             | High legibility at small sizes for dense forms, Contract clauses, and dashboard tables              |
-| `--font-mono`                       | `IBM Plex Mono`     | True monospace for currency amounts (`Rp`), dates, IDs, status codes, and structured labels         |
+| Tailwind Font Token                 | Source Variable (`layout.tsx`) | Typeface            | Rationale (R-06 / R-31)                                                                             |
+| ----------------------------------- | ------------------------------ | ------------------- | --------------------------------------------------------------------------------------------------- |
+| `--font-heading` / `--font-display` | `--font-plus-jakarta-sans`     | `Plus Jakarta Sans` | Crisp geometric sans with strong Indonesian glyph coverage for editorial headings and legal clarity |
+| `--font-sans`                       | `--font-inter`                 | `Inter`             | High legibility at small sizes for dense forms, Contract clauses, and dashboard tables              |
+| `--font-mono`                       | `--font-ibm-plex-mono`         | `IBM Plex Mono`     | True monospace for currency amounts (`Rp`), dates, IDs, status codes, and structured labels         |
 
 ## Layout, Radius, Elevation, and Dose Caps
 
@@ -65,6 +65,8 @@ Loaded via `next/font/google` in `src/app/layout.tsx` with `display: 'swap'`:
 | Safety Amber `#E38B29`                   | Provides a single deliberate accent to spotlight the primary action on each screen |
 | Dark text on Amber buttons               | Meets WCAG AA contrast (`>= 4.5:1`) where white on Amber fails                     |
 | `IBM Plex Mono` for `--font-mono`        | Aligns currency (`Rp`), dates, and status codes cleanly in a true monospace face   |
+| Distinct `next/font` variable names      | Prevents cyclic CSS custom property references with Tailwind v4 `@theme inline`    |
+| Light Rail dashboard sidebar             | Keeps shell consistent with light editorial pages and `DESIGN.md` calm character   |
 | `MOTION 1` (hover/focus only)            | Suits a calm LegalTech workflow and prevents distracting endless animation loops   |
 | 4-stage workflow band on landing         | Explains real Contract/Inspection/Escrow/Dispute flow without inventing statistics |
 | Global `cursor: pointer` / `not-allowed` | Gives consistent interaction affordances across native and ARIA controls           |

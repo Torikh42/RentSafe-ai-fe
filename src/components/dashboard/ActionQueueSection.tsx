@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import type { DashboardActionItem } from '@/lib/dashboard-overview-model';
+import type { DashboardActionItem } from '@/lib/dashboard-actions';
 
 interface ActionQueueSectionProps {
   items: readonly DashboardActionItem[];

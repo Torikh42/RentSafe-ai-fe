@@ -60,7 +60,7 @@ export const DASHBOARD_NAV_GROUPS: readonly DashboardNavGroup[] = [
         roles: ['landlord', 'tenant', 'admin'],
       },
       {
-        label: 'Pembayaran',
+        label: 'Payment',
         href: '/payments',
         icon: CreditCard,
         roles: ['landlord', 'tenant', 'admin'],

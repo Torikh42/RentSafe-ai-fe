@@ -9,16 +9,37 @@ import { useOverviewStatistics } from '@/hooks/queries/use-statistics';
 import { deriveDashboardOverviewState } from '@/lib/dashboard-overview-state';
 import { OverviewContent } from '@/components/dashboard/OverviewContent';
 
-function DashboardSkeleton() {
+function DashboardSkeleton({
+  includeHeader = false,
+}: {
+  includeHeader?: boolean;
+}) {
   return (
     <output
       aria-live="polite"
       className="block space-y-6 motion-reduce:animate-none"
     >
       <span className="sr-only">Memuat ringkasan dashboard...</span>
-      <div className="grid grid-cols-1 divide-y divide-secondary-200 rounded-xl border border-secondary-200 bg-white sm:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-y-0">
-        {['s-1', 's-2', 's-3', 's-4'].map((key) => (
-          <div key={key} className="space-y-2.5 p-5">
+      {includeHeader && (
+        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div className="space-y-2">
+            <div className="h-8 w-56 animate-pulse rounded bg-secondary-200 motion-reduce:animate-none" />
+            <div className="h-4 w-80 max-w-full animate-pulse rounded bg-secondary-100 motion-reduce:animate-none" />
+          </div>
+          <div className="h-11 w-40 animate-pulse rounded-lg bg-secondary-200 motion-reduce:animate-none" />
+        </div>
+      )}
+
+      <div className="grid grid-cols-1 overflow-hidden rounded-xl border border-secondary-200 bg-white sm:grid-cols-2 lg:grid-cols-4">
+        {['s-1', 's-2', 's-3', 's-4'].map((key, index) => (
+          <div
+            key={key}
+            className={`space-y-2.5 p-5 ${
+              index > 0 ? 'border-t border-secondary-200' : ''
+            } ${index < 2 ? 'sm:border-t-0' : ''} ${
+              index % 2 === 1 ? 'sm:border-l sm:border-secondary-200' : ''
+            } ${index > 0 ? 'lg:border-t-0 lg:border-l' : ''}`}
+          >
             <div className="h-3 w-24 animate-pulse rounded bg-secondary-100 motion-reduce:animate-none" />
             <div className="h-6 w-20 animate-pulse rounded bg-secondary-200 motion-reduce:animate-none" />
             <div className="h-3 w-28 animate-pulse rounded bg-secondary-100 motion-reduce:animate-none" />
@@ -78,9 +99,17 @@ function DashboardContent() {
     stats,
   });
 
+  if (viewState.status === 'loading') {
+    return (
+      <div className="mx-auto w-full max-w-6xl">
+        <DashboardSkeleton includeHeader />
+      </div>
+    );
+  }
+
   const headingTitle = isLandlord ? 'Ringkasan Portofolio' : 'Ringkasan Sewa';
   const ctaHref = isLandlord ? '/landlord/properties?add=true' : '/properties';
-  const ctaLabel = isLandlord ? 'Tambah Properti' : 'Cari Properti';
+  const ctaLabel = isLandlord ? 'Tambah Property' : 'Cari Property';
 
   return (
     <div className="mx-auto w-full max-w-6xl">
@@ -107,8 +136,6 @@ function DashboardContent() {
           {ctaLabel}
         </Link>
       </div>
-
-      {viewState.status === 'loading' && <DashboardSkeleton />}
 
       {viewState.status === 'error' && (
         <div
@@ -165,7 +192,13 @@ function DashboardContent() {
 
 export default function DashboardPage() {
   return (
-    <Suspense fallback={<DashboardSkeleton />}>
+    <Suspense
+      fallback={
+        <div className="mx-auto w-full max-w-6xl">
+          <DashboardSkeleton includeHeader />
+        </div>
+      }
+    >
       <DashboardContent />
     </Suspense>
   );

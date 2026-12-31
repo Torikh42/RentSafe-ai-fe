@@ -31,8 +31,11 @@ export function MobileTopbar({
   const closeRef = useRef<() => void>(() => {});
 
   const closeDrawer = () => {
+    const dialog = dialogRef.current;
+    if (dialog?.open) {
+      dialog.close();
+    }
     setOpen(false);
-    triggerRef.current?.focus();
   };
 
   useEffect(() => {
@@ -57,14 +60,20 @@ export function MobileTopbar({
       event.preventDefault();
       closeRef.current();
     };
+    const handleClose = () => {
+      setOpen(false);
+      triggerRef.current?.focus();
+    };
     const handleBackdropClick = (event: MouseEvent) => {
       if (event.target === dialog) closeRef.current();
     };
 
     dialog.addEventListener('cancel', handleCancel);
+    dialog.addEventListener('close', handleClose);
     dialog.addEventListener('click', handleBackdropClick);
     return () => {
       dialog.removeEventListener('cancel', handleCancel);
+      dialog.removeEventListener('close', handleClose);
       dialog.removeEventListener('click', handleBackdropClick);
     };
   }, []);

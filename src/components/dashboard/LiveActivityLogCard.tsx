@@ -1,4 +1,4 @@
-import type { DashboardActivityItem } from '@/lib/dashboard-overview-model';
+import type { DashboardActivityItem } from '@/lib/dashboard-activities';
 
 interface LiveActivityLogCardProps {
   activities: readonly DashboardActivityItem[];

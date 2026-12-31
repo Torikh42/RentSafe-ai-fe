@@ -1,10 +1,8 @@
 import { describe, expect, it } from 'bun:test';
-import {
-  buildDashboardActionQueue,
-  buildDashboardActivities,
-  buildDashboardMetrics,
-  getUserInitials,
-} from '@/lib/dashboard-overview-model';
+import { getUserInitials } from '@/lib/dashboard-format';
+import { buildDashboardActionQueue } from '@/lib/dashboard-actions';
+import { buildDashboardActivities } from '@/lib/dashboard-activities';
+import { buildDashboardMetrics } from '@/lib/dashboard-overview-model';
 import type { OverviewStatsData } from '@/hooks/queries/use-statistics';
 
 const landlordStats: OverviewStatsData = {
@@ -112,27 +110,36 @@ describe('getUserInitials', () => {
 });
 
 describe('buildDashboardMetrics', () => {
-  it('builds landlord metrics and emphasizes actionable pending counts', () => {
+  it('builds landlord metrics emphasizing pending bookings and signatures with canonical glossary terms', () => {
     const metrics = buildDashboardMetrics('landlord', landlordStats);
     expect(metrics).toHaveLength(4);
+    expect(metrics[0]?.label).toBe('Total Property');
     expect(metrics[0]?.value).toBe('2');
-    expect(metrics[1]?.value).toBe('1');
-    expect(metrics[2]?.label).toBe('Menunggu Persetujuan');
-    expect(metrics[2]?.value).toBe('1');
-    expect(metrics[2]?.emphasize).toBe(true);
-    expect(metrics[3]?.value).toBe('Rp 2.000.000');
-  });
-
-  it('builds tenant metrics safely when properties is omitted', () => {
-    const metrics = buildDashboardMetrics('tenant', tenantStats);
-    expect(metrics).toHaveLength(4);
-    expect(metrics[0]?.value).toBe('1');
+    expect(metrics[0]?.caption).toBe('1 berstatus terisi');
+    expect(metrics[1]?.label).toBe('Menunggu Persetujuan');
     expect(metrics[1]?.value).toBe('1');
     expect(metrics[1]?.emphasize).toBe(true);
     expect(metrics[2]?.label).toBe('Perlu Tanda Tangan');
     expect(metrics[2]?.value).toBe('1');
     expect(metrics[2]?.emphasize).toBe(true);
+    expect(metrics[3]?.value).toBe('Rp 2.000.000');
+    expect(metrics[3]?.isCurrency).toBe(true);
+    expect(metrics[3]?.caption).toBe('Dari Property berstatus terisi');
+  });
+
+  it('builds tenant metrics emphasizing signatures and payments safely without properties', () => {
+    const metrics = buildDashboardMetrics('tenant', tenantStats);
+    expect(metrics).toHaveLength(4);
+    expect(metrics[0]?.label).toBe('Sewa Aktif');
+    expect(metrics[0]?.value).toBe('1');
+    expect(metrics[1]?.label).toBe('Perlu Tanda Tangan');
+    expect(metrics[1]?.value).toBe('1');
+    expect(metrics[1]?.emphasize).toBe(true);
+    expect(metrics[2]?.label).toBe('Menunggu Pembayaran');
+    expect(metrics[2]?.value).toBe('1');
+    expect(metrics[2]?.emphasize).toBe(true);
     expect(metrics[3]?.value).toBe('Rp 3.500.000');
+    expect(metrics[3]?.isCurrency).toBe(true);
   });
 });
 
@@ -186,7 +193,7 @@ describe('buildDashboardActionQueue', () => {
     expect(buildDashboardActionQueue('tenant', caughtUp)).toEqual([]);
   });
 
-  it('caps action queue at six items', () => {
+  it('returns all pending action items without silent truncation', () => {
     const manyPending: OverviewStatsData = {
       bookings: Array.from({ length: 8 }, (_, idx) => ({
         id: `b-${idx}`,
@@ -199,7 +206,7 @@ describe('buildDashboardActionQueue', () => {
       contracts: [],
     };
 
-    expect(buildDashboardActionQueue('landlord', manyPending)).toHaveLength(6);
+    expect(buildDashboardActionQueue('landlord', manyPending)).toHaveLength(8);
   });
 });
 

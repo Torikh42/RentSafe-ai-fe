@@ -27,8 +27,6 @@ export interface OverviewContractItem {
   status: string;
   signedByTenant: boolean;
   signedByLandlord?: boolean;
-  monthlyRent?: number;
-  depositAmount?: number;
   createdAt: string;
   property?: { name: string };
 }

@@ -1,9 +1,10 @@
 import type { OverviewStatsData } from '@/hooks/queries/use-statistics';
 import {
+  CONTRACT_STATUS_META,
+  formatBookingPeriod,
   formatDateTime,
-  formatShortDate,
-  safeTimestamp,
-  translateContractStatus,
+  parseIsoTimestampOrZero,
+  type ActivityTone,
 } from '@/lib/dashboard-format';
 
 export interface DashboardActivityItem {
@@ -11,7 +12,7 @@ export interface DashboardActivityItem {
   title: string;
   detail: string;
   formattedTime: string;
-  tone: 'success' | 'warning' | 'neutral';
+  tone: ActivityTone;
   timestamp: number;
 }
 
@@ -19,26 +20,13 @@ const MAX_ACTIVITY_ITEMS = 5;
 
 const BOOKING_ACTIVITY_META: Record<
   string,
-  { title: string; tone: DashboardActivityItem['tone'] }
+  { title: string; tone: ActivityTone }
 > = {
   pending: { title: 'Pengajuan Booking baru', tone: 'warning' },
   approved: { title: 'Booking disetujui', tone: 'success' },
   rejected: { title: 'Booking ditolak', tone: 'neutral' },
   cancelled: { title: 'Booking dibatalkan', tone: 'neutral' },
   completed: { title: 'Booking selesai', tone: 'success' },
-};
-
-const CONTRACT_ACTIVITY_META: Record<
-  string,
-  { title: string; tone: DashboardActivityItem['tone'] }
-> = {
-  active: { title: 'Contract aktif', tone: 'success' },
-  pending_signature: {
-    title: 'Contract menunggu tanda tangan',
-    tone: 'warning',
-  },
-  pending_payment: { title: 'Contract menunggu pembayaran', tone: 'warning' },
-  completed: { title: 'Contract selesai', tone: 'success' },
 };
 
 export function buildDashboardActivities(
@@ -51,7 +39,7 @@ export function buildDashboardActivities(
     };
     const propertyName = b.property?.name ?? 'Property';
     const actor = b.tenant?.name ?? b.landlord?.name;
-    const period = `${formatShortDate(b.startDate)} - ${formatShortDate(b.endDate)}`;
+    const period = formatBookingPeriod(b.startDate, b.endDate);
 
     return {
       id: `booking-${b.id ?? idx}`,
@@ -61,23 +49,20 @@ export function buildDashboardActivities(
         : `${propertyName} (${period})`,
       formattedTime: formatDateTime(b.createdAt),
       tone: meta.tone,
-      timestamp: safeTimestamp(b.createdAt),
+      timestamp: parseIsoTimestampOrZero(b.createdAt),
     };
   });
 
   const contractItems: DashboardActivityItem[] = stats.contracts.map(
     (c, idx) => {
-      const meta = CONTRACT_ACTIVITY_META[c.status] ?? {
-        title: 'Draf Contract dibuat',
-        tone: 'neutral' as const,
-      };
+      const meta = CONTRACT_STATUS_META[c.status];
       return {
         id: `contract-${c.id ?? idx}`,
-        title: meta.title,
-        detail: `${c.property?.name ?? 'Property'} · Status: ${translateContractStatus(c.status)}`,
+        title: meta?.activityTitle ?? 'Draf Contract dibuat',
+        detail: `${c.property?.name ?? 'Property'} · Status: ${meta?.label ?? c.status.replace(/_/g, ' ')}`,
         formattedTime: formatDateTime(c.createdAt),
-        tone: meta.tone,
-        timestamp: safeTimestamp(c.createdAt),
+        tone: meta?.tone ?? 'neutral',
+        timestamp: parseIsoTimestampOrZero(c.createdAt),
       };
     }
   );

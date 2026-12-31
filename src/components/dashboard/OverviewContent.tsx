@@ -1,10 +1,8 @@
 import type { UserRole } from '@/lib/auth/access-guard';
 import type { OverviewStatsData } from '@/hooks/queries/use-statistics';
-import {
-  buildDashboardActionQueue,
-  buildDashboardActivities,
-  buildDashboardMetrics,
-} from '@/lib/dashboard-overview-model';
+import { buildDashboardActionQueue } from '@/lib/dashboard-actions';
+import { buildDashboardActivities } from '@/lib/dashboard-activities';
+import { buildDashboardMetrics } from '@/lib/dashboard-overview-model';
 import { OverviewMetricStrip } from '@/components/dashboard/OverviewMetricStrip';
 import { ActionQueueSection } from '@/components/dashboard/ActionQueueSection';
 import { LiveActivityLogCard } from '@/components/dashboard/LiveActivityLogCard';

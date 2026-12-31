@@ -1,16 +1,8 @@
 'use client';
 
-import { useEffect, useRef, useState, Suspense } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
 import { useQueryClient } from '@tanstack/react-query';
-import {
-  Building2,
-  LayoutDashboard,
-  Calendar,
-  FileText,
-  CreditCard,
-  Scale,
-} from 'lucide-react';
 import { signOut, useSession } from '@/lib/auth-client';
 import {
   decideDashboardAccess,
@@ -18,56 +10,11 @@ import {
 } from '@/lib/auth/access-guard';
 import { setObservabilityUser } from '@/lib/observability/error-reporter';
 import { useHydrated } from '@/hooks/use-hydrated';
+import { filterNavGroupsByRole } from '@/components/layout/dashboard-nav';
 import { Sidebar } from '@/components/layout/Sidebar';
 import { MobileTopbar } from '@/components/layout/MobileTopbar';
 import { AuthLoadingShell } from '@/components/layout/AuthLoadingShell';
 import { SessionErrorFallback } from '@/components/layout/SessionErrorFallback';
-
-interface NavItem {
-  label: string;
-  href: string;
-  icon: React.ReactNode;
-  roles: string[];
-}
-
-const NAV_ITEMS: NavItem[] = [
-  {
-    label: 'Dashboard',
-    href: '/dashboard',
-    icon: <LayoutDashboard className="h-4 w-4" />,
-    roles: ['landlord', 'tenant', 'admin'],
-  },
-  {
-    label: 'Bookings',
-    href: '/landlord/bookings',
-    icon: <Calendar className="h-4 w-4" />,
-    roles: ['landlord'],
-  },
-  {
-    label: 'Properties',
-    href: '/landlord/properties',
-    icon: <Building2 className="h-4 w-4" />,
-    roles: ['landlord'],
-  },
-  {
-    label: 'Contracts',
-    href: '/contracts',
-    icon: <FileText className="h-4 w-4" />,
-    roles: ['landlord', 'tenant', 'admin'],
-  },
-  {
-    label: 'Payments',
-    href: '/payments',
-    icon: <CreditCard className="h-4 w-4" />,
-    roles: ['landlord', 'tenant', 'admin'],
-  },
-  {
-    label: 'Disputes',
-    href: '/disputes',
-    icon: <Scale className="h-4 w-4" />,
-    roles: ['landlord', 'tenant', 'admin'],
-  },
-];
 
 export default function DashboardGroupLayout({
   children,
@@ -143,43 +90,33 @@ export default function DashboardGroupLayout({
     return null;
   }
 
-  const userRole = decision.role;
-  const visibleNav = NAV_ITEMS.filter((item) => item.roles.includes(userRole));
-  const firstName = session.user.name?.split(' ')[0] ?? 'User';
-  const roleLabel = userRole.charAt(0).toUpperCase() + userRole.slice(1);
+  const navGroups = filterNavGroupsByRole(decision.role);
+  const userName = session.user.name?.trim() || 'User';
+  const roleLabel =
+    decision.role.charAt(0).toUpperCase() + decision.role.slice(1);
 
   return (
-    <div className="flex min-h-screen bg-background text-foreground selection:bg-primary-500 selection:text-white">
-      <Suspense
-        fallback={
-          <div className="fixed inset-y-0 left-0 z-30 hidden w-72 bg-secondary-950 text-white lg:flex" />
-        }
-      >
-        <Sidebar
-          visibleNav={visibleNav}
-          pathname={pathname}
-          firstName={firstName}
-          roleLabel={roleLabel}
-          onSignOut={handleSignOut}
-        />
-      </Suspense>
+    <div className="flex min-h-screen bg-secondary-50 text-foreground selection:bg-primary-500 selection:text-white">
+      <Sidebar
+        navGroups={navGroups}
+        pathname={pathname}
+        userName={userName}
+        roleLabel={roleLabel}
+        onSignOut={() => void handleSignOut()}
+      />
 
-      <div className="flex min-h-screen flex-1 flex-col lg:ml-72">
-        <Suspense
-          fallback={
-            <div className="sticky top-0 z-20 h-16 border-b border-primary-100 bg-white/80 lg:hidden" />
-          }
-        >
-          <MobileTopbar
-            visibleNav={visibleNav}
-            pathname={pathname}
-            onSignOut={handleSignOut}
-          />
-        </Suspense>
+      <div className="flex min-h-screen min-w-0 flex-1 flex-col lg:ml-64">
+        <MobileTopbar
+          navGroups={navGroups}
+          pathname={pathname}
+          userName={userName}
+          roleLabel={roleLabel}
+          onSignOut={() => void handleSignOut()}
+        />
 
         <main
           key={pathname}
-          className="flex-1 animate-in p-6 duration-200 fade-in motion-reduce:animate-none lg:p-12"
+          className="flex-1 animate-in p-4 duration-200 fade-in motion-reduce:animate-none sm:p-6 lg:p-8"
         >
           {children}
         </main>

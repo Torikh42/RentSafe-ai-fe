@@ -43,8 +43,9 @@ export function deriveDashboardOverviewState({
     };
   }
 
+  const properties = stats.properties ?? [];
   const hasData =
-    stats.properties.length > 0 ||
+    properties.length > 0 ||
     stats.bookings.length > 0 ||
     stats.contracts.length > 0;
 
@@ -55,7 +56,7 @@ export function deriveDashboardOverviewState({
         title: 'Belum Ada Aktivitas Portofolio',
         description:
           'Tambahkan Property pertama Anda agar mulai menerima Booking, Contract, dan dokumentasi Inspection.',
-        actionLabel: 'Tambah Properti Pertama',
+        actionLabel: 'Tambah Property Pertama',
         actionHref: '/landlord/properties?add=true',
       };
     }
@@ -65,7 +66,7 @@ export function deriveDashboardOverviewState({
       title: 'Belum Ada Sewa Aktif',
       description:
         'Jelajahi Property yang tersedia untuk mengajukan Booking dan membuat Contract dengan perlindungan Escrow.',
-      actionLabel: 'Cari Properti',
+      actionLabel: 'Cari Property',
       actionHref: '/properties',
     };
   }
